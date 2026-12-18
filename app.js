@@ -2,39 +2,53 @@ const $ = selector => document.querySelector(selector)
 const tabs = [...document.querySelectorAll('aside button')]
 const repo = 'https://github.com/ClashLite/Clash-Lite'
 const platforms = [
-  ['windows','Windows','10 / 11 · x64', ['EXE','ZIP']],
-  ['macos','macOS','13+ · Apple Silicon',['DMG','PKG','ZIP']],
-  ['linux','Linux','x64 · GTK 4.14+',['DEB','RPM','TAR.GZ','ZIP']]
+  ['windows','x64','windows','Windows','10 / 11 · x64', ['EXE','ZIP']],
+  ['windows','arm64','windows-arm64','Windows','10 / 11 · ARM64', ['EXE','ZIP']],
+  ['macos','arm64','mac','macOS','13+ · Apple Silicon',['DMG','PKG','ZIP']],
+  ['macos','x64','mac-intel','macOS','13+ · Intel',['DMG','PKG','ZIP']],
+  ['linux','x64','linux','Linux','x64 · GTK 4.14+',['DEB','RPM','APPIMAGE','TAR.GZ','ZIP']],
+  ['linux','arm64','linux-arm64','Linux','ARM64 · GTK 4.14+',['DEB','RPM','APPIMAGE','TAR.GZ','ZIP']]
 ]
-const preferred = /Windows/.test(navigator.userAgent) ? 0 :
-  /Macintosh/.test(navigator.userAgent) ? 1 : /Linux x86_64/.test(navigator.userAgent) ? 2 : -1
+const agent = navigator.userAgent
+const arm = /aarch64|arm64/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+const host = /Windows/.test(agent) ? 'windows' : /Macintosh|Mac OS/.test(agent) ? 'macos' : /Linux/.test(agent) ? 'linux' : ''
+const preferred = platforms.findIndex(([os, arch]) => os === host && arch === (arm ? 'arm64' : 'x64'))
 let en = false, page = 0, running = true, proxy = true, tun = false, selected = 0
 const t = (zh, english) => en ? english : zh
 const text = [...document.querySelectorAll('[data-en]')].map(el => [el,el.textContent])
 let assets = []
 
+function packageSuffix(format) {
+  const name = format.toLowerCase()
+  if (name === 'exe') return '-setup.exe'
+  if (name === 'tar.gz') return '.tar.gz'
+  return '.'+name
+}
 function downloads() {
   $('#packages').replaceChildren()
-  platforms.forEach(([os,name,arch,formats],i) => {
+  platforms.forEach(([os,arch,id,name,detail,formats],i) => {
     const row = document.createElement('div')
     row.className = 'os'
-    row.id = ['windows','mac','linux'][i]
-    row.innerHTML = '<strong>'+name+'</strong><small>'+arch+'</small><div class="links"></div>'
+    row.id = id
+    row.innerHTML = '<strong>'+name+'</strong><small>'+detail+'</small><div class="links"></div>'
     const links = row.querySelector('.links')
     for (const format of formats) {
-      const file = assets.find(a => a.name.includes('-'+os+'-') &&
-        a.name.endsWith('.'+format.toLowerCase()) &&
-        a.browser_download_url.startsWith(repo+'/releases/download/'))
+      const file = assets.find(a => {
+        const filename = a.name.toLowerCase()
+        return filename.includes('-'+os+'-') && filename.includes('-'+arch) &&
+          filename.endsWith(packageSuffix(format)) &&
+          a.browser_download_url.startsWith(repo+'/releases/download/')
+      })
       if (!file) continue
       const link = document.createElement('a')
-      link.textContent = format
+      link.textContent = format === 'APPIMAGE' ? 'AppImage' : format
       link.href = file.browser_download_url
       links.append(link)
     }
     if (!links.children.length) links.innerHTML = '<a href="'+repo+'/releases/latest">'+t('查看发布页','View releases')+' ↗</a>'
     $('#packages').append(row)
     if (i === preferred) {
-      const direct = assets.length && i !== 2 && links.firstChild.textContent === formats[0]
+      const direct = links.firstChild && links.firstChild.textContent === (formats[0] === 'APPIMAGE' ? 'AppImage' : formats[0])
       $('#primary').href = direct ? links.firstChild.href : '#'+row.id
       $('#primary span').textContent = t('下载 '+name+' 版','Download for '+name)
     }

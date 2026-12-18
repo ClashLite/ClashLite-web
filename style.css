@@ -32,9 +32,9 @@ p{color:#d5e8ff;font-size:17px;margin:18px auto 32px;text-wrap:balance}
 #more:before{content:"";width:1px;height:21px;position:absolute;left:0;background:#d3dae6}
 #more[aria-expanded=true] svg{transform:rotate(180deg)}
 #primary:hover,#more:hover,#platforms a:hover{background:#e8f2ff}
-#platforms{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);width:278px;padding:7px;background:white;border-radius:17px;box-shadow:0 12px 44px #070f3844}
-#platforms a{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;font-size:15px}
-#platforms small{color:#526077}
+#platforms{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);width:320px;padding:7px;background:white;border-radius:17px;box-shadow:0 12px 44px #070f3844}
+#platforms a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;border-radius:10px;font-size:15px}
+#platforms small{color:#526077;font-size:12px;white-space:nowrap}
 .window,.install{width:min(78%,1020px);margin:auto}
 .window{margin-top:clamp(54px,8vh,98px);border-radius:21px;background:#191d28;color:#f1f5ff;overflow:hidden;border:1px solid #ffffff54;box-shadow:0 0 0 6px #e5efff24,0 35px 85px #0005}
 .bar{background:#141721;padding:0 19px;gap:7px;height:39px;border-bottom:1px solid #ffffff09}
@@ -211,7 +211,7 @@ header{position:sticky;top:10px;z-index:5;height:60px;margin:12px auto;transitio
 .quick button{justify-content:center;width:38px;height:38px}
 .quick button:before{content:"";height:16px;width:1px;background:#ced6e3;position:absolute;right:38px}
 .quick a:hover{color:#2361cc}
-#quick-menu{position:absolute;right:0;top:46px;padding:6px;width:240px;background:white;border-radius:15px;box-shadow:0 8px 30px #080e2255}
+#quick-menu{position:absolute;right:0;top:46px;padding:6px;width:300px;background:white;border-radius:15px;box-shadow:0 8px 30px #080e2255}
 #quick-menu a{justify-content:space-between}
 #quick-menu small{font-weight:400}
 header.pinned{width:min(94%,1020px);padding:0 10px 0 18px;background:#25334bbf;backdrop-filter:blur(25px) saturate(150%);border-color:#ffffff25;box-shadow:0 8px 30px #0002}
