@@ -1,0 +1,54 @@
+# Clash Lite 官网
+
+[Clash Lite](https://github.com/ClashLite/Clash-Lite) 的官网，由 GitHub Pages 发布：<https://clashlite.github.io/ClashLite-web/>
+
+纯静态页面，没有构建步骤。浏览器直接加载仓库里的文件，`main` 分支推送后几分钟内生效。
+
+## 目录
+
+```
+index.html        页面结构与中英文文案（data-en 属性保存英文）
+update.json       应用内更新清单，由发版脚本生成
+css/style.css     全部样式
+js/app.js         下载列表、平台识别、语言切换、顶栏
+js/demo.js        交互演示窗口
+js/releases.js    从 GitHub Releases 读取版本号、更新日志和下载文件
+js/sky.js         首屏星空背景
+data/notes.json   GitHub 不可用时显示的历史更新日志
+assets/           应用图标与首页插画
+assets/marks/     演示用的网站图标及其许可证
+```
+
+## 下载列表
+
+`js/releases.js` 读取 Clash-Lite 最新正式版的发布文件，预发布版本不会出现在官网上。`js/app.js` 按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 安装包，主按钮下载访客所在平台的安装包。新增系统、架构或格式时，同步修改 `js/app.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
+
+## 更新清单
+
+Clash Lite 检查更新时先读 `update.json`，清单不可用或没有本机安装包时再查 GitHub Releases。应用只接受 Clash-Lite 发布页上的文件，且必须带 SHA-256 和大小。
+
+不要手改这个文件。发版上传后，在 Clash-Lite 仓库里运行：
+
+```sh
+python3 scripts/update_manifest.py --tag v0.4.1 --dir artifacts \
+  --notes docs/releases/v0.4.1.md \
+  --merge ../ClashLite-web/update.json --output ../ClashLite-web/update.json
+```
+
+预览版标签（如 `v0.5.0-beta.1`）只进入预览通道，并保留当前稳定版。正式版会替换旧条目。清单为空数组 `[]` 时，应用直接使用 GitHub。
+
+## 本地预览
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+然后打开 <http://127.0.0.1:8000/>。下载列表和更新日志需要联网读取 GitHub；GitHub 接口限流时，下载按钮会退回到发布页链接。
+
+## 部署
+
+在仓库 Settings → Pages 中选择 Deploy from a branch，分支 `main`，目录 `/ (root)`。`.nojekyll` 让 GitHub Pages 原样发布全部文件。旧地址 <https://clashlite.github.io/Clash-Lite/> 会跳转到这里。
+
+## 许可
+
+页面代码沿用 Clash Lite 的 [PolyForm Noncommercial 1.0.0](LICENSE) 许可，另见 [NOTICE](NOTICE)。`assets/marks/` 中的第三方图标来自 Devicon，许可见 [LICENSE-devicon.txt](assets/marks/LICENSE-devicon.txt)，商标归各自所有者。
