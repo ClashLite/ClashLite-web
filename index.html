@@ -19,7 +19,13 @@
   <header id="topbar">
     <a class="brand" href="#top"><img src="icon.svg" alt="">Clash Lite</a>
     <nav>
-      <a href="https://github.com/ClashLite/Clash-Lite/blob/master/docs/GUIDE.md" data-en="Guide">使用手册</a>
+      <div class="jumps">
+        <a href="#preview" data-en="Preview">演示</a>
+        <a href="#features" data-en="Features">功能</a>
+        <a href="#download" data-en="Download">下载</a>
+        <a href="#updates" data-en="Updates">更新</a>
+      </div>
+      <a class="guide" href="https://github.com/ClashLite/Clash-Lite/blob/master/docs/GUIDE.md" data-en="Guide">使用手册</a>
       <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="github.svg" alt="">GitHub</a>
       <div class="quick">
         <a href="#download" data-en="Download">下载</a>
@@ -38,7 +44,7 @@
         </a>
       </div>
       <h1>Clash Lite</h1>
-      <h2 data-en="A lightweight desktop proxy">轻量桌面代理客户端</h2>
+      <p class="tagline" data-en="A lightweight desktop proxy">轻量桌面代理客户端</p>
       <p data-en="Route traffic by app or website. Close the window and stay connected.">按应用和网站分流，关掉窗口，代理依然在后台运行。</p>
       <div class="download">
         <a id="primary" href="https://github.com/ClashLite/Clash-Lite/releases/latest">
@@ -48,18 +54,19 @@
         <button id="more" aria-expanded="false" aria-controls="platforms" aria-label="其他下载选项 / More downloads">
           <svg width="18" height="18" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
         </button>
-        <div hidden id="platforms">
-          <a href="#windows">Windows <small>x64 · EXE</small></a>
-          <a href="#windows-arm64">Windows <small>ARM64 · EXE</small></a>
-          <a href="#mac">macOS <small>Apple Silicon · DMG</small></a>
-          <a href="#mac-intel">macOS <small>Intel · DMG</small></a>
-          <a href="#linux">Linux <small>x64 · DEB / AppImage</small></a>
-          <a href="#linux-arm64">Linux <small>ARM64 · DEB / AppImage</small></a>
-          <a href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="All downloads ↗">全部下载 ↗</a>
-        </div>
+        <ul hidden id="platforms">
+          <li><a href="#windows">Windows <small>x64 · EXE</small></a></li>
+          <li><a href="#windows-arm64">Windows <small>ARM64 · EXE</small></a></li>
+          <li><a href="#mac">macOS <small>Apple Silicon · DMG</small></a></li>
+          <li><a href="#mac-intel">macOS <small>Intel · DMG</small></a></li>
+          <li><a href="#linux">Linux <small>x64 · DEB / AppImage</small></a></li>
+          <li><a href="#linux-arm64">Linux <small>ARM64 · DEB / AppImage</small></a></li>
+          <li><a href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="All downloads ↗">全部下载 ↗</a></li>
+        </ul>
       </div>
     </section>
-    <section class="window" aria-label="交互演示 / Interactive demo">
+    <section class="window" id="preview">
+      <h2 class="sr" data-en="Interactive preview">交互演示</h2>
       <div class="bar"><i></i><i></i><i></i><small data-en="Interactive preview">交互演示</small></div>
       <div class="app">
         <aside>
@@ -76,7 +83,7 @@
         <div id="screen"></div>
       </div>
     </section>
-    <section class="features">
+    <section class="features" id="features">
       <h2 data-en="How Clash Lite handles your traffic">每个应用，都能选自己的线路</h2>
       <div class="showcase">
         <article>
@@ -122,7 +129,11 @@
     </section>
     <section class="install" id="download">
       <h2 data-en="Download Clash Lite">下载 Clash Lite</h2>
-      <p data-en="Bring your own subscription URL or local YAML or JSON profile. The app checks the stable channel about every 3 hours and can switch to preview in Settings. Linux installs the DEB, RPM or AppImage that matches this computer.">首次使用时，请导入自己的订阅链接或本地 YAML、JSON 配置。软件默认约每 3 小时检查稳定版，也可在设置里改为预览版。Linux 安装与本机匹配的 DEB、RPM 或 AppImage。</p>
+      <p data-en="Bring your own subscription URL or local YAML or JSON profile.">首次使用时，请导入自己的订阅链接或本地 YAML、JSON 配置。</p>
+      <ul class="facts">
+        <li data-en="The app checks the stable channel about every 3 hours. Switch to preview in Settings.">软件默认约每 3 小时检查稳定版，也可在设置里改为预览版。</li>
+        <li data-en="Packages are grouped by system. Linux installs the DEB, RPM or AppImage that matches this computer.">安装包按系统分组。Linux 安装与本机匹配的 DEB、RPM 或 AppImage。</li>
+      </ul>
       <div id="packages"></div>
       <a class="all" href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="Release notes and checksums ↗">更新日志与校验文件 ↗</a>
     </section>

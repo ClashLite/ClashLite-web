@@ -25,13 +25,29 @@ function packageSuffix(format) {
   return '.'+name
 }
 function downloads() {
-  $('#packages').replaceChildren()
+  const root = $('#packages')
+  root.replaceChildren()
+  let familyOs = ''
+  let list = null
   platforms.forEach(([os,arch,id,name,detail,formats],i) => {
-    const row = document.createElement('div')
+    if (os !== familyOs) {
+      const family = document.createElement('section')
+      family.className = 'family'
+      const heading = document.createElement('h3')
+      heading.textContent = name
+      list = document.createElement('ul')
+      family.append(heading, list)
+      root.append(family)
+      familyOs = os
+    }
+    const row = document.createElement('li')
     row.className = 'os'
     row.id = id
-    row.innerHTML = '<strong>'+name+'</strong><small>'+detail+'</small><div class="links"></div>'
-    const links = row.querySelector('.links')
+    const label = document.createElement('strong')
+    label.textContent = detail
+    const links = document.createElement('div')
+    links.className = 'links'
+    row.append(label, links)
     for (const format of formats) {
       const file = assets.find(a => {
         const filename = a.name.toLowerCase()
@@ -45,8 +61,13 @@ function downloads() {
       link.href = file.browser_download_url
       links.append(link)
     }
-    if (!links.children.length) links.innerHTML = '<a href="'+repo+'/releases/latest">'+t('查看发布页','View releases')+' ↗</a>'
-    $('#packages').append(row)
+    if (!links.children.length) {
+      const fallback = document.createElement('a')
+      fallback.href = repo+'/releases/latest'
+      fallback.textContent = t('查看发布页','View releases')+' ↗'
+      links.append(fallback)
+    }
+    list.append(row)
     if (i === preferred) {
       const direct = links.firstChild && links.firstChild.textContent === (formats[0] === 'APPIMAGE' ? 'AppImage' : formats[0])
       $('#primary').href = direct ? links.firstChild.href : '#'+row.id
