@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Clash Lite 轻量桌面代理客户端，支持 Windows、macOS 和 Linux。">
+  <title>Clash Lite · 轻量桌面代理客户端</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sky.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="releases.js"></script>
+</head>
+<body id="top">
+  <canvas aria-hidden="true" id="sky"></canvas>
+  <header id="topbar">
+    <a class="brand" href="#top"><img src="icon.svg" alt="">Clash Lite</a>
+    <nav>
+      <a href="https://github.com/ClashLite/Clash-Lite/blob/master/docs/GUIDE.md" data-en="Guide">使用手册</a>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="#download" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" data-enter>
+      <div class="release-slot">
+        <a id="release-badge" href="#updates" hidden>
+          <strong></strong><span data-en="What's new">更新内容</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <h1>Clash Lite</h1>
+      <h2 data-en="A lightweight desktop proxy">轻量桌面代理客户端</h2>
+      <p data-en="Route traffic by app or website. Close the window and stay connected.">按应用和网站分流，关掉窗口，代理依然在后台运行。</p>
+      <div class="download">
+        <a id="primary" href="https://github.com/ClashLite/Clash-Lite/releases/latest">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span data-en="Download">下载桌面端</span>
+        </a>
+        <button id="more" aria-expanded="false" aria-controls="platforms" aria-label="其他下载选项 / More downloads">
+          <svg width="18" height="18" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </button>
+        <div hidden id="platforms">
+          <a href="#windows">Windows <small>x64 · EXE</small></a>
+          <a href="#mac">macOS <small>Apple Silicon · DMG</small></a>
+          <a href="#linux">Linux <small>x64 · DEB / RPM</small></a>
+          <a href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="All downloads ↗">全部下载 ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="window" aria-label="交互演示 / Interactive demo">
+      <div class="bar"><i></i><i></i><i></i><small data-en="Interactive preview">交互演示</small></div>
+      <div class="app">
+        <aside>
+          <strong class="brand"><img src="icon.svg" alt="">Clash Lite</strong>
+          <button aria-pressed="true" data-en="Home">首页</button>
+          <button aria-pressed="false" data-en="Proxies">代理</button>
+          <button aria-pressed="false" data-en="Profiles">订阅</button>
+          <button aria-pressed="false" data-en="Connections">连接</button>
+          <button aria-pressed="false" data-en="Rules">规则</button>
+          <button aria-pressed="false" data-en="Logs">日志</button>
+          <button aria-pressed="false" data-en="Tests">测试</button>
+          <button aria-pressed="false" data-en="Settings">设置</button>
+        </aside>
+        <div id="screen"></div>
+      </div>
+    </section>
+    <section class="features">
+      <h2 data-en="How Clash Lite handles your traffic">每个应用，都能选自己的线路</h2>
+      <div class="showcase">
+        <article>
+          <h3 data-en="Route apps and websites">应用与网站分流</h3>
+          <p data-en="Use a specific node for GitHub while keeping local services on a direct connection.">给 GitHub 指定节点，让内网服务保持直连。按应用或域名单独设置。</p>
+          <div class="routes art">
+            <div><img src="github.svg" alt="">GitHub <i></i><b data-en="Tokyo">东京</b></div>
+            <div><img src="microsoft.svg" alt="">Microsoft <i></i><b>DIRECT</b></div>
+            <div><img src="telegram.svg" alt="">Telegram <i></i><b data-en="Hong Kong">香港</b></div>
+          </div>
+          <button data-tab="4" data-en="Try routing ↗">试试分流 ↗</button>
+        </article>
+        <article>
+          <h3 data-en="Compare download speeds">按下载速度选节点</h3>
+          <p data-en="Compare throughput across a group, then switch to the fastest node.">下载文件片段，比较同组节点的实际速度。测完可以自动选中最快的节点。</p>
+          <div class="speeds art">
+            <div><span data-en="Hong Kong">香港</span><i style="--speed:94%"></i>12.8 MiB/s</div>
+            <div><span data-en="Tokyo">东京</span><i style="--speed:66%"></i>8.9 MiB/s</div>
+            <div><span data-en="Singapore">新加坡</span><i style="--speed:41%"></i>5.6 MiB/s</div>
+          </div>
+          <button data-tab="6" data-en="Preview tests ↗">查看测试 ↗</button>
+        </article>
+        <article>
+          <h3 data-en="Keep profiles up to date">订阅自动更新</h3>
+          <p data-en="Choose an update interval for each link. Switch to a local profile at any time.">每条远程订阅都能单独设置更新间隔。需要时，随时切换到本地配置。</p>
+          <div class="profiles art">
+            <div><span>Daily.yaml</span><b data-en="Every 60 min">每 60 分钟</b></div>
+            <div><span>Studio.yaml</span><small data-en="Local file">本地文件</small></div>
+          </div>
+          <button data-tab="2" data-en="Switch profiles ↗">切换订阅 ↗</button>
+        </article>
+        <article>
+          <h3 data-en="Follow each connection">查看连接去向</h3>
+          <p data-en="Search by process, domain or IP to see the route and transfer size for each connection.">按进程、域名或 IP 搜索，查看每条连接的目标主机、代理链路和传输量。</p>
+          <div class="flows art">
+            <div><img src="github.svg" alt="">github.com <span>128 KiB</span></div>
+            <div><img src="apple.svg" alt="">apple.com <span>38 KiB</span></div>
+            <div><img src="google.svg" alt="">google.com <span>557 KiB</span></div>
+          </div>
+          <button data-tab="3" data-en="Explore connections ↗">查看连接 ↗</button>
+        </article>
+      </div>
+    </section>
+    <section class="install" id="download">
+      <h2 data-en="Download Clash Lite">下载 Clash Lite</h2>
+      <p data-en="Bring your own subscription URL or local YAML or JSON profile.">首次使用时，请导入自己的订阅链接或本地 YAML、JSON 配置。</p>
+      <div id="packages"></div>
+      <a class="all" href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="Release notes and checksums ↗">更新日志与校验文件 ↗</a>
+    </section>
+    <section class="history" id="updates">
+      <h2 data-en="Release notes">更新日志</h2>
+      <div id="notes" aria-live="polite"></div>
+      <button hidden id="older" aria-expanded="false" aria-controls="notes">查看更多</button>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/ClashLite/Clash-Lite/blob/master/LICENSE" data-en="Noncommercial license">非商业许可</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+    <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
+  </footer>
+</body>
+</html>
