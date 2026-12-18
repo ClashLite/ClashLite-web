@@ -22,7 +22,7 @@ function render() {
   if (page===0) {
     content = `<div class="tile"><div><small>${t('代理服务','Proxy service')}</small>
       <strong>${running?[t('规则模式','Rule mode'),t('全局模式','Global mode'),t('直连模式','Direct mode')][mode]:t('未启动','Offline')}</strong>
-      <small>${profiles[profile]} · ${nodes[selected]}</small></div><img src="horizon.svg" alt="">
+      <small>${profiles[profile]} · ${nodes[selected]}</small></div><img src="assets/horizon.svg" alt="">
       <button id="power" class="${running?'stop':''}">${running?t('停止','Stop'):t('启动','Start')}</button></div>
       <div class="pair">${toggle('proxy',t('系统代理','System proxy'),proxy)}${toggle('tun',t('TUN 模式','TUN mode'),tun)}</div>
       <div class="chart"><span>↓ ${running?'8.42 MiB/s':'0 B/s'}</span><strong>↑ ${running?'342 KiB/s':'0 B/s'}</strong>
@@ -53,7 +53,7 @@ const apps=['git.exe','chrome.exe','Safari','msedge.exe','YouTube','Telegram.exe
 const base=['PROXY','PROXY','DIRECT','DIRECT','PROXY','','','']
 const overrides=[new Map(),new Map()]
 const logs=['Concord · 127.0.0.1:7890','Daily.yaml · Rule','System proxy · ON']
-const badge = i => `<img class="mark" alt="" src="${hosts[i].split('.')[0]}.svg">`
+const badge = i => `<img class="mark" alt="" src="assets/marks/${hosts[i].split('.')[0]}.svg">`
 const action=(id,label,extra='')=>`<button class="mini" data-action="${id}" ${extra}>${label}</button>`
 const target=i=>{
   const value=overrides[profile].get(i)

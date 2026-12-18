@@ -7,17 +7,17 @@
   <meta name="site-kind" content="software">
   <meta name="description" content="Clash Lite 轻量桌面代理客户端，支持 Windows、macOS 和 Linux。">
   <title>Clash Lite · 轻量桌面代理客户端</title>
-  <link rel="icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="sky.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="demo.js"></script>
-  <script defer src="releases.js"></script>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/demo.js"></script>
+  <script defer src="js/releases.js"></script>
 </head>
 <body id="top">
   <canvas aria-hidden="true" id="sky"></canvas>
   <header id="topbar">
-    <a class="brand" href="#top"><img src="icon.svg" alt="">Clash Lite</a>
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="">Clash Lite</a>
     <nav>
       <div class="jumps">
         <a href="#preview" data-en="Preview">演示</a>
@@ -26,7 +26,7 @@
         <a href="#updates" data-en="Updates">更新</a>
       </div>
       <a class="guide" href="https://github.com/ClashLite/Clash-Lite/blob/master/docs/GUIDE.md" data-en="Guide">使用手册</a>
-      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="github.svg" alt="">GitHub</a>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
       <div class="quick">
         <a href="#download" data-en="Download">下载</a>
         <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
@@ -70,7 +70,7 @@
       <div class="bar"><i></i><i></i><i></i><small data-en="Interactive preview">交互演示</small></div>
       <div class="app">
         <aside>
-          <strong class="brand"><img src="icon.svg" alt="">Clash Lite</strong>
+          <strong class="brand"><img src="assets/icon.svg" alt="">Clash Lite</strong>
           <button aria-pressed="true" data-en="Home">首页</button>
           <button aria-pressed="false" data-en="Proxies">代理</button>
           <button aria-pressed="false" data-en="Profiles">订阅</button>
@@ -90,9 +90,9 @@
           <h3 data-en="Route apps and websites">应用与网站分流</h3>
           <p data-en="Use a specific node for GitHub while keeping local services on a direct connection.">给 GitHub 指定节点，让内网服务保持直连。按应用或域名单独设置。</p>
           <div class="routes art">
-            <div><img src="github.svg" alt="">GitHub <i></i><b data-en="Tokyo">东京</b></div>
-            <div><img src="microsoft.svg" alt="">Microsoft <i></i><b>DIRECT</b></div>
-            <div><img src="telegram.svg" alt="">Telegram <i></i><b data-en="Hong Kong">香港</b></div>
+            <div><img src="assets/marks/github.svg" alt="">GitHub <i></i><b data-en="Tokyo">东京</b></div>
+            <div><img src="assets/marks/microsoft.svg" alt="">Microsoft <i></i><b>DIRECT</b></div>
+            <div><img src="assets/marks/telegram.svg" alt="">Telegram <i></i><b data-en="Hong Kong">香港</b></div>
           </div>
           <button data-tab="4" data-en="Try routing ↗">试试分流 ↗</button>
         </article>
@@ -119,9 +119,9 @@
           <h3 data-en="Follow each connection">查看连接去向</h3>
           <p data-en="Search by process, domain or IP to see the route and transfer size for each connection.">按进程、域名或 IP 搜索，查看每条连接的目标主机、代理链路和传输量。</p>
           <div class="flows art">
-            <div><img src="github.svg" alt="">github.com <span>128 KiB</span></div>
-            <div><img src="apple.svg" alt="">apple.com <span>38 KiB</span></div>
-            <div><img src="google.svg" alt="">google.com <span>557 KiB</span></div>
+            <div><img src="assets/marks/github.svg" alt="">github.com <span>128 KiB</span></div>
+            <div><img src="assets/marks/apple.svg" alt="">apple.com <span>38 KiB</span></div>
+            <div><img src="assets/marks/google.svg" alt="">google.com <span>557 KiB</span></div>
           </div>
           <button data-tab="3" data-en="Explore connections ↗">查看连接 ↗</button>
         </article>

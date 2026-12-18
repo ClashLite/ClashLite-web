@@ -98,7 +98,7 @@ async function refreshRelease() {
   if (expanded) loadHistory()
 }
 async function loadNotes() {
-  archive = await request('notes.json') || {}
+  archive = await request('data/notes.json') || {}
   versions = Object.keys(archive).map(tag=>({tag,body:archive[tag]})).sort(compare)
   showNotes()
   refreshRelease()
