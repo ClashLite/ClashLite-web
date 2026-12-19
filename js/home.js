@@ -1,4 +1,11 @@
 // Home page: hero download button, the interactive preview's state and the two teaser cards.
+// Sections that moved to their own pages keep their old home-page links working.
+{
+  const id = location.hash.slice(1)
+  if (id === 'updates') location.replace('changelog.html')
+  else if (id === 'download') location.replace('download.html')
+  else if (platforms.some(p => p[2] === id)) location.replace('download.html#'+id)
+}
 const tabs = [...document.querySelectorAll('aside button')]
 let page = 0, running = true, proxy = true, tun = false, selected = 0
 
