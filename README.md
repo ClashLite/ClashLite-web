@@ -7,13 +7,19 @@
 ## 目录
 
 ```
-index.html        页面结构与中英文文案（data-en 属性保存英文）
+index.html        首页：首屏、交互演示、功能介绍和各页面入口
+download.html     下载页：全部安装包、版本通道和安装说明
+changelog.html    更新日志：全部正式版的更新内容
+guide.html        使用手册（摘要，完整版链接到 Clash-Lite 仓库的 docs/GUIDE.md）
+faq.html          常见问题
 update.json       应用内更新清单，由发版脚本生成
 css/style.css     全部样式
-js/app.js         下载列表、平台识别、语言切换、顶栏
+js/site.js        各页面共用：顶栏、语言切换、平台识别、读取 GitHub Releases
+js/home.js        首页的下载按钮、版本卡片和演示状态
 js/demo.js        交互演示窗口
-js/releases.js    从 GitHub Releases 读取版本号、更新日志和下载文件
-js/sky.js         首屏星空背景
+js/download.js    下载页的安装包列表
+js/changelog.js   更新日志页的版本列表
+js/sky.js         页面顶部星空背景
 data/notes.json   GitHub 不可用时显示的历史更新日志
 assets/           应用图标与首页插画
 assets/marks/     演示用的网站图标及其许可证
@@ -21,7 +27,11 @@ assets/marks/     演示用的网站图标及其许可证
 
 ## 下载列表
 
-`js/releases.js` 读取 Clash-Lite 最新正式版的发布文件，预发布版本不会出现在官网上。`js/app.js` 按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 安装包，主按钮下载访客所在平台的安装包。新增系统、架构或格式时，同步修改 `js/app.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
+`js/site.js` 读取 Clash-Lite 最新正式版的发布文件，预发布版本不会出现在官网上。安装包按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 版本，首页和下载页的主按钮下载访客所在平台的安装包。新增系统、架构或格式时，同步修改 `js/site.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
+
+## 页面与文案
+
+各页面的顶栏和页脚是复制的同一段 HTML，改动时要一起改。短文案用 `data-en` 属性保存英文；整段文字写成两份，分别带 `data-lang="zh"` 和 `data-lang="en"`，由样式按当前语言显示。语言选择保存在浏览器本地，切换页面后保持不变。
 
 ## 更新清单
 
@@ -30,12 +40,12 @@ Clash Lite 检查更新时先读 `update.json`，清单不可用或没有本机�
 不要手改这个文件。发版上传后，在 Clash-Lite 仓库里运行：
 
 ```sh
-python3 scripts/update_manifest.py --tag v0.4.1 --dir artifacts \
-  --notes docs/releases/v0.4.1.md \
+python3 scripts/update_manifest.py --tag v0.5.0 --dir artifacts \
+  --notes changes.md \
   --merge ../ClashLite-web/update.json --output ../ClashLite-web/update.json
 ```
 
-预览版标签（如 `v0.5.0-beta.1`）只进入预览通道，并保留当前稳定版。正式版会替换旧条目。清单为空数组 `[]` 时，应用直接使用 GitHub。
+预览版标签（如 `v0.6.0-beta.1`）只进入预览通道，并保留当前稳定版。正式版会替换旧条目。清单为空数组 `[]` 时，应用直接使用 GitHub。
 
 ## 本地预览
 
@@ -43,7 +53,7 @@ python3 scripts/update_manifest.py --tag v0.4.1 --dir artifacts \
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-然后打开 <http://127.0.0.1:8000/>。下载列表和更新日志需要联网读取 GitHub；GitHub 接口限流时，下载按钮会退回到发布页链接。
+然后打开 <http://127.0.0.1:8000/>。下载列表和更新日志需要联网读取 GitHub；GitHub 接口限流时，下载按钮会退回到发布页链接，更新日志改用 `data/notes.json`。
 
 ## 部署
 

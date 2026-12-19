@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Download · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Clash Lite 安装包：Windows、macOS 和 Linux，附校验文件和安装说明。">
+  <title>下载 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/download.js"></script>
+</head>
+<body class="sub" id="top">
+  <canvas aria-hidden="true" id="sky"></canvas>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download" aria-current="page">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main>
+    <section class="page-head">
+      <h1 data-en="Download Clash Lite">下载 Clash Lite</h1>
+      <p data-en="Windows, macOS and Linux. Bring your own subscription.">Windows、macOS 和 Linux 三端可用，首次使用请导入自己的订阅。</p>
+      <div class="download single">
+        <a id="primary" href="#packages">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span>选择安装包</span><small></small>
+        </a>
+      </div>
+      <p class="version" id="version"></p>
+    </section>
+    <section class="doc">
+      <div class="panel" id="packages-panel">
+        <h2 data-en="All packages">全部安装包</h2>
+        <p data-en="Installers and portable builds for each system and architecture. Packages include the Concord core and geo data.">按系统和架构选择安装程序或便携版。安装包内含 Concord 内核和地理规则数据。</p>
+        <div id="packages"></div>
+        <p><a id="sums" href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="SHA256SUMS.txt checksums ↗">SHA256SUMS.txt 校验文件 ↗</a></p>
+      </div>
+      <div class="panel">
+        <h2 data-en="Stable or preview">稳定版与预览版</h2>
+        <div class="cards">
+          <div class="card">
+            <h3 data-en="Stable">稳定版</h3>
+            <p data-en="The latest fully tested release, for everyday use. The app checks it about 15 seconds after start and every 3 hours after that.">经过完整验证的最新正式版，适合日常使用。软件启动约 15 秒后检查，此后每 3 小时检查一次。</p>
+          </div>
+          <div class="card">
+            <h3 data-en="Preview">预览版</h3>
+            <p data-lang="zh">版本号带 <code>-alpha</code> 或 <code>-beta</code>，包含最新功能，可能不稳定。在「设置 → 版本与更新」改为预览版后，应用内才会推送。<a href="https://github.com/ClashLite/Clash-Lite/releases">全部版本 ↗</a></p>
+            <p data-lang="en">Tagged <code>-alpha</code> or <code>-beta</code>. Newest features, possibly unstable. Only offered in the app after switching the channel to preview in Settings → Version and updates. <a href="https://github.com/ClashLite/Clash-Lite/releases">All releases ↗</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 data-en="Install notes">安装说明</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Windows</h3>
+            <p data-lang="zh">安装程序未签名，首次运行可能出现 SmartScreen 提示。便携版请把 ZIP 完整解压到新目录，再运行 <code>clashlite.exe</code>。使用 TUN 需以管理员身份运行。</p>
+            <p data-lang="en">The installer is unsigned, so SmartScreen may warn on first run. For the portable build, extract the whole ZIP into a new folder and run <code>clashlite.exe</code>. TUN needs administrator rights.</p>
+          </div>
+          <div class="card">
+            <h3 data-en="macOS (experimental)">macOS（实验性）</h3>
+            <p data-lang="zh">需要 macOS 13 或更高版本。应用为临时签名，未经 Apple 公证，首次打开需在「系统设置 → 隐私与安全性」中允许。DMG 打开后把应用拖入「应用程序」。</p>
+            <p data-lang="en">Requires macOS 13 or later. The app is ad-hoc signed and not notarized, so allow it in System Settings → Privacy &amp; Security on first launch. Open the DMG and drag the app into Applications.</p>
+          </div>
+          <div class="card">
+            <h3>Linux</h3>
+            <p data-lang="zh">需要 GTK 4.14+ 和 glibc 2.38+。按发行版安装 DEB 或 RPM，或直接运行 AppImage。TAR.GZ 附带 <code>install-desktop.sh</code>，可注册桌面菜单图标。</p>
+            <p data-lang="en">Requires GTK 4.14+ and glibc 2.38+. Install the DEB or RPM for your distribution, or run the AppImage directly. The TAR.GZ includes <code>install-desktop.sh</code> to add a desktop menu entry.</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 data-en="Upgrading">升级</h2>
+        <p data-lang="zh">升级前先从托盘「退出」旧版。订阅、规则和设置保存在独立的数据目录，升级后继续使用。Windows 安装版沿用原安装目录即可覆盖升级，无需先卸载。也可以在应用内「设置 → 版本与更新」直接下载，安装前会再次校验 SHA-256。</p>
+        <p data-lang="en">Quit the old version from the tray before upgrading. Profiles, rules and settings live in a separate data folder and carry over. On Windows, installing into the same folder upgrades in place without uninstalling. You can also update from Settings → Version and updates in the app, which verifies SHA-256 again before installing.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/ClashLite/Clash-Lite/blob/main/LICENSE" data-en="Noncommercial license">非商业许可</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+    <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
+  </footer>
+</body>
+</html>

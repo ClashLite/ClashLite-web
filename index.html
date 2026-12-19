@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software">
+<html lang="zh-CN" data-type="software" data-title-en="Clash Lite · A lightweight desktop proxy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,37 +8,37 @@
   <meta name="description" content="Clash Lite 轻量桌面代理客户端，支持 Windows、macOS 和 Linux。">
   <title>Clash Lite · 轻量桌面代理客户端</title>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script defer src="js/sky.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/home.js"></script>
   <script defer src="js/demo.js"></script>
-  <script defer src="js/releases.js"></script>
 </head>
 <body id="top">
   <canvas aria-hidden="true" id="sky"></canvas>
   <header id="topbar">
     <a class="brand" href="#top"><img src="assets/icon.svg" alt="">Clash Lite</a>
     <nav>
-      <div class="jumps">
-        <a href="#preview" data-en="Preview">演示</a>
-        <a href="#features" data-en="Features">功能</a>
-        <a href="#download" data-en="Download">下载</a>
-        <a href="#updates" data-en="Updates">更新</a>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
       </div>
-      <a class="guide" href="https://github.com/ClashLite/Clash-Lite/blob/master/docs/GUIDE.md" data-en="Guide">使用手册</a>
       <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
       <div class="quick">
-        <a href="#download" data-en="Download">下载</a>
+        <a href="download.html" data-en="Download">下载</a>
         <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
         <div id="quick-menu" hidden></div>
       </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <button id="lang" lang="en">EN</button>
     </nav>
   </header>
   <main>
     <section class="intro" data-enter>
       <div class="release-slot">
-        <a id="release-badge" href="#updates" hidden>
+        <a id="release-badge" href="changelog.html" hidden>
           <strong></strong><span data-en="What's new">更新内容</span>
           <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -47,7 +47,7 @@
       <p class="tagline" data-en="A lightweight desktop proxy">轻量桌面代理客户端</p>
       <p data-en="Route traffic by app or website. Close the window and stay connected.">按应用和网站分流，关掉窗口，代理依然在后台运行。</p>
       <div class="download">
-        <a id="primary" href="https://github.com/ClashLite/Clash-Lite/releases/latest">
+        <a id="primary" href="download.html">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
           <span data-en="Download">下载桌面端</span>
         </a>
@@ -55,13 +55,13 @@
           <svg width="18" height="18" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
         </button>
         <ul hidden id="platforms">
-          <li><a href="#windows">Windows <small>x64 · EXE</small></a></li>
-          <li><a href="#windows-arm64">Windows <small>ARM64 · EXE</small></a></li>
-          <li><a href="#mac">macOS <small>Apple Silicon · DMG</small></a></li>
-          <li><a href="#mac-intel">macOS <small>Intel · DMG</small></a></li>
-          <li><a href="#linux">Linux <small>x64 · DEB / AppImage</small></a></li>
-          <li><a href="#linux-arm64">Linux <small>ARM64 · DEB / AppImage</small></a></li>
-          <li><a href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="All downloads ↗">全部下载 ↗</a></li>
+          <li><a href="download.html#windows">Windows <small>x64 · EXE</small></a></li>
+          <li><a href="download.html#windows-arm64">Windows <small>ARM64 · EXE</small></a></li>
+          <li><a href="download.html#mac">macOS <small>Apple Silicon · DMG</small></a></li>
+          <li><a href="download.html#mac-intel">macOS <small>Intel · DMG</small></a></li>
+          <li><a href="download.html#linux">Linux <small>x64 · DEB / AppImage</small></a></li>
+          <li><a href="download.html#linux-arm64">Linux <small>ARM64 · DEB / AppImage</small></a></li>
+          <li><a href="download.html" data-en="All downloads">全部下载</a></li>
         </ul>
       </div>
     </section>
@@ -127,24 +127,38 @@
         </article>
       </div>
     </section>
-    <section class="install" id="download">
-      <h2 data-en="Download Clash Lite">下载 Clash Lite</h2>
-      <p data-en="Bring your own subscription URL or local YAML or JSON profile.">首次使用时，请导入自己的订阅链接或本地 YAML、JSON 配置。</p>
-      <ul class="facts">
-        <li data-en="The app checks the stable channel about every 3 hours. Switch to preview in Settings.">软件默认约每 3 小时检查稳定版，也可在设置里改为预览版。</li>
-        <li data-en="Packages are grouped by system. Linux installs the DEB, RPM or AppImage that matches this computer.">安装包按系统分组。Linux 安装与本机匹配的 DEB、RPM 或 AppImage。</li>
-      </ul>
-      <div id="packages"></div>
-      <a class="all" href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="Release notes and checksums ↗">更新日志与校验文件 ↗</a>
-    </section>
-    <section class="history" id="updates">
-      <h2 data-en="Release notes">更新日志</h2>
-      <div id="notes" aria-live="polite"></div>
-      <button hidden id="older" aria-expanded="false" aria-controls="notes">查看更多</button>
+    <section class="teasers" aria-label="更多 / More">
+      <article class="teaser">
+        <h2 data-en="Download Clash Lite">下载 Clash Lite</h2>
+        <p data-en="Installers for Windows, macOS and Linux, with checksums and install notes for each system.">Windows、macOS 和 Linux 安装包，附校验文件和各系统的安装说明。</p>
+        <ul class="platforms">
+          <li>Windows 10 / 11</li>
+          <li>macOS 13+</li>
+          <li>Linux · GTK 4.14+</li>
+        </ul>
+        <a class="go" href="download.html"><span data-en="All downloads">全部下载</span> →</a>
+      </article>
+      <article class="teaser">
+        <h2 data-en="Latest release">最新版本</h2>
+        <p id="latest-version"></p>
+        <ul id="latest-notes"></ul>
+        <p id="latest-more" hidden></p>
+        <a class="go" href="changelog.html"><span data-en="Full changelog">完整更新日志</span> →</a>
+      </article>
+      <article class="teaser">
+        <h2 data-en="User guide">使用手册</h2>
+        <p data-en="Import a subscription, pick nodes, turn on the system proxy or TUN, and write your own rules.">导入订阅、选择节点、开启系统代理或 TUN，再按需写自己的规则。</p>
+        <a class="go" href="guide.html"><span data-en="Read the guide">阅读手册</span> →</a>
+      </article>
+      <article class="teaser">
+        <h2 data-en="FAQ">常见问题</h2>
+        <p data-en="Security warnings on install, macOS refusing to open the app, busy ports, where your data lives, and more.">安装时的安全提示、macOS 打不开、端口被占用、数据存在哪里等问题。</p>
+        <a class="go" href="faq.html"><span data-en="See answers">查看解答</span> →</a>
+      </article>
     </section>
   </main>
   <footer>
-    <a href="https://github.com/ClashLite/Clash-Lite/blob/master/LICENSE" data-en="Noncommercial license">非商业许可</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/blob/main/LICENSE" data-en="Noncommercial license">非商业许可</a>
     <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
     <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
   </footer>

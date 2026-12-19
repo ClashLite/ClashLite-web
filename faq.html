@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="FAQ · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Clash Lite 常见问题：安装提示、macOS 打开、端口、TUN、数据存储和许可。">
+  <title>常见问题 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/site.js"></script>
+</head>
+<body class="sub" id="top">
+  <canvas aria-hidden="true" id="sky"></canvas>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ" aria-current="page">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main>
+    <section class="page-head">
+      <h1 data-en="FAQ">常见问题</h1>
+      <p data-en="Quick answers about installing and using Clash Lite.">安装和使用 Clash Lite 时最常遇到的问题。</p>
+    </section>
+    <section class="doc faq">
+        <h2 data-en="Install and upgrade">安装与升级</h2>
+        <details id="smartscreen">
+          <summary data-en="Windows says “Windows protected your PC”. What now?">Windows 提示“已保护你的电脑”怎么办？</summary>
+          <div class="answer">
+            <p data-lang="zh">安装程序目前没有签名，SmartScreen 会对未签名程序提示。确认文件来自 <a href="download.html">下载页</a> 或 GitHub 发布页，并可用 <code>SHA256SUMS.txt</code> 核对后，点「更多信息 → 仍要运行」。</p>
+            <p data-lang="en">The installer is not signed yet, so SmartScreen warns about it. Make sure the file came from the <a href="download.html">download page</a> or GitHub releases, optionally check it against <code>SHA256SUMS.txt</code>, then choose More info → Run anyway.</p>
+          </div>
+        </details>
+        <details id="macos-open">
+          <summary data-en="macOS says the app cannot be opened or the developer cannot be verified.">macOS 提示无法打开或无法验证开发者？</summary>
+          <div class="answer">
+            <p data-lang="zh">macOS 版为实验性，应用只做了临时签名，未经 Apple 公证。首次打开时到「系统设置 → 隐私与安全性」中允许 Clash Lite 运行即可。需要 macOS 13 或更高版本。</p>
+            <p data-lang="en">The macOS build is experimental: it is ad-hoc signed and not notarized by Apple. Allow Clash Lite in System Settings → Privacy &amp; Security the first time you open it. macOS 13 or later is required.</p>
+          </div>
+        </details>
+        <details id="linux-start">
+          <summary data-en="The Linux build will not start.">Linux 上启动不了？</summary>
+          <div class="answer">
+            <p data-lang="zh">Linux 版需要 GTK 4.14+ 和 glibc 2.38+，较旧的发行版无法运行。请确认系统版本，并选择与本机架构（x64 或 ARM64）一致的安装包。</p>
+            <p data-lang="en">The Linux build needs GTK 4.14+ and glibc 2.38+, so older distributions cannot run it. Check your system version and pick the package matching your architecture (x64 or ARM64).</p>
+          </div>
+        </details>
+        <details id="upgrade">
+          <summary data-en="Will upgrading lose my profiles and settings?">升级会丢失订阅和设置吗？</summary>
+          <div class="answer">
+            <p data-lang="zh">不会。订阅、规则和设置保存在独立的数据目录。升级前先从托盘「退出」旧版，再安装新版即可；Windows 安装版覆盖安装到原目录，无需先卸载。</p>
+            <p data-lang="en">No. Profiles, rules and settings live in a separate data folder. Quit the old version from the tray, then install the new one. On Windows, install into the same folder; no need to uninstall first.</p>
+          </div>
+        </details>
+        <details id="verify">
+          <summary data-en="How do I check a download has not been tampered with?">怎么确认下载的文件没有被篡改？</summary>
+          <div class="answer">
+            <p data-lang="zh">每个版本的发布页都附有 <code>SHA256SUMS.txt</code>，用系统自带工具计算安装包的 SHA-256 并与其中对应的一行比对。应用内更新会自动校验 SHA-256。</p>
+            <p data-lang="en">Every release ships <code>SHA256SUMS.txt</code>. Compute the SHA-256 of your package with a built-in tool and compare it with the matching line. In-app updates check SHA-256 automatically.</p>
+          </div>
+        </details>
+        <h2 data-en="Using Clash Lite">使用</h2>
+        <details id="close">
+          <summary data-en="Does the proxy keep running after I close the window?">关掉窗口后代理还在运行吗？</summary>
+          <div class="answer">
+            <p data-lang="zh">是的。关闭窗口只隐藏界面，托盘和代理继续工作。要停止代理，请在首页或托盘停止服务；要完全退出，在托盘选择「退出」。</p>
+            <p data-lang="en">Yes. Closing the window only hides it; the tray and proxy keep working. Stop the service from Home or the tray, or choose Quit in the tray to exit completely.</p>
+          </div>
+        </details>
+        <details id="import">
+          <summary data-en="Importing a subscription fails.">订阅导入失败？</summary>
+          <div class="answer">
+            <p data-lang="zh">订阅需为 UTF-8 编码、不超过 8 MiB 的 Clash YAML，也可以是分享链接或 Base64 节点列表。如果链接返回的是网页（例如登录页或错误页），会直接提示并保留原有内容。远程导入使用系统 curl，建议使用 HTTPS 链接。</p>
+            <p data-lang="en">Profiles must be UTF-8 Clash YAML up to 8 MiB, or share links or a Base64 node list. If the URL returns a web page (such as a login or error page) you get a message and the old copy stays. Remote imports use the system curl; HTTPS URLs are recommended.</p>
+          </div>
+        </details>
+        <details id="rules-mode">
+          <summary data-en="My routing rules have no effect.">设置的分流规则没有生效？</summary>
+          <div class="answer">
+            <p data-lang="zh">分流只在规则模式下生效，全局和直连模式会忽略它们。应用分流按进程文件名匹配，需要能识别连接来源的进程。</p>
+            <p data-lang="en">Routing only applies in rule mode; global and direct modes ignore it. App rules match the process file name, so the connection’s process must be identifiable.</p>
+          </div>
+        </details>
+        <details id="apps-ignore">
+          <summary data-en="Some apps ignore the proxy.">有些程序不走代理？</summary>
+          <div class="answer">
+            <p data-lang="zh">系统代理只覆盖遵循系统代理设置的应用。终端或其他不读取系统设置的程序，可以手动指向本机混合端口（默认 7890），或开启 TUN。</p>
+            <p data-lang="en">The system proxy only covers apps that honor system proxy settings. For terminals and other apps, point them at the local mixed port (7890 by default) or turn on TUN.</p>
+          </div>
+        </details>
+        <details id="port">
+          <summary data-en="What if the port is already in use?">端口被占用怎么办？</summary>
+          <div class="answer">
+            <p data-lang="zh">默认会自动向后尝试，最多 255 个端口，实际地址显示在设置页。也可以在设置里指定自己的混合端口。Clash Lite 只在本机回环地址监听；Windows 和 Linux 可以按需开启局域网连接。</p>
+            <p data-lang="en">By default Clash Lite tries up to 255 higher ports and shows the actual address in Settings. You can also set your own mixed port. It only listens on loopback; Windows and Linux can optionally allow LAN connections.</p>
+          </div>
+        </details>
+        <details id="tun">
+          <summary data-en="What is the difference between TUN and the system proxy?">TUN 和系统代理有什么区别？</summary>
+          <div class="answer">
+            <p data-lang="zh">系统代理修改系统的代理设置，只影响遵循它的应用；TUN 创建虚拟网卡，能接管更多流量。Windows 上 TUN 需以管理员身份运行，macOS 和 Linux 的 TUN 为实验性，首次需授权。开启 TUN 前请退出其他 VPN。</p>
+            <p data-lang="en">The system proxy changes system proxy settings and only affects apps that follow them; TUN creates a virtual adapter and captures more traffic. On Windows TUN needs administrator rights; on macOS and Linux it is experimental and asks for authorization once. Quit other VPNs before turning it on.</p>
+          </div>
+        </details>
+        <details id="crash">
+          <summary data-en="What happens if the core crashes?">内核意外退出了怎么办？</summary>
+          <div class="answer">
+            <p data-lang="zh">默认会自动重启，5 分钟内最多 3 次，并恢复原来的系统代理或 TUN。仍有问题时，可在测试页「诊断」运行一键诊断，把复制的报告附在<a href="https://github.com/ClashLite/Clash-Lite/issues">问题反馈</a>里。</p>
+            <p data-lang="en">It restarts automatically, up to 3 times in 5 minutes, and restores the system proxy or TUN. If problems persist, run Diagnostics on the Tests page and attach the copied report to an <a href="https://github.com/ClashLite/Clash-Lite/issues">issue</a>.</p>
+          </div>
+        </details>
+        <h2 data-en="Data and more">数据与其他</h2>
+        <details id="data">
+          <summary data-en="Where is my data stored? Is it uploaded?">数据存在哪里？会上传吗？</summary>
+          <div class="answer">
+            <p data-lang="zh">订阅、配置和偏好保存在本机的 <code>app.clashlite.desktop/core</code> 数据目录。日志只保存在内存中，流量统计只保存在本机，保留 90 天。详见<a href="guide.html#data">使用手册</a>。</p>
+            <p data-lang="en">Profiles, configs and preferences are stored locally in the <code>app.clashlite.desktop/core</code> data folder. Logs stay in memory and traffic history stays on this device for 90 days. See the <a href="guide.html#data">guide</a>.</p>
+          </div>
+        </details>
+        <details id="mobile">
+          <summary data-en="Is there a mobile version?">有手机版吗？</summary>
+          <div class="answer">
+            <p data-lang="zh">目前只有 Windows、macOS 和 Linux 桌面版，Android 和 iOS 计划在 1.0 之后再考虑。</p>
+            <p data-lang="en">Not yet. Clash Lite is desktop-only for Windows, macOS and Linux; Android and iOS are planned after 1.0.</p>
+          </div>
+        </details>
+        <details id="license">
+          <summary data-en="Is it free? Can I use it commercially?">可以免费使用吗？能用于商业用途吗？</summary>
+          <div class="answer">
+            <p data-lang="zh">个人使用、学习、修改和提交 PR 都可以。原创代码以 PolyForm Noncommercial 1.0.0 发布，未经另行授权不得用于盈利，例如售卖客户端、付费分发或作为收费代理服务的一部分。随包的 Concord 内核为 GPL-3.0-or-later。</p>
+            <p data-lang="en">Personal use, learning, modifying and sending PRs are all fine. The original code is under PolyForm Noncommercial 1.0.0, so it may not be used for profit without separate permission, such as selling the client, paid distribution or bundling it with a paid proxy service. The bundled Concord core is GPL-3.0-or-later.</p>
+          </div>
+        </details>
+      <p data-lang="zh">没有找到答案？到 <a href="https://github.com/ClashLite/Clash-Lite/issues">GitHub</a> 提交问题，或加入 <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram 群</a>。</p>
+      <p data-lang="en">Still stuck? Open an issue on <a href="https://github.com/ClashLite/Clash-Lite/issues">GitHub</a> or join the <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram group</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/ClashLite/Clash-Lite/blob/main/LICENSE" data-en="Noncommercial license">非商业许可</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+    <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
+  </footer>
+</body>
+</html>

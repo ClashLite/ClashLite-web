@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Guide · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Clash Lite 使用手册：导入订阅、选择节点、系统代理、TUN 和分流规则。">
+  <title>使用手册 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/site.js"></script>
+</head>
+<body class="sub" id="top">
+  <canvas aria-hidden="true" id="sky"></canvas>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide" aria-current="page">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main>
+    <section class="page-head">
+      <h1 data-en="User guide">使用手册</h1>
+      <p data-en="From your first subscription to routing rules, system proxy and TUN.">从导入第一份订阅，到分流规则、系统代理和 TUN。</p>
+    </section>
+    <section class="doc">
+      <div class="guide-layout">
+        <nav class="toc" aria-label="目录 / Contents">
+          <a href="#start" data-en="Getting started">开始使用</a>
+          <a href="#profiles" data-en="Profiles">订阅</a>
+          <a href="#nodes" data-en="Nodes and groups">节点与分组</a>
+          <a href="#rules" data-en="Routing rules">分流规则</a>
+          <a href="#network" data-en="System proxy and TUN">系统代理与 TUN</a>
+          <a href="#tests" data-en="Tests and diagnostics">测试与诊断</a>
+          <a href="#settings" data-en="Settings and updates">设置与更新</a>
+          <a href="#data" data-en="Data and privacy">数据与隐私</a>
+        </nav>
+        <div>
+        <section class="panel" id="start">
+          <h2 data-en="Getting started">开始使用</h2>
+          <ol data-lang="zh">
+            <li><a href="download.html">下载</a>并安装，或把便携包完整解压到新目录后启动。</li>
+            <li>在「订阅」导入订阅链接、本地 Clash YAML，或 ss、vmess、vless、trojan、hysteria2、tuic 分享链接和 Base64 节点列表。文件须为 UTF-8，最大 8 MiB。</li>
+            <li>有可用订阅后内核自动启动。到首页打开系统代理或 TUN，在「节点」页选择节点（旧版本中叫「代理」）。</li>
+          </ol>
+          <ol data-lang="en">
+            <li><a href="download.html">Download</a> and install, or extract the portable build into a new folder and launch it.</li>
+            <li>In Profiles, import a subscription URL, a local Clash YAML, or ss, vmess, vless, trojan, hysteria2 and tuic share links or a Base64 node list. Files must be UTF-8 and at most 8 MiB.</li>
+            <li>The core starts once a usable profile exists. Turn on the system proxy or TUN on Home, then pick a node on the Nodes page (called Proxies in older versions).</li>
+          </ol>
+          <p data-lang="zh">关闭窗口只隐藏界面，托盘和代理继续运行；要完全停止，请在托盘选择「退出」。托盘菜单还可以切换出站模式、订阅、节点、系统代理和 TUN。</p>
+          <p data-lang="en">Closing the window only hides it. The tray and the proxy keep running; choose Quit in the tray to stop completely. The tray menu also switches outbound mode, profile, node, system proxy and TUN.</p>
+        </section>
+        <section class="panel" id="profiles">
+          <h2 data-en="Profiles">订阅</h2>
+          <p data-lang="zh">每个本地文件或 HTTP(S) 链接对应一张订阅卡片，可切换、更新、重命名、更换来源或移除。更新时先校验，通过后才替换缓存；返回登录页或错误页时直接提示，不会覆盖已有内容。导入分享链接会自动生成「节点选择」「自动选择」分组。</p>
+          <p data-lang="en">Each local file or HTTP(S) link becomes a profile card that you can switch, update, rename, re-point or remove. Updates are validated before replacing the cache; if the server returns a login or error page, you get a message and the old copy stays. Share links get automatic “Select” and “Auto” groups.</p>
+          <div class="cards">
+            <div class="card">
+              <h3 data-en="Auto update">自动更新</h3>
+              <p data-lang="zh">在「订阅 → 管理」为远程订阅单独开启，默认每 60 分钟，可设 1 至 10080 分钟。关掉窗口后托盘仍会更新。</p>
+              <p data-lang="en">Enable it per remote profile under Profiles → Manage. Defaults to every 60 minutes, configurable from 1 to 10080. Updates continue while only the tray is open.</p>
+            </div>
+            <div class="card">
+              <h3 data-en="Edit local files">编辑本地文件</h3>
+              <p data-lang="zh">本地订阅可在内置 YAML / JSON 编辑器里修改，「保存并应用」会先校验再写入原文件。</p>
+              <p data-lang="en">Local profiles open in the built-in YAML / JSON editor. Save and apply validates before writing the original file.</p>
+            </div>
+            <div class="card">
+              <h3 data-en="Backup and restore">备份与恢复</h3>
+              <p data-lang="zh">订阅页底部可导出 JSON 备份，包含设置、DNS 和各订阅内容。订阅链接默认不导出，恢复时只追加，不覆盖现有订阅。</p>
+              <p data-lang="en">Export a JSON backup with settings, DNS and every profile from the bottom of Profiles. Subscription URLs are left out unless you opt in. Restoring only adds profiles; existing ones are never overwritten.</p>
+            </div>
+          </div>
+        </section>
+        <section class="panel" id="nodes">
+          <h2 data-en="Nodes and groups">节点与分组</h2>
+          <p data-lang="zh">服务运行后，可在规则、全局和直连三种模式间切换，展开分组搜索并切换节点。节点按名称识别地区并显示国旗，可按地区筛选、按延迟排序、隐藏超时节点。</p>
+          <p data-lang="en">While the service runs you can switch between rule, global and direct modes, expand groups, search and switch nodes. Nodes show a flag based on their name and can be filtered by region, sorted by latency, or have timeouts hidden.</p>
+          <p data-lang="zh">「测试延迟」测的是连接耗时：低于 100 ms 为绿色，100–299 ms 蓝色，300–500 ms 黄色，更慢或超时为红色。下载速度请到测试页的「测速」查看，测速会产生实际流量。</p>
+          <p data-lang="en">Latency tests measure connection time: green below 100 ms, blue for 100–299 ms, yellow for 300–500 ms and red for slower or timed out. For download speed use the Speed tab on the Tests page, which uses real traffic.</p>
+          <p data-lang="zh">工具栏的「新建分组」可创建 select、url-test、fallback、load-balance 自定义分组，成员可选节点和其他分组。自定义分组按订阅保存在本机，不修改订阅文件。</p>
+          <p data-lang="en">New group in the toolbar creates select, url-test, fallback or load-balance groups from nodes and other groups. Custom groups are saved locally per profile and never modify the subscription file.</p>
+        </section>
+        <section class="panel" id="rules">
+          <h2 data-en="Routing rules">分流规则</h2>
+          <p class="note" data-lang="zh">分流只在<strong>规则模式</strong>下生效。保存分流会重启正在运行的服务，现有连接会断开。</p>
+          <p class="note" data-lang="en">Routing only applies in <strong>rule mode</strong>. Saving a rule restarts the running service and drops existing connections.</p>
+          <div class="cards">
+            <div class="card">
+              <h3 data-en="Apps and websites">应用与网站分流</h3>
+              <p data-lang="zh">按进程名或应用名称搜索，选择直连或代理组；也可输入网站域名按后缀分流。在连接页点击进程可直接跳到这里。</p>
+              <p data-lang="en">Search by process or app name and choose direct or a proxy group, or enter a website domain to route by suffix. Clicking a process on the Connections page jumps here.</p>
+            </div>
+            <div class="card">
+              <h3 data-en="Custom rules">自定义规则</h3>
+              <p data-lang="zh">支持 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、IP-CIDR、GEOSITE、GEOIP、PROCESS-NAME 和 RULE-SET，排在订阅规则之前，保存前由内核校验。</p>
+              <p data-lang="en">Supports DOMAIN, DOMAIN-SUFFIX, DOMAIN-KEYWORD, IP-CIDR, GEOSITE, GEOIP, PROCESS-NAME and RULE-SET. They run before subscription rules and are checked by the core before saving.</p>
+            </div>
+            <div class="card">
+              <h3 data-en="Remote rule sets">远程规则集</h3>
+              <p data-lang="zh">添加 http(s) 规则集，支持 domain、ipcidr、classical 三种类型和 yaml、text、mrs 三种格式。</p>
+              <p data-lang="en">Add http(s) rule sets of type domain, ipcidr or classical, in yaml, text or mrs format.</p>
+            </div>
+          </div>
+        </section>
+        <section class="panel" id="network">
+          <h2 data-en="System proxy and TUN">系统代理与 TUN</h2>
+          <p data-lang="zh">系统代理只覆盖遵循系统设置的应用；TUN 通过虚拟网卡接管更多流量。两者可以单独或同时开启。关闭开关、停止服务或退出时，Clash Lite 只恢复仍由它写入的设置，其他软件改过的项会保留。</p>
+          <p data-lang="en">The system proxy covers apps that follow system settings; TUN captures more traffic through a virtual adapter. Use either or both. When you turn them off, stop or quit, Clash Lite restores only the settings it still owns and leaves changes made by other software alone.</p>
+          <div class="table">
+            <table>
+              <thead><tr><th data-en="Feature">功能</th><th>Windows</th><th data-en="macOS (experimental)">macOS（实验性）</th><th>Linux</th></tr></thead>
+              <tbody>
+                <tr><td data-en="System proxy">系统代理</td><td data-en="Supported">支持</td><td data-en="Supported, authorize once">支持，首次需授权</td><td data-en="GNOME and KDE; other desktops via GNOME proxy settings (experimental)">GNOME、KDE 支持；其他桌面通过 GNOME 代理设置接管（实验性）</td></tr>
+                <tr><td>TUN</td><td data-en="Run as administrator">支持，需管理员身份</td><td data-en="Experimental, authorize once">实验性，首次需授权</td><td data-en="Experimental, authorize once via pkexec">实验性，首次通过 pkexec 授权</td></tr>
+                <tr><td data-en="LAN connections">局域网连接</td><td data-en="Supported">支持</td><td data-en="Not supported">不支持</td><td data-en="Supported">支持</td></tr>
+                <tr><td data-en="Global hotkeys">全局快捷键</td><td data-en="Experimental">支持（实验性）</td><td data-en="Experimental">支持（实验性）</td><td data-en="Via the desktop shortcuts portal (experimental)">依赖桌面的全局快捷键门户（实验性）</td></tr>
+                <tr><td data-en="Autostart and tray">开机自启、托盘</td><td data-en="Supported">支持</td><td data-en="Supported (menu bar)">支持（菜单栏）</td><td data-en="Supported">支持</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p data-lang="zh">开启 TUN 前请先退出其他 VPN 或代理接管。Linux TUN 需要已安装 polkit 和 setcap（libcap），授权时会安装一份只带 <code>cap_net_admin</code> 能力的内核副本。</p>
+          <p data-lang="en">Quit other VPNs or proxy tools before turning on TUN. On Linux, TUN needs polkit and setcap (libcap); authorizing installs a copy of the core that only carries the <code>cap_net_admin</code> capability.</p>
+        </section>
+        <section class="panel" id="tests">
+          <h2 data-en="Tests and diagnostics">测试与诊断</h2>
+          <p data-lang="zh">测试页分为四个标签：「连通性」检查常用网站能否通过当前代理访问；「测速」下载文件片段比较节点速度；「诊断」一键检查内核、端口、系统代理与 TUN、DNS 和联网，并可复制不含订阅链接、密钥和节点地址的报告；「流量统计」显示近 30 天每天的用量。</p>
+          <p data-lang="en">The Tests page has four tabs. Connectivity checks common sites through the current proxy. Speed downloads file chunks to compare nodes. Diagnostics checks the core, ports, system proxy and TUN, DNS and internet access in one go, and copies a report without subscription URLs, keys or node addresses. Traffic shows daily usage for the last 30 days.</p>
+          <p data-lang="zh">日志页的内核日志只保存在内存中，最多 1000 条。信息和调试级别会记录访问的域名，排查完毕后建议调回「警告」。</p>
+          <p data-lang="en">Core logs on the Logs page stay in memory only, up to 1000 entries. Info and debug levels include visited domains, so switch back to Warning when you are done.</p>
+        </section>
+        <section class="panel" id="settings">
+          <h2 data-en="Settings and updates">设置与更新</h2>
+          <ul data-lang="zh">
+            <li><strong>端口</strong>：只在本机回环地址监听，默认混合端口 7890。端口被占用时自动向后尝试，最多 255 个。</li>
+            <li><strong>局域网连接</strong>：Windows 和 Linux 可在「本地代理」开启，只接受回环、私有和链路本地地址的连接，默认关闭。</li>
+            <li><strong>DNS</strong>：可开启加密 DNS 或自定义 DNS，只影响内核内部解析，不修改系统 DNS。</li>
+            <li><strong>内核自动重启</strong>：内核意外退出时自动重启，5 分钟内最多 3 次，并恢复原来的系统代理或 TUN。</li>
+            <li><strong>版本与更新</strong>：可选稳定版或预览版通道，下载后校验 SHA-256，支持断点续传。</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>Ports</strong>: listens on loopback only, mixed port 7890 by default. If a port is busy it tries up to 255 higher ports.</li>
+            <li><strong>LAN connections</strong>: available on Windows and Linux under Local proxy, off by default. Only loopback, private and link-local clients are accepted.</li>
+            <li><strong>DNS</strong>: turn on encrypted or custom DNS. This only affects resolution inside the core; system DNS is untouched.</li>
+            <li><strong>Core auto-restart</strong>: if the core exits unexpectedly it restarts up to 3 times in 5 minutes and restores the system proxy or TUN.</li>
+            <li><strong>Version and updates</strong>: choose the stable or preview channel. Downloads are checked against SHA-256 and can resume.</li>
+          </ul>
+        </section>
+        <section class="panel" id="data">
+          <h2 data-en="Data and privacy">数据与隐私</h2>
+          <p data-lang="zh">订阅地址、配置和偏好保存在本机数据目录 <code>app.clashlite.desktop/core</code> 下，这个目录可能含有订阅令牌和节点密码，请不要分享。</p>
+          <p data-lang="en">Profile URLs, configs and preferences live in the local data folder <code>app.clashlite.desktop/core</code>. It may contain subscription tokens and node passwords, so do not share it.</p>
+          <div class="table">
+            <table>
+              <tbody>
+                <tr><th>Windows</th><td><code>%LOCALAPPDATA%</code></td></tr>
+                <tr><th>macOS</th><td><code>~/Library/Application Support</code></td></tr>
+                <tr><th>Linux</th><td><code>$XDG_DATA_HOME</code> <span data-en="or">或</span> <code>~/.local/share</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p data-lang="zh">Windows 用 DPAPI 加密保存的订阅链接；macOS 和 Linux 可在「系统设置 → 保护订阅链接」开启加密。流量统计只保存在本机，保留 90 天。完整说明见 <a href="https://github.com/ClashLite/Clash-Lite/blob/main/docs/GUIDE.md">GitHub 上的使用与开发手册</a>。</p>
+          <p data-lang="en">Windows encrypts saved subscription URLs with DPAPI; on macOS and Linux turn on Protect subscription URLs in System settings. Traffic history stays on this device for 90 days. For every detail, see the <a href="https://github.com/ClashLite/Clash-Lite/blob/main/docs/GUIDE.md">full guide on GitHub</a> (Chinese).</p>
+        </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/ClashLite/Clash-Lite/blob/main/LICENSE" data-en="Noncommercial license">非商业许可</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+    <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
+  </footer>
+</body>
+</html>

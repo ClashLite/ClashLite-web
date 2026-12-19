@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Changelog · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Clash Lite 每个正式版的更新内容。">
+  <title>更新日志 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/changelog.js"></script>
+</head>
+<body class="sub" id="top">
+  <canvas aria-hidden="true" id="sky"></canvas>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog" aria-current="page">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main>
+    <section class="page-head">
+      <h1 data-en="Changelog">更新日志</h1>
+      <p data-en="What changed in every stable release, newest first.">每个正式版的更新内容，最新版本在前。</p>
+    </section>
+    <section class="doc">
+      <div class="panel">
+        <div class="versions" id="versions"></div>
+        <p data-lang="zh">预览版的更新说明见 <a href="https://github.com/ClashLite/Clash-Lite/releases">GitHub 发布页</a>。</p>
+        <p data-lang="en">Notes for preview builds are on the <a href="https://github.com/ClashLite/Clash-Lite/releases">GitHub releases page</a>.</p>
+      </div>
+      <div class="panel changes">
+        <div id="notes" aria-live="polite"></div>
+        <p id="notes-status" data-en="Loading release notes…">正在读取更新内容…</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/ClashLite/Clash-Lite/blob/main/LICENSE" data-en="Noncommercial license">非商业许可</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+    <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
+  </footer>
+</body>
+</html>
