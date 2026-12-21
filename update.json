@@ -1,10 +1,10 @@
 [
   {
     "platform": "windows",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-windows-x64.zip",
-    "sha256": "b975a30791e6b641914a4f4595ed90633856a1089b4db25fa93cd4a71e723ee3",
-    "size": 28771819,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-windows-x64.zip",
+    "sha256": "f7eced6f3ff6718b02383effef9da20e378f3b9ee7c581825c5ee91a9e7e417a",
+    "size": 28771766,
     "abis": [
       "x86_64",
       "x64"
@@ -19,10 +19,10 @@
   },
   {
     "platform": "windows",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-windows-x64-setup.exe",
-    "sha256": "1340694b04e99d1a03ec354a1e01965d72f8248aa012ecdfab30191c120fa0a0",
-    "size": 21199965,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-windows-x64-setup.exe",
+    "sha256": "d6e3a8d8031130643d9c5ffe9cd5c2dc71a9495a5c8b24fddad90f358b79ef3d",
+    "size": 21203630,
     "abis": [
       "x86_64",
       "x64"
@@ -37,10 +37,10 @@
   },
   {
     "platform": "windows",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-windows-arm64.zip",
-    "sha256": "4b0a61115ee3052a623f9d3d5746b4bc0195691e6780a7597a1f9cfbeff7a734",
-    "size": 27215114,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-windows-arm64.zip",
+    "sha256": "5614a977d8a6ce855bc37b4a9cb82b5162e6f0c2978104f46c3e2f7c11c899e0",
+    "size": 27215485,
     "abis": [
       "arm64",
       "aarch64"
@@ -55,10 +55,10 @@
   },
   {
     "platform": "windows",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-windows-arm64-setup.exe",
-    "sha256": "6bae311d541d27433b966b9e935656c393d65d8cbb4b36b167e1f82cbf1af3ff",
-    "size": 19960432,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-windows-arm64-setup.exe",
+    "sha256": "8e50f959c0f9840526a7c9d2e6cb04d7d25a603fb4817cad43182df9f1b5d86b",
+    "size": 19955975,
     "abis": [
       "arm64",
       "aarch64"
@@ -73,10 +73,10 @@
   },
   {
     "platform": "macos",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-macos-x64.dmg",
-    "sha256": "d04f341527fc8b625d3ba3aa79d3f60ce912eb4ca166bd7a9bea809dd03b9b79",
-    "size": 27562755,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-macos-x64.dmg",
+    "sha256": "265ac5cfb63cc823d38ea740e26f623724280bc90ac6b6fcb9e7858fe6b30179",
+    "size": 27562758,
     "abis": [
       "x86_64",
       "x64"
@@ -91,10 +91,10 @@
   },
   {
     "platform": "macos",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-macos-arm64.dmg",
-    "sha256": "b7af2647a8654138b8c5d84da7b7c0da7040375a80b2124586a71f8843c39edd",
-    "size": 25695030,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-macos-arm64.dmg",
+    "sha256": "e6e4b2b539779699396bf86970d7e819662e35d39c8ba9f46040453173f6f115",
+    "size": 25694891,
     "abis": [
       "arm64",
       "aarch64"
@@ -109,10 +109,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-x64.zip",
-    "sha256": "a0c6dfa7e10cf115b1d10df68bcb7239eff5103341b71a459587602d7d092bc5",
-    "size": 28272331,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-x64.zip",
+    "sha256": "639fec8c41cc72ddf8493fe9402f0d70dddd8059373d7967af2f523d30c0416a",
+    "size": 28272569,
     "abis": [
       "x86_64",
       "x64"
@@ -127,10 +127,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-x64.rpm",
-    "sha256": "70e384efd7d464a4928f6b3c2cc716e9405edaff880cf65a6a0b2a465d51f2b9",
-    "size": 28419134,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-x64.rpm",
+    "sha256": "083ce464297082308811c85b68f93c48f3506e6f5cae432b56f81a9ee33b590b",
+    "size": 28419236,
     "abis": [
       "x86_64",
       "x64"
@@ -145,10 +145,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-x64.deb",
-    "sha256": "12333b751ba8c9808cbd8f01267384ec55a26162e3c1cbe78147d207704db0ed",
-    "size": 22260470,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-x64.deb",
+    "sha256": "f357b2fcb7b184e2f9282a6aa260d9e2715fafff8e85626e448b045b5a65cc84",
+    "size": 22260444,
     "abis": [
       "x86_64",
       "x64"
@@ -163,10 +163,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-x64.AppImage",
-    "sha256": "b06efdd48a38a16a1241edfd81836a2d14c0600df09f2cbacf83e9a74968d744",
-    "size": 26798584,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-x64.AppImage",
+    "sha256": "19f67a6795acf835a438df132224f2f69eb69e8d9ac3da8fe38781219a5f79ca",
+    "size": 26794488,
     "abis": [
       "x86_64",
       "x64"
@@ -181,10 +181,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-arm64.zip",
-    "sha256": "7a5a1be005db56068ebeda6d2e507c1e6e535b8d22625c67cc25c9b66dbdf72f",
-    "size": 27193677,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-arm64.zip",
+    "sha256": "fe8464101c263c95da96df01ef7affdc720e46a71120baf540c6697151ae12f8",
+    "size": 27194350,
     "abis": [
       "arm64",
       "aarch64"
@@ -199,10 +199,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-arm64.rpm",
-    "sha256": "0da3f6bc7d004de24a23f69cb92263bfcf2731e498c4477cfa1c752f01c58152",
-    "size": 27336659,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-arm64.rpm",
+    "sha256": "21044a5a7ec73d8eb588d0832033dd77405cb1f709e050befda5e0b69fadcbf3",
+    "size": 27337465,
     "abis": [
       "arm64",
       "aarch64"
@@ -217,10 +217,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-arm64.deb",
-    "sha256": "d740086cd9ef0bfff3550d4392df8e9a8ace85b3a43a6ca5f80ab6c8f7ee1548",
-    "size": 22239592,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-arm64.deb",
+    "sha256": "5f95ce7f33caa6f12f68ea5f5c89381c6732b27c385b070631993219b33c1888",
+    "size": 22171080,
     "abis": [
       "arm64",
       "aarch64"
@@ -235,10 +235,10 @@
   },
   {
     "platform": "linux",
-    "version": "0.5.3-alpha.1",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3-alpha.1/ClashLite-0.5.3-alpha.1-linux-arm64.AppImage",
-    "sha256": "ed2e0b3ac3ce058ba59d51a64a85883f3132afa74dd971be3a9bea86ad1d9348",
-    "size": 25782792,
+    "version": "0.6.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.0-alpha.1/ClashLite-0.6.0-alpha.1-linux-arm64.AppImage",
+    "sha256": "918ac6d33c51f267c8cf4e41044c0a486af3b93b6cd30c5ba4aac522128e4d3a",
+    "size": 25778696,
     "abis": [
       "arm64",
       "aarch64"
