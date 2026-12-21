@@ -253,10 +253,10 @@
   },
   {
     "platform": "windows",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-x64.zip",
-    "sha256": "06aa0054f82963c38b93ed438689799a2a56e0cd69815e4a9a6c6fe136fb34f9",
-    "size": 28271543,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-windows-x64.zip",
+    "sha256": "7c4f8180933986c7dddba33f0c001b556bd4a9c3cf3329570ef838be79e14219",
+    "size": 28381102,
     "abis": [
       "x86_64",
       "x64"
@@ -268,14 +268,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-x64-setup.exe",
-    "sha256": "021cdc6e79dd86c38e8caf2d27a2219e8eb7695a7283714c819c15b91a695493",
-    "size": 20876126,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-windows-x64-setup.exe",
+    "sha256": "b5b53586666fc15eccfe49d22c2386a21442a5c8809546ff1c1ed0124be78674",
+    "size": 21176039,
     "abis": [
       "x86_64",
       "x64"
@@ -287,14 +287,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-arm64.zip",
-    "sha256": "78bfc0974e27eeb13a4ad503e198db66f5456eb169235f50aec75b392ab21e93",
-    "size": 26762585,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-windows-arm64.zip",
+    "sha256": "896d9f694d46fadcfcc5b67c7ab65bf99f38cf084c9e77390fd7e808f972fe19",
+    "size": 26872364,
     "abis": [
       "arm64",
       "aarch64"
@@ -306,14 +306,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-arm64-setup.exe",
-    "sha256": "7e010f55481eb7c800937927cae293e0f8b7caecc027a02a29674f5cc2916ebb",
-    "size": 19625852,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-windows-arm64-setup.exe",
+    "sha256": "1f9d491586631d4061e1475cc4916c7fdcadd101784be927f39793d8ea79730c",
+    "size": 19923474,
     "abis": [
       "arm64",
       "aarch64"
@@ -325,14 +325,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "macos",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-macos-x64.dmg",
-    "sha256": "9d37125a16c819535d24b4fb59ebae71d6bc27e47bb1ec23aba1da4445706889",
-    "size": 27051441,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-macos-x64.dmg",
+    "sha256": "c90c26a2607ee7ea9f2a34a1b792a706b3bfb2f152881522b173b38a11d23bf0",
+    "size": 27234777,
     "abis": [
       "x86_64",
       "x64"
@@ -344,14 +344,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "macos",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-macos-arm64.dmg",
-    "sha256": "5dd0b7f295be0e9582dc4aa6dba0cda4a50188cb00ae2a382c29542a4642d90f",
-    "size": 25235174,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-macos-arm64.dmg",
+    "sha256": "154c863d6e35c649b9548ab4e293367f181db40742f907dd51d0b6f10e420672",
+    "size": 25414164,
     "abis": [
       "arm64",
       "aarch64"
@@ -363,14 +363,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.zip",
-    "sha256": "e1d4f377e9d22b4de58f01f2f3615a837cfd5780311c0eda46caf23b9c7b5f84",
-    "size": 27730604,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-x64.zip",
+    "sha256": "5da977e144a30842ad77537cb52c19eeec862f09df8d45eaea2d24b5774eb75a",
+    "size": 27750841,
     "abis": [
       "x86_64",
       "x64"
@@ -382,14 +382,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.rpm",
-    "sha256": "d64b6fcc00e9a76f69fbfc22ba7fefdb71ca5058bb7a8a76d8f776a964132b55",
-    "size": 27875945,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-x64.rpm",
+    "sha256": "e65fc7cc456e1719ff68c108da43b698c7f2e30722bd524250b2272193b082af",
+    "size": 27943452,
     "abis": [
       "x86_64",
       "x64"
@@ -401,14 +401,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.deb",
-    "sha256": "86ab4ca4d461bee4aea2286ee42b7a5f49932e7e98746ee833c10820078e5265",
-    "size": 21804718,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-x64.deb",
+    "sha256": "6ac3237e004ae6a945eed02d803e545c92fa3d4f2f641373eab4bb7ed4b2cecb",
+    "size": 21815990,
     "abis": [
       "x86_64",
       "x64"
@@ -420,14 +420,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.AppImage",
-    "sha256": "d96509e12828763bc066cad50807f85ed49ad71f5a43abe6a346287320b7d485",
-    "size": 26282488,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-x64.AppImage",
+    "sha256": "13fccc330f38f308e328d7531869805128de8fc6874296f9e337239c37647a14",
+    "size": 26311160,
     "abis": [
       "x86_64",
       "x64"
@@ -439,14 +439,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.zip",
-    "sha256": "e12f5b943f3263ff08831fa2c75233f79ddaa781444372e5070ed22ea2eeda36",
-    "size": 26673076,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-arm64.zip",
+    "sha256": "bb460273bdc7606a48d28a97f6189d38465ad696b876fb3f9978ca0faadb98b9",
+    "size": 26693146,
     "abis": [
       "arm64",
       "aarch64"
@@ -458,14 +458,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.rpm",
-    "sha256": "eb0d6b553072d2eef319a496cbef2ac073dbf25f27330e5640834af7179cd042",
-    "size": 26820363,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-arm64.rpm",
+    "sha256": "f7cc238d777c58f88f1331c6a63c6b986126f534fca6aefd972688c74563815c",
+    "size": 26883631,
     "abis": [
       "arm64",
       "aarch64"
@@ -477,14 +477,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.deb",
-    "sha256": "bef63f2a4b10d11e12d6c32ef29b15fc70d71ede0867285a65c33260bdeae4bd",
-    "size": 21698322,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-arm64.deb",
+    "sha256": "ff2b81e5a1e592d2a17dd8b6cc9e5f7d4ed8d26ff8bbf17bf9d9a9575f06885c",
+    "size": 21707328,
     "abis": [
       "arm64",
       "aarch64"
@@ -496,14 +496,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.5",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.AppImage",
-    "sha256": "01dd6a9931249ba0f51652907a42d018234cc47793c965297ec21e70bedfebdb",
-    "size": 25307656,
+    "version": "0.5.6",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.6/ClashLite-0.5.6-linux-arm64.AppImage",
+    "sha256": "3ba3d74e7ac4161b255960f1f9811d0ad2f7d840dfbdfa669aa32f1a944ea616",
+    "size": 25324040,
     "abis": [
       "arm64",
       "aarch64"
@@ -515,6 +515,6 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
+    "notes": "1. **应用图标·眨眼猫**：Windows、Linux 和实验性 macOS 版的安装图标与应用内标识统一为蓝色眨眼猫，小尺寸下加粗五官。\n2. **托盘·运行状态配色**：Windows、Linux 和实验性 macOS 版使用灰色表示未启动，蓝色表示仅本地运行，橙色表示系统代理，紫色表示 TUN。两者同时开启时显示紫色。\n3. **托盘·菜单宽度**：Windows 托盘右键菜单在代理服务启动和停止时保持相同宽度。\n4. **托盘·启停合并**：Windows 和 Linux 托盘菜单使用同一个位置显示启动或停止，未配置订阅时显示导入订阅。\n5. **首页·流量统计重叠**：今日和本月的上下行流量分两行显示，避免单栏窗口中相邻数值重叠。适用于 Windows、macOS 和 Linux。\n6. **侧栏·代理状态顺序**：系统代理移到 TUN 模式上方，与首页开关顺序一致。适用于 Windows、macOS 和 Linux。\n7. **首页·上传优先显示**：实时流量图例、实时速率和累计流量统一先显示上传，再显示下载。适用于 Windows、macOS 和 Linux。"
   }
 ]
