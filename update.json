@@ -253,10 +253,10 @@
   },
   {
     "platform": "windows",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-windows-x64.zip",
-    "sha256": "d6c29c0cf6d4881312c891062cd214fcbfa780df8db5f1d3f0335b1dbaa71c80",
-    "size": 28159218,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-x64.zip",
+    "sha256": "93d7ee9654303cd96f61c66424aa5837f00acd5af8ac3ca68fe6f7e9819b774f",
+    "size": 28158602,
     "abis": [
       "x86_64",
       "x64"
@@ -268,14 +268,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-windows-x64-setup.exe",
-    "sha256": "e0903d89ed54971020dbc74b0f1aa040813da6d59280753be928652f47b31838",
-    "size": 20807962,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-x64-setup.exe",
+    "sha256": "7a4cb6285d169760cacffa6171ff2872265f8aa51ce743c537fd95d860352c70",
+    "size": 20809179,
     "abis": [
       "x86_64",
       "x64"
@@ -287,14 +287,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-windows-arm64.zip",
-    "sha256": "6b068c899c654464c21f447d757b4e1e012938a651b7837e15818f7a1c454553",
-    "size": 26651473,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-arm64.zip",
+    "sha256": "e9ec338b85858261671cf05f952f35f342020dfc6c073d845f1133d9c81e1c67",
+    "size": 26650742,
     "abis": [
       "arm64",
       "aarch64"
@@ -306,14 +306,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-windows-arm64-setup.exe",
-    "sha256": "fd2465bef5bd3b3197df4c1200fd9105fe61e0e69bbf87be10daeb1fbaba38a7",
-    "size": 19555105,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-arm64-setup.exe",
+    "sha256": "cd76d3c40975491dce04533ad0024ad766368144bbd3cbb8f308d250ced6e2d1",
+    "size": 19553901,
     "abis": [
       "arm64",
       "aarch64"
@@ -325,14 +325,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "macos",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-macos-x64.dmg",
-    "sha256": "499470663d8a3a61afc246c9d838ffd9c47d5000ca06c0a796e2a472cdba7a04",
-    "size": 26940374,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-macos-x64.dmg",
+    "sha256": "b0d469b858019dd7913acc0734ed6b5ecfa53f69638df4a252b40873f621e1cb",
+    "size": 26939779,
     "abis": [
       "x86_64",
       "x64"
@@ -344,14 +344,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "macos",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-macos-arm64.dmg",
-    "sha256": "0c5f7b1a070d48b88696c45f9bb3fb208209cf7ef5f18f3ba4fa0855d5fa8bc2",
-    "size": 25130932,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-macos-arm64.dmg",
+    "sha256": "effb98a62bc5ff7d557862a5ab3b1fb2c8979912b1bce451093aa63ce07c10b1",
+    "size": 25130553,
     "abis": [
       "arm64",
       "aarch64"
@@ -363,14 +363,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-x64.zip",
-    "sha256": "d65d1604f59b87ddd973799ae67eb07cec32b5e8efd3f2afbdc86248722df580",
-    "size": 27598726,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.zip",
+    "sha256": "856bef049458fe89e509ad1d54af13531327a4bb01321b27c59420bf91cc7744",
+    "size": 27598714,
     "abis": [
       "x86_64",
       "x64"
@@ -382,14 +382,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-x64.rpm",
-    "sha256": "732d350dd6ed3a3f7223565ee6820614d942f90dcbf1848f29f109895862382a",
-    "size": 27748967,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.rpm",
+    "sha256": "c823a59efe020b3e77ca27006608a86b1f01aa27c54de9021c20deaea27452cc",
+    "size": 27749520,
     "abis": [
       "x86_64",
       "x64"
@@ -401,14 +401,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-x64.deb",
-    "sha256": "7c3ec850f68de459014bf643a3294fc14cbaf1d84e978512923442c63e5f1581",
-    "size": 21707938,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.deb",
+    "sha256": "47b9c8374f17c07dfefcc44bb7ddfe22bed45bb16862f4efcc652890e61adf05",
+    "size": 21706976,
     "abis": [
       "x86_64",
       "x64"
@@ -420,14 +420,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-x64.AppImage",
-    "sha256": "a5f3c3112608204e2fa36e269f20ecc2663d26fbe08f4a124878d2458fc5e1e6",
-    "size": 26163704,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.AppImage",
+    "sha256": "f775dfcd323030779d8263975654f7beec798f3cea967f74842fd9cc2e40b6eb",
+    "size": 26159608,
     "abis": [
       "x86_64",
       "x64"
@@ -439,14 +439,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-arm64.zip",
-    "sha256": "378f20f9648e0b56ac95a8fd61bc07a645df40aa998089c6f13cd26cf9770c84",
-    "size": 26552430,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.zip",
+    "sha256": "fddbce011daa419137a0e88cc39cbab5b613e07aa2e69f06f7163ad44c7a7308",
+    "size": 26552267,
     "abis": [
       "arm64",
       "aarch64"
@@ -458,13 +458,13 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-arm64.rpm",
-    "sha256": "ba5a0d4a8523069e164a6f8327dab52cec6692f546a9d0b9fc69515f313aff18",
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.rpm",
+    "sha256": "7e82c507a8b4f1d8dadc100021842d644fe8ef639fc8c9e450b11d732571e98e",
     "size": 26698168,
     "abis": [
       "arm64",
@@ -477,14 +477,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-arm64.deb",
-    "sha256": "98b97c028bb00f1b969e8c0a2f2edcb51f95f16be871c8844a63c81cca2d31c3",
-    "size": 21532976,
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.deb",
+    "sha256": "5700afc132968af420874d835951fb8a0cf058da18b7336636ce6f61959e6ffa",
+    "size": 21533076,
     "abis": [
       "arm64",
       "aarch64"
@@ -496,13 +496,13 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.3",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.3/ClashLite-0.5.3-linux-arm64.AppImage",
-    "sha256": "d96f066cbe44d97fd0ef2a7ec97700aa2512f1a2a2ba27ac9e3adb9a7573cb22",
+    "version": "0.5.4",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.AppImage",
+    "sha256": "e85e0c73214ac95193c54f5e6e75841a2181cb930d93bf495c4f7fda0e1dda14",
     "size": 25188872,
     "abis": [
       "arm64",
@@ -515,6 +515,6 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **界面控件稳定性与卡片布局**：修复点击设置页按钮触发服务状态同步时，顶栏侧边栏折叠按钮、设置页顶栏「卡片 / 折叠」切换及侧栏底部状态与导航按钮随之重建闪烁的问题；修复卡片视图下「测速地址」分段条在窄栏溢出裁切，以及「高级」与「关于」之间留出大段空白的问题，统一所有页面的垂直滚动条贴齐窗口最右侧避免遮挡控件；修复隐藏窗口后再打开时连接页保持空白暂停状态及已展开的订阅管理表单被重置的问题；更新测试页 ChatGPT（新版黑白花瓣）与 Gemini（四色渐变星形）图标，并移除 macOS 版的实验性标识。适用于 Windows、macOS 和 Linux。\n2. **应用与下载分流**：Windows、Linux 和 macOS 版新增按平台匹配应用程序和优先使用预设规则的选项，扩展抖音等影音应用、GLM 等 AI 服务、开发依赖下载、容器镜像和国内镜像站的域名覆盖。旧预设保留原有匹配顺序，程序清单可随规则更新。\n3. **界面与状态内存优化**：关窗后释放连接、规则、图标和图形缓存并归还空闲内存，首次开窗时加载表情字体，历史流量图改为画布绘制。macOS 版托盘复用图标并跳过无变化的重绘。Windows 版释放图形设备后再次归还空闲内存。"
+    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
   }
 ]
