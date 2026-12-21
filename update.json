@@ -253,10 +253,10 @@
   },
   {
     "platform": "windows",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-x64.zip",
-    "sha256": "93d7ee9654303cd96f61c66424aa5837f00acd5af8ac3ca68fe6f7e9819b774f",
-    "size": 28158602,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-x64.zip",
+    "sha256": "06aa0054f82963c38b93ed438689799a2a56e0cd69815e4a9a6c6fe136fb34f9",
+    "size": 28271543,
     "abis": [
       "x86_64",
       "x64"
@@ -268,14 +268,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-x64-setup.exe",
-    "sha256": "7a4cb6285d169760cacffa6171ff2872265f8aa51ce743c537fd95d860352c70",
-    "size": 20809179,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-x64-setup.exe",
+    "sha256": "021cdc6e79dd86c38e8caf2d27a2219e8eb7695a7283714c819c15b91a695493",
+    "size": 20876126,
     "abis": [
       "x86_64",
       "x64"
@@ -287,14 +287,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-arm64.zip",
-    "sha256": "e9ec338b85858261671cf05f952f35f342020dfc6c073d845f1133d9c81e1c67",
-    "size": 26650742,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-arm64.zip",
+    "sha256": "78bfc0974e27eeb13a4ad503e198db66f5456eb169235f50aec75b392ab21e93",
+    "size": 26762585,
     "abis": [
       "arm64",
       "aarch64"
@@ -306,14 +306,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "windows",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-windows-arm64-setup.exe",
-    "sha256": "cd76d3c40975491dce04533ad0024ad766368144bbd3cbb8f308d250ced6e2d1",
-    "size": 19553901,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-windows-arm64-setup.exe",
+    "sha256": "7e010f55481eb7c800937927cae293e0f8b7caecc027a02a29674f5cc2916ebb",
+    "size": 19625852,
     "abis": [
       "arm64",
       "aarch64"
@@ -325,14 +325,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "macos",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-macos-x64.dmg",
-    "sha256": "b0d469b858019dd7913acc0734ed6b5ecfa53f69638df4a252b40873f621e1cb",
-    "size": 26939779,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-macos-x64.dmg",
+    "sha256": "9d37125a16c819535d24b4fb59ebae71d6bc27e47bb1ec23aba1da4445706889",
+    "size": 27051441,
     "abis": [
       "x86_64",
       "x64"
@@ -344,14 +344,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "macos",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-macos-arm64.dmg",
-    "sha256": "effb98a62bc5ff7d557862a5ab3b1fb2c8979912b1bce451093aa63ce07c10b1",
-    "size": 25130553,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-macos-arm64.dmg",
+    "sha256": "5dd0b7f295be0e9582dc4aa6dba0cda4a50188cb00ae2a382c29542a4642d90f",
+    "size": 25235174,
     "abis": [
       "arm64",
       "aarch64"
@@ -363,14 +363,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.zip",
-    "sha256": "856bef049458fe89e509ad1d54af13531327a4bb01321b27c59420bf91cc7744",
-    "size": 27598714,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.zip",
+    "sha256": "e1d4f377e9d22b4de58f01f2f3615a837cfd5780311c0eda46caf23b9c7b5f84",
+    "size": 27730604,
     "abis": [
       "x86_64",
       "x64"
@@ -382,14 +382,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.rpm",
-    "sha256": "c823a59efe020b3e77ca27006608a86b1f01aa27c54de9021c20deaea27452cc",
-    "size": 27749520,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.rpm",
+    "sha256": "d64b6fcc00e9a76f69fbfc22ba7fefdb71ca5058bb7a8a76d8f776a964132b55",
+    "size": 27875945,
     "abis": [
       "x86_64",
       "x64"
@@ -401,14 +401,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.deb",
-    "sha256": "47b9c8374f17c07dfefcc44bb7ddfe22bed45bb16862f4efcc652890e61adf05",
-    "size": 21706976,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.deb",
+    "sha256": "86ab4ca4d461bee4aea2286ee42b7a5f49932e7e98746ee833c10820078e5265",
+    "size": 21804718,
     "abis": [
       "x86_64",
       "x64"
@@ -420,14 +420,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-x64.AppImage",
-    "sha256": "f775dfcd323030779d8263975654f7beec798f3cea967f74842fd9cc2e40b6eb",
-    "size": 26159608,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-x64.AppImage",
+    "sha256": "d96509e12828763bc066cad50807f85ed49ad71f5a43abe6a346287320b7d485",
+    "size": 26282488,
     "abis": [
       "x86_64",
       "x64"
@@ -439,14 +439,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.zip",
-    "sha256": "fddbce011daa419137a0e88cc39cbab5b613e07aa2e69f06f7163ad44c7a7308",
-    "size": 26552267,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.zip",
+    "sha256": "e12f5b943f3263ff08831fa2c75233f79ddaa781444372e5070ed22ea2eeda36",
+    "size": 26673076,
     "abis": [
       "arm64",
       "aarch64"
@@ -458,14 +458,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.rpm",
-    "sha256": "7e82c507a8b4f1d8dadc100021842d644fe8ef639fc8c9e450b11d732571e98e",
-    "size": 26698168,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.rpm",
+    "sha256": "eb0d6b553072d2eef319a496cbef2ac073dbf25f27330e5640834af7179cd042",
+    "size": 26820363,
     "abis": [
       "arm64",
       "aarch64"
@@ -477,14 +477,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.deb",
-    "sha256": "5700afc132968af420874d835951fb8a0cf058da18b7336636ce6f61959e6ffa",
-    "size": 21533076,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.deb",
+    "sha256": "bef63f2a4b10d11e12d6c32ef29b15fc70d71ede0867285a65c33260bdeae4bd",
+    "size": 21698322,
     "abis": [
       "arm64",
       "aarch64"
@@ -496,14 +496,14 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   },
   {
     "platform": "linux",
-    "version": "0.5.4",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.4/ClashLite-0.5.4-linux-arm64.AppImage",
-    "sha256": "e85e0c73214ac95193c54f5e6e75841a2181cb930d93bf495c4f7fda0e1dda14",
-    "size": 25188872,
+    "version": "0.5.5",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.5.5/ClashLite-0.5.5-linux-arm64.AppImage",
+    "sha256": "01dd6a9931249ba0f51652907a42d018234cc47793c965297ec21e70bedfebdb",
+    "size": 25307656,
     "abis": [
       "arm64",
       "aarch64"
@@ -515,6 +515,6 @@
       "stable",
       "beta"
     ],
-    "notes": "1. **Linux RPM 内核校验修复**：修复 RPM 安装包构建时被自动剥离符号修改 Concord 内核文件，导致 AlmaLinux、Rocky Linux、Fedora 等系统安装后导入订阅提示「内核文件与软件包不匹配」的问题。仅适用于 Linux。"
+    "notes": "1. **代理组页面精简与改版**：Windows、Linux 和 macOS 版将节点页标题改为「代理组」并移除顶栏订阅名、刷新、新建分组、测速设置与全局测速按钮，出站模式切换移至标题右侧并改为带滑动下划线的极简标签；代理组采用「折叠看状态、展开做操作」的双行卡片，收起时仅展示名称、节点数、类型与当前节点、有效延迟及四格信号强度条，展开后呈现组内搜索框、延迟排序、隐藏超时、组内测速按钮与地区筛选；节点卡片新增底部延迟质量色条、左侧强调线与柔和选中底色，并为代理组与节点提供右键菜单（复制节点名称、查看详情、新建/编辑自定义分组等）；支持 `Ctrl + F`（macOS 为 `Cmd + F`）唤起全局搜索，测速设置统一保留在设置「高级」中，自定义分组保留在底部独立卡片。\n2. **智能分流优化**：开启「优先使用预设规则」时，将原订阅宽泛的 `GEOSITE` / `GEOIP` 规则移至预设地域兜底之后，避免海外回国等场景被原订阅地域规则覆盖；兼容不区分大小写的拒绝策略及 `REJECT-TINYGIF`；从 Linux 与 macOS 应用清单移除易与 Eternal Terminal 冲突的 `et` 进程名，并优化旧版远端清单回退与废弃缓存清理。适用于 Windows、macOS 和 Linux。"
   }
 ]
