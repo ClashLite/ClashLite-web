@@ -38,7 +38,8 @@ function teasers() {
   badge.hidden = !current
   if (!current) return
   badge.querySelector('strong').textContent = current.tag
-  badge.href = 'changelog.html#'+current.tag
+  $('#release-heading strong').textContent = current.tag
+  fillNotes($('#release-dialog ol'), current.body)
   $('#latest-version').textContent = current.tag + (current.date ? ' · '+current.date : '')
   const list = $('#latest-notes')
   list.replaceChildren()
@@ -50,6 +51,21 @@ function teasers() {
   }
   $('#latest-more').hidden = items.length <= 4
   $('#latest-more').textContent = t('另有 '+(items.length-4)+' 项更新','and '+(items.length-4)+' more')
+}
+
+const releaseDialog = $('#release-dialog')
+function openNotes(event) {
+  if (!$('#release-dialog ol').childElementCount) return
+  event.preventDefault()
+  releaseDialog.showModal()
+  $('#release-dialog ol').scrollTop = 0
+}
+$('#release-badge').onclick = $('#full-notes').onclick = openNotes
+releaseDialog.querySelector('button').onclick = () => releaseDialog.close()
+releaseDialog.onclick = event => {
+  if (event.target !== releaseDialog) return
+  const {left,right,top,bottom} = releaseDialog.getBoundingClientRect()
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) releaseDialog.close()
 }
 
 onLang.push(heroDownload, teasers, () => render())

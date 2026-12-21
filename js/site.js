@@ -134,6 +134,19 @@ function noteItems(body) {
   }
   return items
 }
+function fillNotes(items, body) {
+  items.replaceChildren()
+  for (const [head, text] of noteItems(body)) {
+    const item = document.createElement('li')
+    if (head) {
+      const strong = document.createElement('strong')
+      strong.textContent = head+t('：',': ')
+      item.append(strong)
+    }
+    item.append(text)
+    items.append(item)
+  }
+}
 function packageSuffix(format) {
   const name = format.toLowerCase()
   if (name === 'exe') return '-setup.exe'
@@ -149,7 +162,13 @@ function packageFile(os, arch, format) {
   })
 }
 async function loadRelease() {
-  archive = await request('data/notes.json') || {}
+  const [saved, manifest] = await Promise.all([request('data/notes.json'), request('update.json')])
+  archive = saved || {}
+  for (const item of Array.isArray(manifest) ? manifest : []) {
+    if (/^\d+\.\d+\.\d+$/.test(item.version) && item.version_channel?.includes('stable') && item.notes) {
+      archive['v'+item.version] = item.notes
+    }
+  }
   for (const render of onRelease) render()
   const release = await request(api+'/latest')
   if (!stable(release)) return

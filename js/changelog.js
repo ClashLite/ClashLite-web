@@ -28,16 +28,7 @@ function showNotes() {
     }
     article.append(heading)
     const items = document.createElement('ol')
-    for (const [head, text] of noteItems(body)) {
-      const item = document.createElement('li')
-      if (head) {
-        const strong = document.createElement('strong')
-        strong.textContent = head+t('：',': ')
-        item.append(strong)
-      }
-      item.append(text)
-      items.append(item)
-    }
+    fillNotes(items, body)
     article.append(items)
     list.append(article)
   }

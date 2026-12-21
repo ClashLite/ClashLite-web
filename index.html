@@ -7,17 +7,17 @@
   <meta name="site-kind" content="software">
   <meta name="description" content="Clash Lite 轻量桌面代理客户端，支持 Windows、macOS 和 Linux。">
   <title>Clash Lite · 轻量桌面代理客户端</title>
-  <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="icon" href="assets/icon.svg?v=056">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script defer src="js/sky.js"></script>
-  <script defer src="js/site.js"></script>
-  <script defer src="js/home.js"></script>
+  <script defer src="js/site.js?v=3"></script>
+  <script defer src="js/home.js?v=3"></script>
   <script defer src="js/demo.js"></script>
 </head>
 <body id="top">
   <canvas aria-hidden="true" id="sky"></canvas>
   <header id="topbar">
-    <a class="brand" href="#top"><img src="assets/icon.svg" alt="">Clash Lite</a>
+    <a class="brand" href="#top"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
     <nav>
       <div class="jumps" id="pages">
         <a href="download.html" data-en="Download">下载</a>
@@ -38,7 +38,7 @@
   <main>
     <section class="intro" data-enter>
       <div class="release-slot">
-        <a id="release-badge" href="changelog.html" hidden>
+        <a id="release-badge" aria-haspopup="dialog" href="changelog.html" hidden>
           <strong></strong><span data-en="What's new">更新内容</span>
           <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -70,7 +70,7 @@
       <div class="bar"><i></i><i></i><i></i><small data-en="Interactive preview">交互演示</small></div>
       <div class="app">
         <aside>
-          <strong class="brand"><img src="assets/icon.svg" alt="">Clash Lite</strong>
+          <strong class="brand"><img src="assets/icon.svg?v=056" alt="">Clash Lite</strong>
           <button aria-pressed="true" data-en="Home">首页</button>
           <button aria-pressed="false" data-en="Proxies">代理</button>
           <button aria-pressed="false" data-en="Profiles">订阅</button>
@@ -127,6 +127,28 @@
         </article>
       </div>
     </section>
+    <section class="memory teaser" id="memory">
+      <h2 id="memory-title" data-en="Memory usage">内存占用对比</h2>
+      <p data-en="Windows · Proxy running · MB">Windows · 代理运行中 · 单位 MB</p>
+      <table aria-labelledby="memory-title">
+        <thead><tr>
+          <th scope="col" data-en="Client">客户端</th>
+          <th scope="col" data-en="Window open">打开界面</th>
+          <th scope="col" data-en="In tray">收起到托盘</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Clash Lite</th><td style="--usage:11.98%"><b>59.9</b><small>41.0 + 18.9</small></td><td style="--usage:5.04%"><b>25.2</b><small>6.1 + 19.1</small></td></tr>
+          <tr><th scope="row">Clash Verge</th><td style="--usage:63.42%"><b>317.1</b><small>279.3 + 37.8</small></td><td style="--usage:57.20%"><b>286.0</b><small>248.0 + 38.0</small></td></tr>
+          <tr><th scope="row">FlClash</th><td style="--usage:93.10%"><b>465.5</b><small>442.4 + 23.1</small></td><td style="--usage:91.72%"><b>458.6</b><small>435.5 + 23.1</small></td></tr>
+        </tbody>
+      </table>
+      <p class="memory-key" data-en="Total = app (including WebView2) + core. FlClash figures come from Task Manager screenshots.">总计 = 应用（含 WebView2）+ 内核。FlClash 数据取自任务管理器截图。</p>
+      <details>
+        <summary data-en="How we measured · Dec 22, 2026">测试说明 · 2026 年 12 月 22 日</summary>
+        <p data-en="Clash Lite 0.5.6 and Clash Verge 2.6.0 ran on the same Windows PC. We measured private working sets once per second with the windows open and again 60 seconds after closing to the tray. Each component shows the median of 12 samples. The separate Verge service (1.7 MB) is excluded.">Clash Lite 0.5.6 和 Clash Verge 2.6.0 在同一台 Windows 电脑运行，分别在开窗时和收起到托盘 60 秒后，每秒记录一次专用工作集。各项取 12 次采样的中位数。独立的 Verge 后台服务（1.7 MB）未计入。</p>
+        <p data-en="FlClash figures are single readings, with FlClashCore counted once. The system proxy used Clash Lite. Traffic, settings and window sizes differed, so these are examples rather than a controlled benchmark.">FlClash 两种状态各取一次截图读数，应用分组与 FlClashCore 各计一次。系统代理由 Clash Lite 提供。各应用的流量、配置和窗口大小不同，数据仅供参考。</p>
+      </details>
+    </section>
     <section class="teasers" aria-label="更多 / More">
       <article class="teaser">
         <h2 data-en="Download Clash Lite">下载 Clash Lite</h2>
@@ -143,7 +165,7 @@
         <p id="latest-version"></p>
         <ul id="latest-notes"></ul>
         <p id="latest-more" hidden></p>
-        <a class="go" href="changelog.html"><span data-en="Full changelog">完整更新日志</span> →</a>
+        <a id="full-notes" class="go" href="changelog.html" aria-haspopup="dialog"><span data-en="View full release notes">查看完整日志</span> ↗</a>
       </article>
       <article class="teaser">
         <h2 data-en="User guide">使用手册</h2>
@@ -157,6 +179,14 @@
       </article>
     </section>
   </main>
+  <dialog id="release-dialog" aria-labelledby="release-heading" class="changes">
+    <div class="release-head">
+      <h2 id="release-heading"><span data-en="What's new">更新内容</span> <strong></strong></h2>
+      <button type="button" autofocus><span data-en="Close">关闭</span> ×</button>
+    </div>
+    <ol tabindex="0"></ol>
+    <div class="release-foot"><a class="go" href="changelog.html"><span data-en="See more releases">查看更多</span> →</a></div>
+  </dialog>
   <footer>
     <a href="https://github.com/ClashLite/Clash-Lite/blob/main/LICENSE" data-en="Noncommercial license">非商业许可</a>
     <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>

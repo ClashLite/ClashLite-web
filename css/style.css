@@ -371,3 +371,42 @@ html[lang=en] [data-lang=zh],html:not([lang=en]) [data-lang=en]{display:none}
   #menu{width:32px;height:32px}
 }
 @media(max-width:430px){#primary small{display:none}}
+
+/* Homepage memory comparison and current release */
+.memory{width:min(78%,1020px);margin:80px auto 0}
+.memory + .teasers{margin-top:24px}
+.memory td small{display:block;color:#a7b7d0;font-size:13px}
+.memory td b{font-size:20px}
+.memory .memory-key{font-size:14px;margin:14px 0 0}
+.memory table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-variant-numeric:tabular-nums}
+.memory th,.memory td{padding:17px 0;border-bottom:1px solid #ffffff16}
+.memory thead th,.memory summary{font-size:14px;font-weight:400;color:#a7b7d0}
+.memory tbody th{font-weight:500}
+.memory tbody tr:first-child{color:#91caff;--bar:#69b4ff}
+.memory td::after{content:"";display:block;width:85%;height:5px;border-radius:6px;margin-top:7px;background:linear-gradient(to right,var(--bar,#647fa8) var(--usage),#21304a var(--usage))}
+.memory summary{margin-top:20px;cursor:pointer}
+.memory details p{font-size:14px;margin:10px 0 0}
+body:has(#release-dialog[open]){overflow:hidden}
+#release-dialog{padding:0;width:min(660px,92vw);max-height:82dvh;border-radius:22px;background:#0e182a;border:1px solid #334560;color:#fff;box-shadow:0 24px 96px #0008}
+#release-dialog[open]{display:flex;flex-direction:column}
+#release-dialog::backdrop{background:#030813ad;backdrop-filter:blur(6px)}
+.release-head,.release-foot{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid #27324a}
+.release-head h2{margin:0;font-size:20px}
+.release-head strong,.release-head button{font-size:14px;color:#9ac5ff}
+.release-head button{padding:6px 8px}
+.release-head button:hover{color:white}
+#release-dialog ol{padding:20px 26px 20px 48px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.release-foot{border-top:1px solid #27324a;border-bottom:none;justify-content:flex-end;padding-block:12px}
+@media(max-width:980px){.memory{width:89%}}
+@media(max-width:640px){
+  .memory{margin-top:48px}
+  .memory table,.memory thead th{font-size:13px}
+  .memory th{padding-right:5px}
+  .memory th:first-child{width:30%}
+  .memory td small{font-size:11px}
+  .memory td b{font-size:17px}
+  .memory th{overflow-wrap:anywhere}
+  .memory td::after{width:80%}
+  .release-head,.release-foot{padding:12px 16px}
+  #release-dialog ol{padding:14px 16px 14px 36px}
+}
