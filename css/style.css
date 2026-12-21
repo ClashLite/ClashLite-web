@@ -383,7 +383,7 @@ html[lang=en] [data-lang=zh],html:not([lang=en]) [data-lang=en]{display:none}
 .memory thead th,.memory summary{font-size:14px;font-weight:400;color:#a7b7d0}
 .memory tbody th{font-weight:500}
 .memory tbody tr:first-child{color:#91caff;--bar:#69b4ff}
-.memory td::after{content:"";display:block;width:85%;height:5px;border-radius:6px;margin-top:7px;background:linear-gradient(to right,var(--bar,#647fa8) var(--usage),#21304a var(--usage))}
+.memory td[style]::after{content:"";display:block;width:85%;height:5px;border-radius:6px;margin-top:7px;background:linear-gradient(to right,var(--bar,#647fa8) var(--usage),#21304a var(--usage))}
 .memory summary{margin-top:20px;cursor:pointer}
 .memory details p{font-size:14px;margin:10px 0 0}
 body:has(#release-dialog[open]){overflow:hidden}
@@ -402,11 +402,12 @@ body:has(#release-dialog[open]){overflow:hidden}
   .memory{margin-top:48px}
   .memory table,.memory thead th{font-size:13px}
   .memory th{padding-right:5px}
-  .memory th:first-child{width:30%}
-  .memory td small{font-size:11px}
+  .memory th:first-child{width:27%}
+  .memory td a{font-size:12px}
+  .memory td small{font-size:10px}
   .memory td b{font-size:17px}
   .memory th{overflow-wrap:anywhere}
-  .memory td::after{width:80%}
+  .memory td[style]::after{width:80%}
   .release-head,.release-foot{padding:12px 16px}
   #release-dialog ol{padding:14px 16px 14px 36px}
 }

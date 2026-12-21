@@ -134,19 +134,20 @@
         <thead><tr>
           <th scope="col" data-en="Client">客户端</th>
           <th scope="col" data-en="Window open">打开界面</th>
-          <th scope="col" data-en="In tray">收起到托盘</th>
+          <th scope="col" data-en="In tray">普通托盘</th>
+          <th scope="col" data-en="Lightweight">轻量模式</th>
         </tr></thead>
         <tbody>
-          <tr><th scope="row">Clash Lite</th><td style="--usage:11.98%"><b>59.9</b><small>41.0 + 18.9</small></td><td style="--usage:5.04%"><b>25.2</b><small>6.1 + 19.1</small></td></tr>
-          <tr><th scope="row">Clash Verge</th><td style="--usage:63.42%"><b>317.1</b><small>279.3 + 37.8</small></td><td style="--usage:57.20%"><b>286.0</b><small>248.0 + 38.0</small></td></tr>
-          <tr><th scope="row">FlClash</th><td style="--usage:93.10%"><b>465.5</b><small>442.4 + 23.1</small></td><td style="--usage:91.72%"><b>458.6</b><small>435.5 + 23.1</small></td></tr>
+          <tr><th scope="row">Clash Lite</th><td style="--usage:11.98%"><b>59.9</b><small>41.0 + 18.9</small></td><td style="--usage:5.04%"><b>25.2</b><small>6.1 + 19.1</small></td><td style="--usage:5.22%"><b>26.1</b><small>3.0 + 23.1</small></td></tr>
+          <tr><th scope="row">Clash Verge</th><td style="--usage:63.42%"><b>317.1</b><small>279.3 + 37.8</small></td><td style="--usage:57.20%"><b>286.0</b><small>248.0 + 38.0</small></td><td style="--usage:9.5%"><b>47.5</b><small>15.4 + 32.1</small></td></tr>
+          <tr><th scope="row">FlClash</th><td style="--usage:93.10%"><b>465.5</b><small>442.4 + 23.1</small></td><td style="--usage:91.72%"><b>458.6</b><small>435.5 + 23.1</small></td><td><a href="https://github.com/chen08209/FlClash/issues/1476" data-en="Not available">无该功能</a></td></tr>
         </tbody>
       </table>
-      <p class="memory-key" data-en="Total = app (including WebView2) + core. FlClash figures come from Task Manager screenshots.">总计 = 应用（含 WebView2）+ 内核。FlClash 数据取自任务管理器截图。</p>
+      <p class="memory-key" data-en="Total = app (including WebView2) + core. Lightweight and FlClash figures are single Task Manager readings.">总计 = 应用（含 WebView2）+ 内核。轻量模式和 FlClash 数据均取自任务管理器截图。</p>
       <details>
         <summary data-en="How we measured · Dec 22, 2026">测试说明 · 2026 年 12 月 22 日</summary>
         <p data-en="Clash Lite 0.5.6 and Clash Verge 2.6.0 ran on the same Windows PC. We measured private working sets once per second with the windows open and again 60 seconds after closing to the tray. Each component shows the median of 12 samples. The separate Verge service (1.7 MB) is excluded.">Clash Lite 0.5.6 和 Clash Verge 2.6.0 在同一台 Windows 电脑运行，分别在开窗时和收起到托盘 60 秒后，每秒记录一次专用工作集。各项取 12 次采样的中位数。独立的 Verge 后台服务（1.7 MB）未计入。</p>
-        <p data-en="FlClash figures are single readings, with FlClashCore counted once. The system proxy used Clash Lite. Traffic, settings and window sizes differed, so these are examples rather than a controlled benchmark.">FlClash 两种状态各取一次截图读数，应用分组与 FlClashCore 各计一次。系统代理由 Clash Lite 提供。各应用的流量、配置和窗口大小不同，数据仅供参考。</p>
+        <p data-en="Lightweight figures include the visible processes in a separate screenshot. FlClash figures are single readings, with FlClashCore counted once. The system proxy used Clash Lite. Traffic, settings and window sizes differed, so these are examples rather than a controlled benchmark.">轻量模式按另一张截图中的可见进程相加。FlClash 两种状态各取一次截图读数，应用分组与 FlClashCore 各计一次。系统代理由 Clash Lite 提供。各应用的流量、配置和窗口大小不同，数据仅供参考。</p>
       </details>
     </section>
     <section class="teasers" aria-label="更多 / More">
