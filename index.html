@@ -130,7 +130,7 @@
     <section class="memory teaser" id="memory">
       <h2 id="memory-title" data-en="Memory usage">内存占用对比</h2>
       <h3>macOS · Clash Lite <span>0.6.0-beta.3</span></h3>
-      <p data-en="Apple M4 · 16 GiB · Idle proxy · Physical footprint">Apple M4 · 16 GiB · 代理空闲 · 物理内存占用</p>
+      <p data-en="Apple M4 · 16 GiB · Idle proxy · Physical footprint (including core)">Apple M4 · 16 GiB · 代理空闲 · 物理内存占用（含内核）</p>
       <div class="footprint">
         <span data-en="Window open">打开界面</span><i style="--usage:92%"></i><b>55.2 MiB</b>
         <span data-en="Menu bar only">仅菜单栏</span><i style="--usage:33.67%"></i><b>20.2 MiB</b>
@@ -140,7 +140,7 @@
         <p data-en="macOS 27.3, release build, 12 synthetic nodes and no proxy traffic. We sampled once per second starting 6 seconds after opening the window and 60 seconds after ending the window process. Each result is the median of 12 combined physical footprints for the window (when present), menu bar agent and Concord.">macOS 27.3，使用 Release 构建和 12 个模拟节点，无代理流量。开窗 6 秒后与窗口进程退出 60 秒后分别每秒采样一次。每次合计窗口（如有）、菜单栏后台与 Concord 的物理内存占用，取 12 次合计的中位数。</p>
       </details>
       <h3 id="windows-memory" data-en="Windows · Historical readings">Windows · 历史数据</h3>
-      <p data-en="Proxy running · Private working set (MB). This metric differs from macOS physical footprint.">代理运行中 · 专用工作集（MB）。与 macOS 统计口径不同，不能直接比较。</p>
+      <p data-en="Proxy running · Private working set (MB, including core). This metric differs from macOS physical footprint.">代理运行中 · 专用工作集（MB，含内核）。与 macOS 统计口径不同，不能直接比较。</p>
       <table aria-labelledby="windows-memory">
         <thead><tr>
           <th scope="col" data-en="Client">客户端</th>
