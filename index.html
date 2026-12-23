@@ -8,7 +8,7 @@
   <meta name="description" content="Clash Lite 轻量桌面代理客户端，支持 Windows、macOS 和 Linux。">
   <title>Clash Lite · 轻量桌面代理客户端</title>
   <link rel="icon" href="assets/icon.svg?v=056">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script defer src="js/sky.js"></script>
   <script defer src="js/site.js?v=3"></script>
   <script defer src="js/home.js?v=3"></script>
@@ -129,13 +129,24 @@
     </section>
     <section class="memory teaser" id="memory">
       <h2 id="memory-title" data-en="Memory usage">内存占用对比</h2>
-      <p data-en="Windows · Proxy running · MB">Windows · 代理运行中 · 单位 MB</p>
-      <table aria-labelledby="memory-title">
+      <h3>macOS · Clash Lite <span>0.6.0-beta.3</span></h3>
+      <p data-en="Apple M4 · 16 GiB · Idle proxy · Physical footprint">Apple M4 · 16 GiB · 代理空闲 · 物理内存占用</p>
+      <div class="footprint">
+        <span data-en="Window open">打开界面</span><i style="--usage:92%"></i><b>55.2 MiB</b>
+        <span data-en="Menu bar only">仅菜单栏</span><i style="--usage:33.67%"></i><b>20.2 MiB</b>
+      </div>
+      <details>
+        <summary data-en="macOS methodology · Dec 23, 2026">macOS 测试说明 · 2026 年 12 月 23 日</summary>
+        <p data-en="macOS 27.3, release build, 12 synthetic nodes and no proxy traffic. We sampled once per second starting 6 seconds after opening the window and 60 seconds after ending the window process. Each result is the median of 12 combined physical footprints for the window (when present), menu bar agent and Concord.">macOS 27.3，使用 Release 构建和 12 个模拟节点，无代理流量。开窗 6 秒后与窗口进程退出 60 秒后分别每秒采样一次。每次合计窗口（如有）、菜单栏后台与 Concord 的物理内存占用，取 12 次合计的中位数。</p>
+      </details>
+      <h3 id="windows-memory" data-en="Windows · Historical readings">Windows · 历史数据</h3>
+      <p data-en="Proxy running · Private working set (MB). This metric differs from macOS physical footprint.">代理运行中 · 专用工作集（MB）。与 macOS 统计口径不同，不能直接比较。</p>
+      <table aria-labelledby="windows-memory">
         <thead><tr>
           <th scope="col" data-en="Client">客户端</th>
           <th scope="col" data-en="Window open">打开界面</th>
           <th scope="col" data-en="In tray">普通托盘</th>
-          <th scope="col" data-en="Lightweight">轻量模式</th>
+          <th scope="col" data-en="Lite mode">轻量模式</th>
         </tr></thead>
         <tbody>
           <tr><th scope="row">Clash Lite</th><td style="--usage:11.98%"><b>59.9</b><small>41.0 + 18.9</small></td><td style="--usage:5.04%"><b>25.2</b><small>6.1 + 19.1</small></td><td style="--usage:5.22%"><b>26.1</b><small>3.0 + 23.1</small></td></tr>

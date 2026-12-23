@@ -374,6 +374,11 @@ html[lang=en] [data-lang=zh],html:not([lang=en]) [data-lang=en]{display:none}
 
 /* Homepage memory comparison and current release */
 .memory{width:min(78%,1020px);margin:80px auto 0}
+.memory h3{margin:26px 0 0;font-size:19px}
+.memory h3 span{white-space:nowrap}
+.footprint{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+.footprint i{background:linear-gradient(to right,#69b4ff var(--usage),#21304a var(--usage));height:8px;border-radius:4px}
+.footprint b{color:#91caff;text-align:right}
 .memory + .teasers{margin-top:24px}
 .memory td small{display:block;color:#a7b7d0;font-size:13px}
 .memory td b{font-size:20px}
