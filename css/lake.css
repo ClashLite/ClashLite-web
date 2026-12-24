@@ -1,0 +1,96 @@
+.hero{width:min(88%,1240px);margin:auto;display:grid;grid-template-columns:42% 58%;align-items:center;padding:64px 0 158px}
+#sky{height:1110px}
+.intro{text-align:left;padding:0 0 24px}
+.release-slot{margin:0;height:51px}
+h1{font-size:clamp(62px,6.15vw,88px);letter-spacing:-.065em}
+.tagline{font-size:clamp(24px,2.1vw,32px);font-weight:600;margin-top:13px}
+.intro p:not(.tagline){font-size:16px;margin:13px 0 31px;color:#e1efff;max-width:96%;line-height:1.8}
+.actions,.try,.systems{display:flex;align-items:center;gap:14px}
+.download{margin:0}
+.try{gap:7px;padding:0 21px;height:54px;border:1px solid #ffffff70;background:#16366c61;border-radius:32px;font-weight:500;backdrop-filter:blur(14px)}
+.try:hover{background:#123772a8;transform:translateY(-2px)}
+.systems{width:max-content;margin-top:19px;color:white;font-size:14px;text-shadow:0 1px 5px #143463}
+.systems i{width:3px;height:3px;background:#d9efff;border-radius:50%}
+.window{width:100%;margin:0;box-shadow:0 0 0 5px #d3eaff20,0 25px 70px #03142b66;border-radius:18px}
+.bar small{letter-spacing:.04em;color:#bacce3}
+.bar small:before{content:"";display:inline-block;background:#85bbff;border-radius:50%;width:6px;height:6px;margin:0 8px 2px 0}
+@media(min-width:731px){
+.app{grid-template-columns:145px minmax(0,1fr);height:455px;min-height:0}
+aside{padding:17px 10px}
+aside .brand{font-size:16px;margin:0 0 20px 5px;gap:6px}
+aside .brand img{width:26px}
+aside button{padding:10px;gap:8px;font-size:14px}
+aside svg{width:17px}
+#screen{padding:19px}
+.line{font-size:19px;margin-bottom:14px}
+.tile,.chart{padding:15px}
+.pair .tile{padding:12px;gap:4px}
+.tile strong{font-size:21px}
+#screen small{font-size:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools{flex-wrap:wrap}
+}
+.proof{width:min(88%,1100px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;position:relative;padding:40px 0 54px;border-bottom:1px solid #ffffff20}
+.proof h2,.features h2{font-size:clamp(25px,2.3vw,34px);font-weight:600;margin-top:0}
+.proof p{font-size:14px;margin:10px 0 16px;color:#abc1de}
+.proof a{font-size:14px;color:#90caff}
+.numbers{display:flex;gap:48px}
+.numbers div{display:grid;gap:4px;color:#cbdbf0}
+.numbers div+div{border-left:1px solid #ffffff30;padding-left:48px}
+.numbers strong{font-size:50px;letter-spacing:-.04em;line-height:1.2;color:white}
+.numbers small{font-size:19px;font-weight:400;letter-spacing:0}
+.numbers div+div strong{color:#79e5d1}
+.features,.memory,.teasers{width:min(88%,1100px);margin-top:68px}
+.showcase article{background:linear-gradient(140deg,#14233c,#0c1628);padding:28px}
+.showcase .art{min-height:134px}
+.showcase p{margin-bottom:16px}
+.teasers{gap:0 44px}
+.teasers .teaser{background:none;border:0;border-top:1px solid #ffffff24;border-radius:0;padding:32px 0}
+@media(min-width:1000px) and (max-width:1180px){
+.hero{width:92%;grid-template-columns:40% 60%}
+.try{padding:0 12px}
+.actions{gap:8px;font-size:14px}
+#primary{padding:0 12px}
+#more{width:38px}
+.pair .tile{font-size:12px}
+}
+@media(max-width:999px){
+.hero{display:block;padding:38px 0 0;width:89%}
+#sky{height:818px}
+.intro{text-align:center;padding:0 0 54px}
+.intro p:not(.tagline){margin:12px auto 23px;font-size:15px;max-width:360px}
+.actions,.systems{justify-content:center;margin-inline:auto}
+.proof{flex-direction:column;text-align:center;gap:30px;padding-top:66px}
+.proof p{margin-inline:auto}
+}
+@media(max-width:600px){
+.hero{padding-top:26px}
+h1{font-size:clamp(48px,15vw,65px)}
+.tagline{font-size:22px}
+.intro p:not(.tagline){max-width:245px}
+.actions{font-size:14px;gap:9px}
+#primary,.try{height:47px;padding:0 13px;gap:5px}
+#more{height:47px;width:36px}
+#platforms{left:0;transform:none;width:min(86vw,320px)}
+.systems{font-size:13px;margin-top:15px}
+.numbers{gap:24px}
+.numbers div+div{padding-left:24px}
+.numbers strong{font-size:36px}
+.numbers small{font-size:15px}
+.showcase article{padding:21px}
+.proof h2,.features h2{font-size:22px}
+}
+@media(max-width:370px){.actions{font-size:12px}.try,#primary{padding:0 9px}.try svg{display:none}}
+@media(min-width:731px){
+aside button{margin:2px 0;padding:8px 10px}
+aside button:nth-child(5){margin-top:17px}
+aside button:nth-child(5):before{top:-10px}
+.app{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.intro p:lang(zh-CN):not(.tagline){max-width:11em;text-wrap:wrap}
+}
+@media(max-width:420px){
+.actions:lang(en){font-size:12px}
+.try:lang(en) svg{display:none}
+}

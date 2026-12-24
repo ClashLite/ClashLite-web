@@ -1,4 +1,4 @@
-// Home page: hero download button, the interactive preview's state and the two teaser cards.
+// Home page: hero download button, the interactive preview's state and release notes.
 // Sections that moved to their own pages keep their old home-page links working.
 {
   const id = location.hash.slice(1)
@@ -32,7 +32,7 @@ document.addEventListener('keydown',e => {
   if (e.key === 'Escape' && !$('#platforms').hidden) { menu(false); $('#more').focus() }
 })
 
-function teasers() {
+function releaseNotes() {
   const current = latest || archived()[0]
   const badge = $('#release-badge')
   badge.hidden = !current
@@ -40,17 +40,7 @@ function teasers() {
   badge.querySelector('strong').textContent = current.tag
   $('#release-heading strong').textContent = current.tag
   fillNotes($('#release-dialog ol'), current.body)
-  $('#latest-version').textContent = current.tag + (current.date ? ' · '+current.date : '')
-  const list = $('#latest-notes')
-  list.replaceChildren()
-  const items = noteItems(current.body)
-  for (const [head, body] of items.slice(0,4)) {
-    const item = document.createElement('li')
-    item.textContent = head || body
-    list.append(item)
-  }
-  $('#latest-more').hidden = items.length <= 4
-  $('#latest-more').textContent = t('另有 '+(items.length-4)+' 项更新','and '+(items.length-4)+' more')
+  $('#latest-version').textContent = current.tag
 }
 
 const releaseDialog = $('#release-dialog')
@@ -68,7 +58,7 @@ releaseDialog.onclick = event => {
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) releaseDialog.close()
 }
 
-onLang.push(heroDownload, teasers, () => render())
-onRelease.push(heroDownload, teasers)
+onLang.push(heroDownload, releaseNotes, () => render())
+onRelease.push(heroDownload, releaseNotes)
 heroDownload()
 loadRelease()

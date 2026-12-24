@@ -1,55 +1,93 @@
-const icons = ['M3 10 12 3l9 7v11h-6v-8H9v8H3Z','M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0M12 20h.1',
-  'M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2',
-  'M4 21V6h15m-4-4 4 4-4 4M4 20l6-6h9m-4-4 4 4-4 4']
-icons.splice(2,0,'M3 6h7l2 2h9v12H3ZM3 6V4h7l2 2')
-icons.push('M5 3h14v18H5ZM9 8h6M9 12h6M9 16h4','M2 12h5l3-9 4 18 3-9h5','M10 2h4l1 3 3 1 3-1 2 4-3 2v2l3 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 3-2v-2L1 9l2-4 3 1 3-1ZM12 8a4 4 0 1 0 .01 0')
-tabs.forEach((button,i) => {
-  button.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>')
-  button.onclick = () => { page = i; query=''; render() }
+const names='Tokyo_01 Osaka_02 Hong_Kong_01 Taipei_01 Singapore_01 Seoul_01 Sydney_01 Los_Angeles_01 Seattle_02 Toronto_01 London_01 Frankfurt_01'.split(' ').map(v=>v.replaceAll('_',' '))
+const codes='JP JP HK TW SG KR AU US US CA GB DE'.split(' ')
+const flag=i=>'<span class="flag">'+String.fromCodePoint(...Array.from(codes[i],c=>c.charCodeAt(0)+127397))+'</span>'
+const speeds=[12.8,11.7,8.9,8.4,7.7,7.5,6.1,5.8,5.1,4.9,4.7,4.2]
+const latency=i=>[24,31,48,56,63,75,89,124,157,184,208,232][i]+round%7
+const locations=()=>names
+let region='all',descending=false,collapsed=false,minutes=1,privateIP=false,editing=false,stats=false
+const visible=[true,true,true,true]
+const demo=$('#preview')
+$('#rail').innerHTML=macIcons['panel-left']
+$('#rail').onclick=()=>demo.classList.toggle('compact')
+new ResizeObserver(()=>demo.style.setProperty('--scale',demo.clientWidth/980)).observe(demo)
+tabs.forEach((tab,i)=>{
+  tab.insertAdjacentHTML('afterbegin',Object.values(macIcons)[i])
+  tab.onclick=()=>{page=i;query='';editing=false;render();$('#screen').scrollTop=0}
 })
-function toggle(id,label,value) {
-  return `<div class="tile"><div>${label}<small>${running && value ? t('已开启','On') : t('已关闭','Off')}</small></div>
-    <button id="${id}" role="switch" aria-label="${label}" aria-checked="${value && running}" ${running?'':'disabled'}></button></div>`
-}
-function render() {
-  clearInterval(refreshTimer)
-  if (page===3 && running && !paused) refreshTimer=setInterval(()=>{tick++;updateRows()},2000)
-  const focused = $('#screen').contains(document.activeElement) ? document.activeElement.id : null
-  const nodes = locations()
-  tabs.forEach((tab,i) => tab.setAttribute('aria-pressed',page === i))
-  const title = `<div class="line">${tabs[page].textContent}<span class="state" style="color:${running?'':'#ff9898'}">${running?t('运行中','Running'):t('已停止','Stopped')}</span></div>`
-  let content
-  if (page===0) {
-    content = `<div class="tile"><div><small>${t('代理服务','Proxy service')}</small>
-      <strong>${running?[t('规则模式','Rule mode'),t('全局模式','Global mode'),t('直连模式','Direct mode')][mode]:t('未启动','Offline')}</strong>
-      <small>${profiles[profile]} · ${nodes[selected]}</small></div><img src="assets/horizon.svg" alt="">
-      <button id="power" class="${running?'stop':''}">${running?t('停止','Stop'):t('启动','Start')}</button></div>
-      <div class="pair">${toggle('proxy',t('系统代理','System proxy'),proxy)}${toggle('tun',t('TUN 模式','TUN mode'),tun)}</div>
-      <div class="chart"><span>↓ ${running?'8.42 MiB/s':'0 B/s'}</span><strong>↑ ${running?'342 KiB/s':'0 B/s'}</strong>
-      <svg viewBox="0 0 650 90" preserveAspectRatio="none"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#528cff" stop-opacity=".45"/><stop offset="1" stop-color="#528cff" stop-opacity="0"/></linearGradient></defs>
-      <path d="M0 20H650M0 50H650M0 80H650" stroke="#ffffff12"/>
-      ${running?'<path d="M0 68 36 46 62 58 96 38 125 44 146 12 172 33 198 26 225 65 246 60 260 73 294 29 322 47 359 23 380 43 416 50 438 34 481 58 516 14 542 44 567 35 594 49 625 24 650 29V96H0" fill="url(#fade)" stroke="#70a6ff" stroke-width="2"/><path d="M0 80 62 69 108 77 164 58 181 72 268 80 340 68 390 78 467 63 502 78 557 74 600 59 650 75" stroke="#59daca" fill="none" stroke-width="2"/>':''}</svg></div>`
-  } else {
-    content = panels[page](nodes)
+function map(i){
+  const [lon,lat,zh,english]=geo[codes[i]]
+  let dots=''
+  const top=Math.min(80,lat+25.2)
+  for(let y=2.75;y<108;y+=5.5) for(let x=2.75;x<240;x+=5.5){
+    const u=x/240,v=y/108
+    const row=Math.floor((80-top+v*42)/140*48)
+    const col=Math.floor(((lon+(u-.48)*86+540)%360)/360*96)
+    if(land[row]?.[col]==='#')dots+=`M${x} ${y}h.01`
   }
-  $('#screen').innerHTML = title + content
-  if(page===0 || page===7) {
-    if(page===0) $('#power').onclick = () => { running=!running; render() }
-    $('#proxy').onclick = () => { proxy=!proxy; render() }
-    $('#tun').onclick = () => { tun=!tun; render() }
-  }
-  if ($('#find')) $('#find').value=query
-  updateRows()
-  if (focused) document.getElementById(focused)?.focus({preventScroll:true})
+  const pin=(top-lat)/42*108
+  return `<svg class="region" viewBox="0 0 240 108"><path d="${dots}" stroke="#459aff" stroke-opacity=".46" stroke-width="2.9" stroke-linecap="round"/><circle cx="115" cy="${pin}" r="17" fill="#449aff22"/><circle cx="115" cy="${pin}" r="5" fill="#53a7ff" stroke="#172535" stroke-width="2"/><text x="126" y="${pin+4}" font-size="12" fill="#61abff">${t(zh,english)}</text></svg>`
 }
-
+function modes(){
+ return '<div class="modes">'+[t('规则','Rule'),t('全局','Global'),t('直连','Direct')].map((v,i)=>action('mode-'+i,(i===2?'›':macIcons[i?'wifi':'route'])+' '+v,`aria-pressed="${mode===i}"`)).join('')+'</div>'
+}
+const toggle=(id,label,value)=>`<button id="${id}" class="switch" role="switch" aria-checked="${value&&running}" ${running?'':'disabled'}>${macIcons[id==='proxy'?'link':'route']}${label}${running&&value?' ✓':''}</button>`
+const switches=()=>toggle('proxy',t('系统代理','System proxy'),proxy)+toggle('tun',t('TUN 模式','TUN mode'),tun)
+const cardNames=()=>[t('代理服务','Proxy service'),t('实时流量','Live traffic'),t('IP 信息','IP info'),t('代理组','Proxy groups')]
+let elapsed=180, frameIndex=0
+function plot(){
+ const points=minutes===1?[17,20,43,53,48,36,46,55,98,91,74,26,28,47,21,12,26,39,97,116,125,72,83,51,6,8,19,67,55,27,35,69]:[14,46,21,50,88,22,43,32,88,54,113,68,73,102,23,48,17,23,38,12,27,54,42,72,65,67,44,23,39,42,87,62]
+ if(frameIndex)points.push(...points.splice(0,frameIndex%points.length))
+ const line=arr=>arr.reduce((d,y,i)=>i?d+` Q${(i-1)*20} ${130-arr[i-1]} ${i*20-10} ${130-(arr[i-1]+y)/2}`:`M0 ${130-y}`,'')
+ const a=line(points),b=line(points.map((v,i)=>v*.13+6+5*Math.sin(i*.6)))
+ return `<svg class="plot" viewBox="0 0 610 130" preserveAspectRatio="none"><path stroke="#ffffff16" stroke-dasharray="3 6" d="M0 12H610M0 66H610M0 120H610"/>${running?`<path d="${a}V130H0Z" fill="#519eff40"/><path d="${a}" stroke="#54a7ff" fill="none" stroke-width="2.5"/><path d="${b}" stroke="#39bfb2" stroke-width="2.5" fill="none"/>`:''}</svg>`
+}
+function dashboard(){
+ const labels=cardNames()
+ const node=flag(selected)+' '+names[selected]
+ const ms=running?latency(selected)+' ms':'—'
+ const cards=[
+ `<section class="box service"><div class="heroRow"><div><b>${running?'<em>●</em>':'○'}　${labels[0]}</b>　${running?'<span id="elapsed">'+clockText()+'</span>':t('已停止','Stopped')}<br>${action('nodes',node+' ﹀')}<br><em>${ms}</em>　${action('delay',macIcons.zap+t('测速','Test'),running?'':'disabled')}</div>${map(selected)}</div><div class="controls">${switches()}${modes()}</div></section>`,
+ `<section class="box live"><div class="flex"><b>${labels[1]}</b><div class="range">${[1,5].map(i=>action('range-'+i,i+t(' 分钟',' min'),`aria-pressed="${minutes===i}"`)).join('')}</div>${action('stats',t('流量统计','Usage')+' ›')}</div>
+ <div class="graphs"><div><span>﹀ ${t('实时下载','Download')}</span><strong>${running?'4.87':'0'} <small>MiB/s</small></strong><em>︿ ${t('实时上传','Upload')}</em><strong>${running?'362':'0'} <small>KiB/s</small></strong></div><div>${plot()}<div class="axis"><span>${minutes*60+t(' 秒前','s ago')}</span><span>${minutes*30+t(' 秒前','s ago')}</span><span>${t('现在','Now')}</span></div></div></div>
+ <div class="totals"><span>${t('今日','Today')}　↓ 3.73 GiB　↑ 1.60 GiB</span><span>${t('本月','Month')}　↓ 11.83 GiB　↑ 3.78 GiB</span></div>
+ ${stats?'<div class="totals">'+t('本周','Week')+'　↓ 7.54 GiB　↑ 2.41 GiB</div>':''}</section>`,
+ `<section class="box ip"><div class="flex"><b>${labels[2]}</b>${action('refreship',t('刷新','Refresh'))}</div>${running?map(selected):''}<strong>${running?(privateIP?'•••.•••.•••.•••':'203.0.113.'+(4+selected+ipRound)): '—'} ${action('mask',macIcons[privateIP?'eye-off':'eye'],'aria-label="IP"')}</strong>${running?flag(selected)+' '+names[selected].slice(0,-3)+' · '+t('机房','Hosting')+'<br>'+t('风险分','Risk')+' <em>8 / 100</em>':'—'}</section>`,
+ `<section class="box group"><div class="flex"><b>${labels[3]}</b>${action('nodes',t('查看全部','View all')+' ›')}</div>○　PROXY<div class="flex"><strong>${node}</strong><em>${ms}</em></div><div class="totals">PROXY <b>${node}</b></div></section>`]
+ return (editing?'<div class="controls edit">'+labels.map((l,i)=>action('card-'+i,(visible[i]?'✓ ':'')+l,`aria-pressed="${visible[i]}"`)).join('')+'</div>':'')+'<div class="dashboard">'+cards.filter((_,i)=>visible[i]).join('')+'</div>'
+}
+let ipRound=0
+function groupPanel(){
+ return `<div class="sheet"><button class="flex fold" data-action="fold"><b>PROXY　12</b><em>${running?latency(selected)+' ms':'—'}　${collapsed?'⌄':'⌃'}</em></button><small>${t('手动选择','Manual')} · ${flag(selected)} ${names[selected]}</small>${collapsed?'':`<div class="tools filters">${search(t('搜索节点','Search nodes'))}${action('sort',(descending?'↓ ':'↑ ')+t('延迟排序','Latency'))}${action('delay',macIcons.zap,'aria-label="测试延迟 / Test latency"'+(running?'':' disabled'))}</div><div class="flags">${['all',...new Set(codes)].map(c=>action('region-'+c,(c==='all'?t('全部 12','All 12'):flag(codes.indexOf(c))+' '+codes.filter(k=>k===c).length),`aria-pressed="${region===c}"`)).join('')}</div><div id="nodeList"></div>`}</div>`
+}
+function nodeList(){
+ let ids=names.map((_,i)=>i).filter(i=>(region==='all'||region===codes[i])&&[names[i],codes[i],...geo[codes[i]].slice(2)].join(' ').toLowerCase().includes(query.toLowerCase()))
+ if(descending)ids.reverse()
+ $('#nodeList').innerHTML=ids.map(i=>`<button class="choice" data-action="node-${i}" aria-pressed="${selected===i}" ${running?'':'disabled'}><b>${selected===i?'✓ ':''}${flag(i)} ${names[i]}</b><small>ss　UDP <em>${running?latency(i)+' ms':'—'}</em></small></button>`).join('')||t('没有匹配项','No matches')
+}
+function render(){
+ clearInterval(refreshTimer)
+ if(page===3&&running&&!paused)refreshTimer=setInterval(()=>{tick++;updateRows()},2000)
+ const focus=document.activeElement
+ const pos=$('#screen').scrollTop
+ tabs.forEach((tab,i)=>{tab.setAttribute('aria-pressed',page===i);tab.title=tab.textContent})
+ const state=v=>running&&v?t('已开启','On'):t('已关闭','Off')
+ $('#rates').innerHTML=[ [t('系统代理','System proxy'),state(proxy)],[t('TUN 模式','TUN mode'),state(tun)],[t('上传速度','Upload'),running?'362 KiB/s':'0 B/s'],[t('下载速度','Download'),running?'4.87 MiB/s':'0 B/s'] ].map(([k,v])=>`<div class="flex">${k}<span>${v}</span></div>`).join('')
+ const title=page===1?t('代理组','Proxy groups'):tabs[page].textContent
+ const extra=page===0?action('editcards',editing?t('完成','Done'):t('编辑卡片','Edit cards')):page===1?modes():''
+ $('#screen').innerHTML=`<div class="line">${title}${extra}</div>`+(page?panels[page](names):dashboard())
+ if($('#find'))$('#find').value=query
+ updateRows()
+ $('#screen').scrollTop=pos
+ if(focus.id)document.getElementById(focus.id)?.focus({preventScroll:true})
+ else if(focus.dataset.action)document.querySelector('[data-action="'+focus.dataset.action+'"]')?.focus({preventScroll:true})
+}
 // Everything below is local to this preview. No browser proxy settings are read or written.
 let measured=false
 let refreshTimer
 let mode=0, profile=0, filter=0, query='', round=0, paused=false, tick=0
 const profiles=['Daily.yaml','Studio.yaml']
 const hosts=['github.com','google.com','apple.com','microsoft.com','youtube.com','telegram.org','x.com','openai.com']
-const apps=['git.exe','chrome.exe','Safari','msedge.exe','YouTube','Telegram.exe','X','ChatGPT.exe']
+const apps=['git','Chrome','Safari','Edge','YouTube','Telegram','X','ChatGPT']
 const base=['PROXY','PROXY','DIRECT','DIRECT','PROXY','','','']
 const overrides=[new Map(),new Map()]
 const logs=['Concord · 127.0.0.1:7890','Daily.yaml · Rule','System proxy · ON']
@@ -95,7 +133,7 @@ function edit(i) {
     ${choose(hosts,i,'host')}${choose(dest,Math.max(0,dest.indexOf(target(i))),'dest')}
     <small>${t('只更改本页演示数据。','Only affects this preview.')}</small>
     <div class="tools"><button value="cancel">${t('取消','Cancel')}</button><button class="mini" value="ok">${t('保存分流','Save')}</button></div></form>`
-  document.body.append(dlg)
+  ;(viewer.open?viewer:document.body).append(dlg)
   dlg.onchange=e=>{if(e.target.id==='host') $('#dest').selectedIndex=Math.max(0,dest.indexOf(target(e.target.selectedIndex)))}
   dlg.onclick=e=>{if(e.target===dlg) dlg.close()}
   dlg.onclose=()=>{
@@ -109,15 +147,7 @@ function edit(i) {
   }
   dlg.showModal()
 }
-const locations=()=>[t('香港','Hong Kong'),t('东京','Tokyo'),t('新加坡','Singapore'),t('洛杉矶','Los Angeles')]
-const latency=i=>[32,56,116,329][i]+round%7
-const panels=[
-  null,
-  nodes=>`<div class="tools">${[t('规则','Rule'),t('全局','Global'),t('直连','Direct')].map((m,i)=>action('mode-'+i,m,'aria-pressed="'+(i===mode)+'"')).join('')}
-    ${action('delay',t('测试延迟','Test latency'),running?'':'disabled')}</div>
-    <div class="sheet"><div class="tools"><b>PROXY</b><small>Selector · ${nodes[selected]}</small></div>
-    <div class="grid">${nodes.map((name,i)=>`<button class="node" data-action="node-${i}" aria-pressed="${selected===i}" ${running?'':'disabled'}>
-    <b>${name} · 0${i+1}</b><small>${['VLESS','Trojan','Hysteria2','VMess'][i]} · UDP</small><em>${running?latency(i)+' ms':'—'}</em></button>`).join('')}</div></div>`,
+const panels=[null,groupPanel,
   ()=>`<div class="tools"><b>${t('我的订阅','Profiles')}</b><small>2</small></div>`+profiles.map((name,i)=>`<div class="tile"><div><b>${name}</b>
     <small>${i?t('本地文件','Local file'):t('远程订阅 · 每 60 分钟更新','Remote · Every 60 min')}</small></div>${action('profile-'+i,i===profile?t('使用中','Active'):t('切换','Use'),i===profile?'disabled':'')}</div>`).join(''),
   ()=>`<div class="tools"><b>${t('活动连接','Active')} ${running?hosts.length:0}</b>${search(t('搜索进程、域名或 IP','Search host, IP, app'))}
@@ -129,13 +159,14 @@ const panels=[
   nodes=>`<div class="sheet speed-test"><div class="tools"><b>${t('下载测速','Download test')}</b>
     ${action('measure',t('只测速','Test'),running?'':'disabled')}
     ${action('fast',t('测速并选最快','Select fastest'),running?'':'disabled')}</div>
-    ${measured?nodes.map((node,i)=>`<div class="sample">${node}${i===selected?' ✓':''}<span>${[12.8,8.9,5.6,3.1][i]} MiB/s</span></div>`).join('') : `<small>${t('演示数据，不产生下载流量。','Simulated results. No files are downloaded.')}</small>`}</div>
+    ${measured?nodes.map((node,i)=>`<div class="sample">${node}${i===selected?' ✓':''}<span>${speeds[i]} MiB/s</span></div>`).join('') : `<small>${t('演示数据，不产生下载流量。','Simulated results. No files are downloaded.')}</small>`}</div>
     <div class="tools"><b>${t('网站连通性','Connectivity')}</b>${action('delay',t('全部测试','Test all'),running?'':'disabled')}</div>
     <div class="grid">${[2,3,1,0,4,6].map(i=>`<div class="node">${badge(i)} ${hosts[i]}<small>${running&&round?'HTTP 200 · '+latency(i%4)+' ms':t('未测试','Not tested')}</small></div>`).join('')}</div>`,
-  ()=>`<div class="tools"><b>${t('系统设置','System')}</b></div>${toggle('proxy',t('系统代理','System proxy'),proxy)}${toggle('tun',t('TUN 模式','TUN mode'),tun)}
+  ()=>`<div class="tools"><b>${t('系统设置','System')}</b></div><div class="controls edit">${switches()}${action('power',running?t('停止服务','Stop service'):t('启动服务','Start service'))}</div>
     <div class="sheet"><b>${t('本地代理','Local proxy')}</b><div class="row">${t('端口设置','Port')}<span>7890</span></div><div class="row">${t('内核','Core')}<span>Concord</span></div></div>`
 ]
 function updateRows(){
+  if($('#nodeList')) nodeList()
   if($('#results')) $('#results').innerHTML=page===3 && !running ? t('暂无活动连接','No active connections') : entries(locations())
 }
 $('#screen').oninput=e=>{
@@ -144,10 +175,23 @@ $('#screen').oninput=e=>{
   updateRows()
 }
 $('#screen').onclick=e=>{
+  if(e.target.closest('#proxy')){proxy=!proxy;return render()}
+  if(e.target.closest('#tun')){tun=!tun;return render()}
   const button=e.target.closest('[data-action]')
   if(!button) return
   const [name,index]=button.dataset.action.split('-')
   const i=Number(index)
+  if(name==='nodes')return tabs[1].click()
+  if(name==='range')minutes=i
+  if(name==='refreship')ipRound=(ipRound+1)%50
+  if(name==='mask')privateIP=!privateIP
+  if(name==='stats')stats=!stats
+  if(name==='editcards')editing=!editing
+  if(name==='card'&&(!visible[i]||visible.filter(Boolean).length>1))visible[i]=!visible[i]
+  if(name==='region')region=index
+  if(name==='fold')collapsed=!collapsed
+  if(name==='sort')descending=!descending
+  if(name==='power'){running=!running;elapsed=0}
   if(name==='edit') return edit(i)
   if(name==='add') return edit(0)
   if(name==='remove') overrides[profile].delete(i)
@@ -164,12 +208,51 @@ $('#screen').onclick=e=>{
 }
 render()
 
+const viewer=document.createElement('dialog')
+viewer.id='viewer'
+const original=demo.parentElement
+document.body.append(viewer)
+function enlarge(){
+  viewer.append(demo)
+  viewer.showModal()
+  $('#expand').textContent='×'
+}
+viewer.onclose=()=>{
+  original.append(demo)
+  $('#expand').textContent='⤢'
+}
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+$('#expand').onclick=()=>viewer.open?viewer.close():enlarge()
 for (const button of document.querySelectorAll('[data-tab]')) {
   button.onclick=()=>{
     const tab=tabs[Number(button.dataset.tab)]
     tab.click()
     $('#screen').scrollTop=0
+    if(innerWidth>730){enlarge();return}
     tab.focus({preventScroll:true})
     $('.window').scrollIntoView({block:'start'})
   }
 }
+
+function clockText(){
+ return [Math.floor(elapsed/3600),Math.floor(elapsed/60)%60,elapsed%60].map(v=>String(v).padStart(2,'0')).join(':')
+}
+let inView=false
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting}).observe(demo)
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+setInterval(()=>{
+ if(!running||document.hidden||!inView)return
+ elapsed++
+ if($('#elapsed'))$('#elapsed').textContent=clockText()
+ if(elapsed%2||reduce.matches||!$('.graphs .plot'))return
+ frameIndex++
+ $('.graphs .plot').outerHTML=plot()
+ const down=(4.87+Math.sin(frameIndex*.65)*1.32).toFixed(2)
+ const up=Math.round(362+Math.sin(frameIndex*.85)*65)
+ const values=document.querySelectorAll('.graphs strong')
+ values[0].firstChild.nodeValue=down+' '
+ values[1].firstChild.nodeValue=up+' '
+ const side=document.querySelectorAll('#rates span')
+ side[2].textContent=up+' KiB/s'
+ side[3].textContent=down+' MiB/s'
+},1000)

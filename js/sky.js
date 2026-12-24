@@ -1,6 +1,7 @@
 // Draw once at each size. The ridgelines stay fixed when the window is resized.
 function panorama() {
   const canvas = document.querySelector('#sky')
+  const home = !!document.querySelector('.hero')
   const w = canvas.clientWidth, h = canvas.clientHeight
   const scale = Math.min(devicePixelRatio, 2)
   canvas.width = w * scale
@@ -10,8 +11,8 @@ function panorama() {
   let seed = 397
   const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
   const sky = ctx.createLinearGradient(0, 0, 0, h)
-  ;['#081534','#123675','#2362b2','#7cbff1','#ffdbbc','#3966a2','#07162e','#070e1d']
-    .forEach((color,i) => sky.addColorStop([0,.22,.39,.53,.59,.63,.81,1][i],color))
+  const colors = ['#081534',home?'#102d65':'#123675',home?'#1a509b':'#2362b2','#7cbff1','#ffdbbc','#3966a2','#07162e','#070e1d']
+  colors.forEach((color,i) => sky.addColorStop([0,.22,.39,.53,.59,.63,.81,1][i],color))
   ctx.fillStyle = sky
   ctx.fillRect(0,0,w,h)
   for(let i=0;i<w*.45;i++) {
@@ -23,7 +24,8 @@ function panorama() {
   }
   // Crescent and a fine wake of light across the sky.
   ctx.save()
-  ctx.translate(w*.81,h*(w<650 ? .14 : .23))
+  if (home) ctx.translate(w<1000 ? w*.84 : w*.365,h*.14)
+  else ctx.translate(w*.81,h*(w<650 ? .14 : .23))
   ctx.rotate(-.55)
   ctx.fillStyle='#fff9e8'
   ctx.shadowColor='#f9faff'
@@ -34,7 +36,7 @@ function panorama() {
   ctx.arc(r*1.15,0,r,4.10,2.18,true)
   ctx.fill()
   ctx.restore()
-  for (const [x,y] of [[.17,.29],[.72,.105],[.9,.36]]) {
+  for (const [x,y] of home ? [[.02,.158],[.44,.115],[.935,.38]] : [[.17,.29],[.72,.105],[.9,.36]]) {
     const g=ctx.createLinearGradient(x*w,y*h,x*w+104,y*h-45)
     g.addColorStop(0,'#e2f7ffbb')
     g.addColorStop(1,'#d5efff00')

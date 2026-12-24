@@ -13,15 +13,20 @@ changelog.html    更新日志：全部正式版的更新内容
 guide.html        使用手册（摘要，完整版链接到 Clash-Lite 仓库的 docs/GUIDE.md）
 faq.html          常见问题
 update.json       应用内更新清单，由发版脚本生成
-css/style.css     全部样式
+css/style.css     共用样式
+css/lake.css      首页布局
+css/orbit.css     分流、主题对照、上手与社区
+css/mac.css       macOS 交互演示
 js/site.js        各页面共用：顶栏、语言切换、平台识别、读取 GitHub Releases
 js/home.js        首页的下载按钮、版本卡片和演示状态
-js/demo.js        交互演示窗口
+js/demo.js        本地模拟交互，不访问系统代理或真实订阅
+js/geo.js         客户端侧栏图标和点阵地图数据
+js/orbit.js       分流图、明暗对照、实测详情、Shields.io 社区统计
 js/download.js    下载页的安装包列表
 js/changelog.js   更新日志页的版本列表
 js/sky.js         页面顶部星空背景
 data/notes.json   GitHub 不可用时显示的历史更新日志
-assets/           应用图标与首页插画
+assets/           应用图标和 macOS 演示截图
 assets/marks/     演示用的网站图标及其许可证
 ```
 
@@ -31,7 +36,7 @@ assets/marks/     演示用的网站图标及其许可证
 
 ## 页面与文案
 
-各页面的顶栏和页脚是复制的同一段 HTML，改动时要一起改。短文案用 `data-en` 属性保存英文；整段文字写成两份，分别带 `data-lang="zh"` 和 `data-lang="en"`，由样式按当前语言显示。语言选择保存在浏览器本地，切换页面后保持不变。
+各页面的顶栏保持一致，首页页脚另有手册和日志入口。短文案用 `data-en` 属性保存英文；整段文字写成两份，分别带 `data-lang="zh"` 和 `data-lang="en"`，由样式按当前语言显示。语言选择保存在浏览器本地，切换页面后保持不变。
 
 ## 更新清单
 
@@ -62,3 +67,5 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 许可
 
 页面代码沿用 Clash Lite 的 [PolyForm Noncommercial 1.0.0](LICENSE) 许可，另见 [NOTICE](NOTICE)。`assets/marks/` 中的第三方图标来自 Devicon，许可见 [LICENSE-devicon.txt](assets/marks/LICENSE-devicon.txt)，商标归各自所有者。
+
+首页使用客户端的 [Lucide 图标](assets/LICENSE-lucide.txt) 与 [Twemoji 字体子集](assets/emoji/README.md)。更换明暗对照图时同步复制客户端仓库的 `docs/preview/home-*.webp`，保持每种语言的两张图尺寸一致。
