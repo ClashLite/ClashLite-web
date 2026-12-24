@@ -17,6 +17,7 @@ css/style.css     共用样式
 css/lake.css      首页布局
 css/orbit.css     分流、主题对照、上手与社区
 css/mac.css       macOS 交互演示
+css/panels.css    演示内的订阅、连接、规则、日志、测试与设置
 js/site.js        各页面共用：顶栏、语言切换、平台识别、读取 GitHub Releases
 js/home.js        首页的下载按钮、版本卡片和演示状态
 js/demo.js        本地模拟交互，不访问系统代理或真实订阅
