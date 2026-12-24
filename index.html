@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/mac.css">
   <link rel="stylesheet" href="css/panels.css">
   <link rel="stylesheet" href="css/orbit.css">
-  <script defer src="js/orbit.js"></script>
+  <script defer src="js/orbit.js?v=2"></script>
 </head>
 <body id="top">
   <canvas aria-hidden="true" id="sky"></canvas>
@@ -97,20 +97,14 @@
     <section class="proof">
       <div><h2 data-en="Close the window. Stay connected.">关掉窗口，代理照常运行</h2>
       <p data-en="macOS · 0.6.0-rc.1 · Apple M4 · Idle physical footprint, including core">macOS · 0.6.0-rc.1 · Apple M4 · 空闲物理内存占用（含内核）</p>
-      <a href="#memory" aria-expanded="false" aria-controls="memory" data-en="See measurements ↓">查看实测详情 ↓</a></div>
+      <a href="#memory" aria-expanded="true" aria-controls="memory" data-en="Hide measurements ↑">收起实测详情 ↑</a></div>
       <div class="numbers"><div><span data-en="Window open">打开界面</span><strong>55.2 <small>MiB</small></strong></div><div><span data-en="Menu bar only">仅菜单栏</span><strong>20.2 <small>MiB</small></strong></div></div>
     </section>
-    <section class="memory teaser" id="memory" hidden>
+    <section class="memory teaser" id="memory">
       <h2 id="memory-title" data-en="Memory usage">内存占用对比</h2>
-      <h3>macOS · Clash Lite <span>0.6.0-rc.1</span></h3>
-      <p data-en="Apple M4 · 16 GiB · Idle proxy · Physical footprint (including core)">Apple M4 · 16 GiB · 代理空闲 · 物理内存占用（含内核）</p>
-      <div class="footprint">
-        <span data-en="Window open">打开界面</span><i style="--usage:92%"></i><b>55.2 MiB</b>
-        <span data-en="Menu bar only">仅菜单栏</span><i style="--usage:33.67%"></i><b>20.2 MiB</b>
-      </div>
       <details>
         <summary data-en="macOS methodology · Dec 23, 2026">macOS 测试说明 · 2026 年 12 月 23 日</summary>
-        <p data-en="macOS 27.3, release build, 12 synthetic nodes and no proxy traffic. We sampled once per second starting 6 seconds after opening the window and 60 seconds after ending the window process. Each result is the median of 12 combined physical footprints for the window (when present), menu bar agent and Concord.">macOS 27.3，使用 Release 构建和 12 个模拟节点，无代理流量。开窗 6 秒后与窗口进程退出 60 秒后分别每秒采样一次。每次合计窗口（如有）、菜单栏后台与 Concord 的物理内存占用，取 12 次合计的中位数。</p>
+        <p data-en="macOS 27.3, Apple M4, 16 GiB RAM, release build, 12 synthetic nodes and no proxy traffic. We sampled once per second starting 6 seconds after opening the window and 60 seconds after ending the window process. Each result is the median of 12 combined physical footprints for the window (when present), menu bar agent and Concord.">macOS 27.3，Apple M4，16 GiB 内存，使用 Release 构建和 12 个模拟节点，无代理流量。开窗 6 秒后与窗口进程退出 60 秒后分别每秒采样一次。每次合计窗口（如有）、菜单栏后台与 Concord 的物理内存占用，取 12 次合计的中位数。</p>
       </details>
       <h3 id="windows-memory" data-en="Windows · Historical readings">Windows · 历史数据</h3>
       <p data-en="Proxy running · Private working set (MB, including core). This metric differs from macOS physical footprint.">代理运行中 · 专用工作集（MB，含内核）。与 macOS 统计口径不同，不能直接比较。</p>

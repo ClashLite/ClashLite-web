@@ -83,13 +83,24 @@
  paint()
  new ResizeObserver(paint).observe($('.chapters'))
  const anchor=$('.proof a'),mem=$('#memory')
- function show(open){
-  mem.hidden=!open
-  anchor.setAttribute('aria-expanded',open)
-  if(open)mem.scrollIntoView({block:'start'})
+ function measurementLabel(){
+  anchor.setAttribute('aria-expanded',!mem.hidden)
+  anchor.textContent=mem.hidden?t('查看实测详情 ↓','See measurements ↓'):t('收起实测详情 ↑','Hide measurements ↑')
  }
- anchor.onclick=e=>{e.preventDefault();show(mem.hidden)}
- if(['#memory','#windows-memory','#memory-title'].includes(location.hash))show(true)
+ onLang.push(measurementLabel)
+ measurementLabel()
+ anchor.onclick=e=>{
+  e.preventDefault()
+  mem.hidden=!mem.hidden
+  measurementLabel()
+ }
+ window.addEventListener('hashchange',()=>{
+  if(mem.hidden&&['#memory','#windows-memory','#memory-title'].includes(location.hash)){
+   mem.hidden=false
+   measurementLabel()
+   document.querySelector(location.hash).scrollIntoView()
+  }
+ })
  for(const [id,path] of [['stars','stars/ClashLite/Clash-Lite'],['downloads','downloads/ClashLite/Clash-Lite/total']]){
   fetch('https://img.shields.io/github/'+path+'.json').then(r=>r.json()).then(d=>{
    if(/^[0-9.,]+[km]?$/i.test(d.value))$('#'+id).textContent=d.value
