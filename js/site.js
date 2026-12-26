@@ -45,16 +45,16 @@ const topbar = $('#topbar')
 const quick = $('.quick button')
 const quickMenu = $('#quick-menu')
 const pageMenu = $('#menu')
+function platformLink([,, id, name, , , label]) {
+  const link = document.createElement('a')
+  link.href = 'download.html#'+id
+  const small = document.createElement('small')
+  small.textContent = label
+  link.append(name+' ', small)
+  return link
+}
 function quickItems() {
-  quickMenu.replaceChildren()
-  for (const [,, id, name, , , label] of platforms) {
-    const link = document.createElement('a')
-    link.href = 'download.html#'+id
-    const small = document.createElement('small')
-    small.textContent = label
-    link.append(name+' ', small)
-    quickMenu.append(link)
-  }
+  quickMenu.replaceChildren(...platforms.map(platformLink))
   const all = document.createElement('a')
   all.href = 'download.html'
   all.textContent = t('全部下载','All downloads')
@@ -218,17 +218,15 @@ async function loadAndroid() {
   androidFile = androidPackage(await request('https://api.github.com/repos/ClashLite/ClashLite-Android/releases?per_page=30'))
   if (!androidFile) androidFile = manifestAndroid(await updateManifest)
   if (!androidFile) return
-  platforms.push(['android','arm64','android','Android','8.0+ · ARM64',['APK'],'ARM64 · APK'])
+  const android = ['android','arm64','android','Android','ARM64 · Android 8.0+',['APK'],'ARM64 · APK']
+  platforms.push(android)
   if (host === 'android') preferred = platforms.length-1
   quickItems()
   const menu = $('#platforms')
   if (menu) {
     const item = document.createElement('li')
-    const link = document.createElement('a')
-    link.href = 'download.html#android'
-    link.textContent = 'Android · ARM64 · APK'
-    item.append(link)
-    menu.append(item)
+    item.append(platformLink(android))
+    menu.insertBefore(item, menu.lastElementChild)
     $('.systems')?.append(' ',document.createElement('i'),' Android')
   }
   for (const render of onRelease) render()

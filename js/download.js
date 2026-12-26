@@ -37,17 +37,6 @@ function packages() {
       link.href = file.browser_download_url
       links.append(link)
     }
-    if (os === 'android') {
-      const info = document.createElement('a')
-      info.href = androidRepo+'/releases/tag/'+androidFile.tag
-      info.textContent = androidLabel()+' ↗'
-      links.append(info)
-      const digest = document.createElement('small')
-      digest.style.overflowWrap = 'anywhere'
-      digest.textContent = 'SHA-256 · '+androidFile.digest.slice(7)
-      digest.style.display = 'block'
-      label.append(digest)
-    }
     if (!links.children.length) {
       const fallback = document.createElement('a')
       fallback.href = repo+'/releases/latest'
@@ -56,6 +45,13 @@ function packages() {
     }
     list.append(row)
   })
+  const androidSums = $('#android-sums')
+  if (androidFile) {
+    const filename = androidFile.browser_download_url.split('/').pop()
+    const line = androidFile.digest.slice(7)+'  '+filename+'\n'
+    androidSums.href = 'data:text/plain;charset=utf-8,'+encodeURIComponent(line)
+    androidSums.hidden = false
+  }
   const sums = assets.find(a => a.name === 'SHA256SUMS.txt')
   $('#sums').href = sums ? sums.browser_download_url : repo+'/releases/latest'
 }

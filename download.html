@@ -6,10 +6,10 @@
   <meta name="description" content="Clash Lite 安装包：Windows、macOS 和 Linux，附校验文件和安装说明。">
   <title>下载 · Clash Lite</title>
   <link rel="icon" href="assets/icon.svg?v=056">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script defer src="js/sky.js"></script>
-  <script defer src="js/site.js?v=4"></script>
-  <script defer src="js/download.js?v=2"></script>
+  <script defer src="js/site.js?v=5"></script>
+  <script defer src="js/download.js?v=3"></script>
 </head>
 <body class="sub" id="top">
   <canvas aria-hidden="true" id="sky"></canvas>
@@ -49,7 +49,8 @@
         <h2 data-en="All packages">全部安装包</h2>
         <p data-en="Installers and portable builds for each system and architecture. Packages include the Concord core and geo data.">按系统和架构选择安装程序或便携版。安装包内含 Concord 内核和地理规则数据。</p>
         <div id="packages"></div>
-        <p><a id="sums" href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="Desktop SHA256SUMS.txt checksums ↗">桌面端 SHA256SUMS.txt 校验文件 ↗</a></p>
+        <p class="checksums"><a id="sums" href="https://github.com/ClashLite/Clash-Lite/releases/latest" data-en="Desktop SHA256SUMS.txt checksums ↗">桌面端 SHA256SUMS.txt 校验文件 ↗</a>
+          <a hidden id="android-sums" download="Android-SHA256SUMS.txt" data-en="Android SHA256SUMS.txt checksums ↓">Android SHA256SUMS.txt 校验文件 ↓</a></p>
       </div>
       <div class="panel" id="package-managers">
         <h2 data-en="Install with a package manager">命令行安装</h2>
@@ -84,7 +85,7 @@ brew install --cask clashlite/tap/clashlite</code></pre>
             <p data-lang="en">The installer is unsigned, so SmartScreen may warn on first run. For the portable build, extract the whole ZIP into a new folder and run <code>clashlite.exe</code>. TUN needs administrator rights.</p>
           </div>
           <div class="card">
-            <h3 data-en="macOS (experimental)">macOS（实验性）</h3>
+            <h3>macOS</h3>
             <p data-lang="zh">需要 macOS 13 或更高版本。应用为临时签名，未经 Apple 公证，首次打开需在「系统设置 → 隐私与安全性」中允许。DMG 打开后把应用拖入「应用程序」。</p>
             <p data-lang="en">Requires macOS 13 or later. The app is ad-hoc signed and not notarized, so allow it in System Settings → Privacy &amp; Security on first launch. Open the DMG and drag the app into Applications.</p>
           </div>
