@@ -33,7 +33,7 @@ assets/marks/     演示用的网站图标及其许可证
 
 ## 下载列表
 
-`js/site.js` 读取 Clash-Lite 最新正式版的发布文件，预发布版本不会出现在官网上。安装包按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 版本，首页和下载页的主按钮下载访客所在平台的安装包。新增系统、架构或格式时，同步修改 `js/site.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
+`js/site.js` 读取 Clash-Lite 最新正式版的发布文件，桌面端预发布版本不会出现在官网上。安装包按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 版本，首页和下载页的主按钮下载访客所在平台的安装包。新增系统、架构或格式时，同步修改 `js/site.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
 
 ## 页面与文案
 
@@ -70,3 +70,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 页面代码沿用 Clash Lite 的 [PolyForm Noncommercial 1.0.0](LICENSE) 许可，另见 [NOTICE](NOTICE)。`assets/marks/` 中的第三方图标来自 Devicon，许可见 [LICENSE-devicon.txt](assets/marks/LICENSE-devicon.txt)，商标归各自所有者。
 
 首页使用客户端的 [Lucide 图标](assets/LICENSE-lucide.txt) 与 [Twemoji 字体子集](assets/emoji/README.md)。更换明暗对照图时同步复制客户端仓库的 `docs/preview/home-*.webp`，保持每种语言的两张图尺寸一致。
+
+## Android 下载
+
+网站直接读取 [ClashLite-Android Releases](https://github.com/ClashLite/ClashLite-Android/releases) 最近 30 项公开发布，不写入桌面端 update.json。没有合适的 APK 或接口暂时不可用时隐藏 Android 入口。可用后首页菜单、全站快捷菜单和 download.html#android 自动显示。稳定版优先，只有预览时标明预览版。
+
+标签形如 v0.1.0-beta.1，带预发布后缀时需勾选 GitHub Pre-release。附件名为 ClashLite-0.1.0-beta.1-android-arm64-v8a.apk，大小上限 128 MiB，须上传完成并具备 GitHub 返回的 SHA-256 digest。正式版去掉预发布后缀。签名与真机验收由 Android 项目负责。

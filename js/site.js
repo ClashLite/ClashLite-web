@@ -13,8 +13,8 @@ const platforms = [
 ]
 const agent = navigator.userAgent
 const arm = /aarch64|arm64/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-const host = /Windows/.test(agent) ? 'windows' : /Macintosh|Mac OS/.test(agent) ? 'macos' : /Linux/.test(agent) ? 'linux' : ''
-const preferred = platforms.findIndex(([os, arch]) => os === host && arch === (arm ? 'arm64' : 'x64'))
+const host = /Android/i.test(agent) ? 'android' : /Windows/.test(agent) ? 'windows' : /Macintosh|Mac OS/.test(agent) ? 'macos' : /Linux/.test(agent) ? 'linux' : ''
+let preferred = platforms.findIndex(([os, arch]) => os === host && arch === (arm ? 'arm64' : 'x64'))
 
 let en = false
 try { en = localStorage.getItem('clashlite-lang') === 'en' } catch {}
@@ -154,6 +154,7 @@ function packageSuffix(format) {
   return '.'+name
 }
 function packageFile(os, arch, format) {
+  if (os === 'android') return androidFile
   return assets.find(a => {
     const filename = a.name.toLowerCase()
     return filename.includes('-'+os+'-') && filename.includes('-'+arch) &&
@@ -176,3 +177,49 @@ async function loadRelease() {
   latest = note(release)
   for (const render of onRelease) render()
 }
+
+// Android is released independently. No APK means no Android download entry.
+const androidRepo = 'https://github.com/ClashLite/ClashLite-Android'
+let androidFile = null
+function androidPackage(releases) {
+  if (!Array.isArray(releases)) return null
+  const candidates = []
+  for (const release of releases) {
+    const tag = release?.tag_name
+    if (release?.draft !== false || !Array.isArray(release.assets) || typeof tag !== 'string') continue
+    const version = tag.replace(/^v/,'')
+    if (version.length > 80 || !/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?$/.test(version)) continue
+    if (version.includes('-') !== release.prerelease || /(?:^|\.)0\d+(?:\.|$)/.test(version.slice(version.indexOf('-')+1))) continue
+    const name = 'ClashLite-'+version+'-android-arm64-v8a.apk'
+    const url = androidRepo+'/releases/download/'+tag+'/'+name
+    const file = release.assets.find(a => a?.state === 'uploaded' && a.browser_download_url === url &&
+      a.size > 0 && a.size <= 128*1024*1024 && /^sha256:[a-f0-9]{64}$/i.test(a.digest))
+    if (file) candidates.push({ ...file, tag, version, preview: release.prerelease })
+  }
+  // Prefer stable downloads once one exists. The app can still opt into previews.
+  return candidates.sort((a,b) => Number(a.preview)-Number(b.preview) ||
+    b.version.localeCompare(a.version,'en',{numeric:true}))[0] || null
+}
+function androidLabel() {
+  return 'Android '+androidFile.tag+(androidFile.preview ? t(' 预览版',' preview') : '')
+}
+async function loadAndroid() {
+  androidFile = androidPackage(await request('https://api.github.com/repos/ClashLite/ClashLite-Android/releases?per_page=30'))
+  if (!androidFile) return
+  platforms.push(['android','arm64','android','Android','8.0+ · ARM64',['APK'],'ARM64 · APK'])
+  if (host === 'android') preferred = platforms.length-1
+  quickItems()
+  const menu = $('#platforms')
+  if (menu) {
+    const item = document.createElement('li')
+    const link = document.createElement('a')
+    link.href = 'download.html#android'
+    link.textContent = 'Android · ARM64 · APK'
+    item.append(link)
+    menu.append(item)
+    $('.systems')?.append(' ',document.createElement('i'),' Android')
+  }
+  for (const render of onRelease) render()
+  if (location.hash === '#android') $('#android')?.scrollIntoView()
+}
+loadAndroid()

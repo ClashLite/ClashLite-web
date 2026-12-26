@@ -4,7 +4,7 @@
   const id = location.hash.slice(1)
   if (id === 'updates') location.replace('changelog.html')
   else if (id === 'download') location.replace('download.html')
-  else if (platforms.some(p => p[2] === id)) location.replace('download.html#'+id)
+  else if (id === 'android' || platforms.some(p => p[2] === id)) location.replace('download.html#'+id)
 }
 const tabs = [...document.querySelectorAll('aside button')]
 let page = 0, running = true, proxy = true, tun = false, selected = 0
@@ -14,13 +14,13 @@ function heroDownload() {
   const label = $('#primary span')
   if (preferred < 0) {
     primary.href = 'download.html'
-    label.textContent = t('下载桌面端','Download')
+    label.textContent = t('选择安装包','Choose a package')
     return
   }
   const [os, arch, id, name, , formats] = platforms[preferred]
   const file = packageFile(os, arch, formats[0])
   primary.href = file ? file.browser_download_url : 'download.html#'+id
-  label.textContent = t('下载 '+name+' 版','Download for '+name)
+  label.textContent = os === 'android' ? t('下载 ','Download ')+androidLabel() : t('下载 '+name+' 版','Download for '+name)
 }
 function menu(open) {
   $('#platforms').hidden = !open

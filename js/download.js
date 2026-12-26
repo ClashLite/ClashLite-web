@@ -37,6 +37,17 @@ function packages() {
       link.href = file.browser_download_url
       links.append(link)
     }
+    if (os === 'android') {
+      const info = document.createElement('a')
+      info.href = androidRepo+'/releases/tag/'+androidFile.tag
+      info.textContent = androidLabel()+' ↗'
+      links.append(info)
+      const digest = document.createElement('small')
+      digest.style.overflowWrap = 'anywhere'
+      digest.textContent = 'SHA-256 · '+androidFile.digest.slice(7)
+      digest.style.display = 'block'
+      label.append(digest)
+    }
     if (!links.children.length) {
       const fallback = document.createElement('a')
       fallback.href = repo+'/releases/latest'
@@ -61,6 +72,7 @@ function primary() {
     return
   }
   const [os, arch, id, name, detail, formats] = platforms[preferred]
+  if (os === 'android') version.textContent = androidLabel()
   const file = packageFile(os, arch, formats[0])
   button.href = file ? file.browser_download_url : '#'+id
   label.textContent = t('下载 '+name+' 版','Download for '+name)
