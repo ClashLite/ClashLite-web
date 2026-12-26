@@ -163,9 +163,10 @@ function packageFile(os, arch, format) {
   })
 }
 async function loadRelease() {
-  const [saved, manifest] = await Promise.all([request('data/notes.json'), request('update.json')])
+  const [saved, manifest] = await Promise.all([request('data/notes.json'), updateManifest])
   archive = saved || {}
   for (const item of Array.isArray(manifest) ? manifest : []) {
+    if (item.platform === 'android') continue
     if (/^\d+\.\d+\.\d+$/.test(item.version) && item.version_channel?.includes('stable') && item.notes) {
       archive['v'+item.version] = item.notes
     }
@@ -203,8 +204,19 @@ function androidPackage(releases) {
 function androidLabel() {
   return 'Android '+androidFile.tag+(androidFile.preview ? t(' 预览版',' preview') : '')
 }
+const updateManifest = request('update.json')
+function manifestAndroid(rows) {
+  if (!Array.isArray(rows)) return null
+  return androidPackage(rows.filter(row => row?.platform === 'android' &&
+    row.abis?.includes('arm64-v8a') && row.version_channel?.includes('stable') &&
+    typeof row.version === 'string' && !row.version.includes('-')).map(row => ({
+    tag_name: 'v'+row.version, draft: false, prerelease: false,
+    assets: [{state:'uploaded', browser_download_url:row.url, size:row.size, digest:'sha256:'+row.sha256}]
+  })))
+}
 async function loadAndroid() {
   androidFile = androidPackage(await request('https://api.github.com/repos/ClashLite/ClashLite-Android/releases?per_page=30'))
+  if (!androidFile) androidFile = manifestAndroid(await updateManifest)
   if (!androidFile) return
   platforms.push(['android','arm64','android','Android','8.0+ · ARM64',['APK'],'ARM64 · APK'])
   if (host === 'android') preferred = platforms.length-1

@@ -73,6 +73,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Android 下载
 
-网站直接读取 [ClashLite-Android Releases](https://github.com/ClashLite/ClashLite-Android/releases) 最近 30 项公开发布，不写入桌面端 update.json。没有合适的 APK 或接口暂时不可用时隐藏 Android 入口。可用后首页菜单、全站快捷菜单和 download.html#android 自动显示。稳定版优先，只有预览时标明预览版。
+网站直接读取 [ClashLite-Android Releases](https://github.com/ClashLite/ClashLite-Android/releases) 最近 30 项公开发布，没有可用结果时读取 update.json 中 platform 为 android 的稳定版记录。两处均不可用时隐藏 Android 入口。Android 发版时按独立版本更新该记录，保留桌面记录。桌面发布工具可能移除 Android 记录，发布后需复查。可用后首页菜单、全站快捷菜单和 download.html#android 自动显示。稳定版优先，只有预览时标明预览版。
 
 标签形如 v0.1.0-beta.1，带预发布后缀时需勾选 GitHub Pre-release。附件名为 ClashLite-0.1.0-beta.1-android-arm64-v8a.apk，大小上限 128 MiB，须上传完成并具备 GitHub 返回的 SHA-256 digest。正式版去掉预发布后缀。签名与真机验收由 Android 项目负责。
