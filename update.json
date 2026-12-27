@@ -1,6 +1,258 @@
 [
   {
     "platform": "windows",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-windows-x64.zip",
+    "sha256": "fc23b6345f63d87be2d8b0d6d0a801ce59b0128c26c369195ad08ec4fdff2b9c",
+    "size": 33975776,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "windows",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-windows-x64-setup.exe",
+    "sha256": "342035fb1ca3f58df67a9e426b915cb885462f94b6c7cd4bcbfe650acd69c598",
+    "size": 25507920,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "windows",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-windows-arm64.zip",
+    "sha256": "d43c03ccd2a1688bb717ae83744e71dd26d68fe505d2bdf8928fa7cf4abcdf47",
+    "size": 32301747,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "windows",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-windows-arm64-setup.exe",
+    "sha256": "d1376ffc8c7dba07e9c20552320f5cc6673c36ec9a1786f74a9c6bf6a66755d7",
+    "size": 24218366,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "macos",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-macos-x64.dmg",
+    "sha256": "f67e4929a186c0f04315c5fcf1ff8c0e08ecaff7ab7ca6eb8b1a68436aad0e6c",
+    "size": 33203263,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "macos",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-macos-arm64.dmg",
+    "sha256": "0a2018c7f7bdaa75d0abe0477fab9f9c3cc8cfd04cc50d1947e00fbd5bf535a8",
+    "size": 30890288,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-x64.zip",
+    "sha256": "74e46a789ad0434c2c7b91ec4f46cd1c1f43153e29758705b0d713bf883e1ae6",
+    "size": 33407860,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-x64.rpm",
+    "sha256": "89a45d0d43efa83fc8812ea6c1331480528086c9b0efb264b545c33eff59c64a",
+    "size": 33602558,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "rpm"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-x64.deb",
+    "sha256": "82a384f203471141d431bdf576bab365e47ec8092a291640c30f296e481d09c8",
+    "size": 26670160,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "deb"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-x64.AppImage",
+    "sha256": "663a798dcc2d12561141f909861e0f9088d07b107f810322e1851a08a4e50326",
+    "size": 31767032,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "appimage"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-arm64.zip",
+    "sha256": "8a9266e7bd37ced1b82f3559d4dc85416ca78988ceafeb2b64c0eb899ba36396",
+    "size": 32247277,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-arm64.rpm",
+    "sha256": "0d4ed6c7f93a3d2d715b44792b925b9f1cdddfcd3526f932e750c3e31df70a1d",
+    "size": 32440485,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "rpm"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-arm64.deb",
+    "sha256": "05bb67e6e549f1dc25eb6f9cd6f665e067cdbe7eb122ffad28d881f1671e367d",
+    "size": 26585632,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "deb"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.6.1-fix",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1-fix/ClashLite-0.6.1-fix-linux-arm64.AppImage",
+    "sha256": "1ee37ea010e72aec987cede3b4adaf9f53675b5df53bfe4e28c142009d8b3e89",
+    "size": 30661128,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "appimage"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **构建·升级 NSH 至最新版**：NSH 锁定提交由 `a0fceced` 升级至 `e89cf5ff`（0.11.1 后），vendored Windows 后端同步变基并保留空闲设备释放补丁，编辑器变更回调改为读取新版载荷的整段文本。适用于 Windows、macOS 和 Linux。\n2. **发布·正式版可直接出 -fix 修复版**：`Desktop release` 选择 `continue` + `stable` + `fix` 可从当前正式版发布同版本修复版（如 `0.6.1-fix`），更新器正式通道将同核心 `-fix` 视为新于正式版并提供更新。适用于 Windows、macOS 和 Linux。\n3. **发布·支持正式修复版 -fix 后缀**：`Desktop release` 新增可选 `suffix=fix`（仅限 `stable`，如 `0.6.1-fix`），发布时标记为正式版与 `latest`；更新器正式通道同步识别 `-fix` 版本（旧版本客户端需升级后才可识别）。\n4. **系统代理·同步 Windows 环境变量代理**：Windows 开启系统代理时备份 `HKCU\\Environment` 中的 `HTTP_PROXY`、`HTTPS_PROXY`，同步为当前核心实际端口并广播变更通知，退出或关闭时仅在仍归本实例所有时恢复并自动清理已关闭的本地死端口；其他平台不变。\n5. **诊断·检测环境变量代理冲突与死端口**：网络诊断新增环境变量代理检查，区分未设置、指向本软件、指向其他监听端口与指向不可达本地端口（提示 TUN 无法拦截回环流量），脱敏报告不输出原始地址。适用于 Windows，其他平台暂不检查。\n6. **Linux·内置 AppStream 元数据**：Linux 的 DEB、RPM 与 AppImage 现在在 `usr/share/metainfo/io.github.clashlite.clashlite.appdata.xml` 内置应用元数据，软件中心可直接识别 Clash Lite；其他平台不变。\n7. **Linux·修复 AppStream 校验失败**：描述译文改为段落级 `<p xml:lang>`，组件 ID 改为反向域名 `io.github.clashlite.clashlite.desktop` 并同步 metainfo 文件名，补 developer ID 与 OARS 内容评级，AppImage 内桌面文件同时放入 `usr/share/applications/`，消除 appstreamcli 的 cid、developer 与 desktop-file 警告；仅 Linux。\n8. **开发工具·三端合成预览窗口**：Windows、macOS 和 Linux 以 `--features ui-preview` 构建后可用 `--preview` 打开合成数据原生预览，不挂载真实应用、不启服务与内核。\n9. **开发工具·原生预览截图**：Windows 离屏截图复用预览数据，macOS 按预览进程和窗口编号截取原生倍率图像。Linux 仅支持手动预览。\n10. **更新·新版弹窗标题**：Windows、macOS 和 Linux 的更新弹窗顶部显示应用图标、目标版本、当前版本和安装包大小，流线背景随主题切换。\n11. **更新·按模块显示图标**：Windows、macOS 和 Linux 的更新说明按标题中点前的模块名匹配图标，未知模块使用通用图标并保留原题。\n12. **更新·展开单条说明**：Windows、macOS 和 Linux 的更新说明默认显示单行摘要，可展开阅读完整内容。所有条目都适用三端时，平台说明只显示一次。\n13. **更新·固定下载信息区**：Windows、macOS 和 Linux 的更新弹窗底部集中显示进度、下载量、速度和线路，滚动说明时仍可取消下载或转入后台。\n14. **开发工具·固定 NSH 技能版本**：三端可从 Cargo 缓存安装与项目锁定版本一致的 NSH 编程和设计指南，保留已有本地修改。\n15. **开发工具·只读环境预检**：Windows、macOS 和 Linux 可用 `scripts/doctor.py` 检查开发依赖、仓库资源与默认调试目录的监听锁，支持 JSON 输出。\n16. **开发工具·变更片段聚合**：Windows、macOS 和 Linux 并行任务可用 `.changes/` 独立片段经可重复聚合命令写入更新日志，重复跳过、冲突拒绝，现有发布流程不变。\n17. **开发工具·共享文件所有权**：Windows、macOS 和 Linux 并行任务可声明、检测冲突并释放共享文件所有权，避免多任务重复改同一文件。\n18. **开发工具·隔离工作树复用**：Windows、macOS 和 Linux 可自动创建或安全复用已存在的隔离工作树，验证目标、数据、临时目录与实例隔离并保留未提交修改。\n19. **开发工具·结构化验收报告**：Windows、macOS 和 Linux 每任务可产出脱敏验收报告，含分支、提交、范围与检查结果并区分完整与部分通过。\n20. **开发工具·截图基线比对**：Windows、macOS 可用纯标准库脚本对截图设基线并按像素阈值比对（缺失、尺寸、像素差），CI 以合成图回归比对逻辑；真实基线须分平台在图形会话捕获，Linux 不自动捕获。\n21. **开发工具·三端集成验收**：Windows、macOS 和 Linux 同一提交的验收报告可汇集严格校验，缺失、重复、失败或不一致不得通过。"
+  },
+  {
+    "platform": "windows",
     "version": "0.6.1",
     "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.1/ClashLite-0.6.1-windows-x64.zip",
     "sha256": "12d55959b894cd73f195d3f4f30dd975629f7d0d309b4b7635db4f5a02d2c931",
