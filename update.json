@@ -519,10 +519,10 @@
   },
   {
     "platform": "android",
-    "version": "0.1.2",
-    "url": "https://github.com/ClashLite/ClashLite-Android/releases/download/v0.1.2/ClashLite-0.1.2-android-arm64-v8a.apk",
-    "sha256": "5a59996194bfba3f124445d1ef3a448224ec1bd127fadc5f8acf088fa92da585",
-    "size": 26101325,
+    "version": "0.1.4",
+    "url": "https://github.com/ClashLite/ClashLite-Android/releases/download/v0.1.4/ClashLite-0.1.4-android-arm64-v8a.apk",
+    "sha256": "dbb3edf6d633908156e55d08a6a992bf1525d18a8a4898cb32fbb3469dad3242",
+    "size": 26105421,
     "abis": [
       "arm64-v8a"
     ],
@@ -533,6 +533,6 @@
       "stable",
       "beta"
     ],
-    "notes": "- 在「设置 → 常规 → 外观」开启极简首页，保留原有导航。默认仍使用完整首页。\r\n- 极简首页显示实时上下行网速，背景随强调色和连接状态变化。\r\n- 点底部节点名称向上展开搜索列表，当前可选节点排在首位，首项长名称支持换行。\r\n- 地区点阵图区分节点地区和实际出口，未连接时可手动查询当前网络 IP。\r\n- IP 风险评分与桌面端一致，分数越低风险越低，缺失时显示「—」。\r\n- 极简首页的 IP 刷新按钮位于显示或隐藏地址的眼睛按钮左侧。\r\n\r\n适用于 Android 8.0 及以上 ARM64 设备。可在「设置 → 关于 → 检查更新」中升级。"
+    "notes": "- 修复部分带规则集和代理组的订阅导入失败。\n- 改善节点筛选和空分组回退，细化导入失败提示。\n\nARM64 · Android 8.0+"
   }
 ]
