@@ -1,6 +1,258 @@
 [
   {
     "platform": "windows",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-windows-x64.zip",
+    "sha256": "5127b5f79315e97d06d1a1fc183f3899b272db1a3de4a990ab6bcb97361fbb24",
+    "size": 37353241,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "windows",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-windows-x64-setup.exe",
+    "sha256": "63550f806cf035836449ee5cd4a861bacaf6576353403d1039ec3a7394fdc75e",
+    "size": 27568315,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "windows",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-windows-arm64.zip",
+    "sha256": "65282c3c4013fcd6de3b4c33ecf4a804f94ab10cd1ea4927b11065cef2c4feb1",
+    "size": 35555151,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "windows",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-windows-arm64-setup.exe",
+    "sha256": "0802327d02d5ae3642cc359a3172dfe27e2fa5ca3e30e0555345ae0f3186fc15",
+    "size": 26400794,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "macos",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-macos-x64.dmg",
+    "sha256": "bdbb1fbbf24f63059178c4ad28c295a746fc2713727588ed62d2f03deade882f",
+    "size": 36685692,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "macos",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-macos-arm64.dmg",
+    "sha256": "7232810b3b8df7b501be9ccacb35d738bfca35b9cffafca429aa7110da7d7ddc",
+    "size": 33884964,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-x64.zip",
+    "sha256": "ab10d68ca167793d44f1717511dfd6948e031b5dd542a7d7e18e087cf9d823d0",
+    "size": 38373215,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-x64.rpm",
+    "sha256": "49d2651d5d21911c88a44820e5aabf95d4c1cdac4da94ede418309d624dadcf5",
+    "size": 38568548,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "rpm"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-x64.deb",
+    "sha256": "e5b39bd6c2831a0a40bf100a478b93b5584c4968bcc981ad6f5fb71d34c476e3",
+    "size": 30308140,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "deb"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-x64.AppImage",
+    "sha256": "f35378e914668972969cac00c4b923f0ed55a66d6b8da157029bd18926db9466",
+    "size": 36276728,
+    "abis": [
+      "x86_64",
+      "x64"
+    ],
+    "channels": [
+      "appimage"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-arm64.zip",
+    "sha256": "b4c45546bfd86107e1d7b04bd222c3771c77651c4e389fbe29fa021cd8ef8726",
+    "size": 37008585,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "zip"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-arm64.rpm",
+    "sha256": "76e37cf852337729ba9c2491e8f6cf16ed7ac0bdded1175502b149b80cccf06b",
+    "size": 37201565,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "rpm"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-arm64.deb",
+    "sha256": "e495c7ae739baeb93fbf03282f89a0bfe20515acc986c8b645925a88ed92f89d",
+    "size": 30670622,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "deb"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "linux",
+    "version": "0.7.0-alpha.1",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.1/ClashLite-0.7.0-alpha.1-linux-arm64.AppImage",
+    "sha256": "b1f4943d78a7a521e61a5faa5cfed3bd7c5458c884fdae2f793d32a10aa757a7",
+    "size": 35076616,
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "appimage"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **界面·渲染引擎可切换**：Windows、macOS 和 Linux 在「设置 → 常规」新增 NSH / CPUI 渲染引擎分段选择，切换只重启界面、代理内核与系统代理/TUN 全程不中断，CPUI 首次启动失败会自动回退 NSH；CPUI 为纯 CPU 渲染、低内存，首页、代理组、订阅、连接、规则、日志、测试与设置（含自定义分组/链式代理、域名策略与 Fake-IP 过滤弹窗、高级 DNS 与 TUN、配置预览）已完整复刻 NSH 页面与视觉。\n2. **界面·CPUI弹窗统一浮层**：Windows、macOS 和 Linux 的 CPUI 更新、自定义分组/链式、域名策略、Fake-IP 过滤与订阅编辑等弹窗统一提升到窗口顶层半透明遮罩浮层，居中显示并支持 Esc 关闭，内容过高时在浮层内滚动，不再随页面长滚动落出窗口下沿。\n3. **界面·CPUI高级功能浮层收口**：Windows、macOS 和 Linux 的 CPUI「高级」页签只保留测速设置、查看生成的配置与恢复默认设置三段，订阅扩展、高级 DNS 与 TUN、自定义配置与备份与迁移改为从订阅页、网络/DNS 页与数据页入口就地打开的顶层浮层；同时对齐 NSH 的连接三栏表头、首页平滑流量曲线与点位地图标签、规则空态、订阅导入栏及日志状态栏。\n4. **界面·CPUI悬停与点击状态对齐**：Windows、macOS 和 Linux 的 CPUI 主/次/幽灵/危险按钮、侧栏导航、分段胶囊、节点卡片与行、连接与日志行、规则行、设置入口行、主题预览卡与项目链接的悬停、按下、选中与禁用样式逐项对齐 NSH（含首页流量图改为 NSH 中点二次平滑曲线、禁用开关标签变灰），全部状态瞬时切换、无动画。仅适用于 CPUI 渲染引擎。\n5. **界面·CPUI全页面与弹窗对齐**：Windows、macOS 和 Linux 全面对齐 CPUI 的订阅页全宽配额条与管理/编辑/历史/检查/二维码弹窗、功能弹窗四页签（订阅扩展、高级 DNS 与 TUN、节点、迁移与 WebDAV）、自定义分组/链式代理编辑器、连接详情居中弹窗、智能分流带标签开关、日志固定头尾滚动、代理组测速转圈与展开布局、连接渐变火花图与列对齐及更新弹窗波浪横幅；同时修复托盘状态同步与单条悬浮通知替换。\n6. **开发工具·双前端同数据预览**：Windows、macOS 和 Linux 的 `--preview --ui cpui` 离屏预览与 NSH 预览共用同一份合成订阅、流量样本、节点延迟与 IP 数据，并支持设置分tab、列表视图与亮暗主题参数，可逐页同尺寸截图比对双前端视觉。\n7. **开发工具·双前端共享层**：Windows、macOS 和 Linux 新增 `ui_shared` 共享设计令牌、语义 ID 与 SVG 光栅缓存供 NSH / CPUI 共用，新增纯 CPUI 构建（`--features ui-cpui`，无 GTK/GPU 依赖）与 `--preview --ui cpui` 离屏预览，并纳入本地门禁检查。"
+  },
+  {
+    "platform": "windows",
     "version": "0.6.2",
     "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.2/ClashLite-0.6.2-windows-x64.zip",
     "sha256": "cb603c3573e7575da7e809529f5dd3f298ca85dd40d5ca1535a92f3e9f44e034",
