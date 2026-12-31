@@ -66,6 +66,7 @@ function nodeList(){
 }
 function render(){
  demo.classList.toggle('light',set.theme==='light'||(set.theme==='system'&&matchMedia('(prefers-color-scheme: light)').matches))
+ syncPhonePreview(demo.classList.contains('light'))
  demo.style.setProperty('--accent',set.accent||'#1888f8')
  clearInterval(refreshTimer)
  if(page===3&&running&&!paused)refreshTimer=setInterval(()=>{tick++;updateRows()},2000)
@@ -555,9 +556,7 @@ for (const button of document.querySelectorAll('[data-tab]')) {
     const tab=tabs[Number(button.dataset.tab)]
     tab.click()
     $('#screen').scrollTop=0
-    if(innerWidth>730){enlarge();return}
-    tab.focus({preventScroll:true})
-    $('.window').scrollIntoView({block:'start'})
+    enlarge()
   }
 }
 

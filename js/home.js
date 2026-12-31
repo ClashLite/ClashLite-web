@@ -20,7 +20,7 @@ function heroDownload() {
   const [os, arch, id, name, , formats] = platforms[preferred]
   const file = packageFile(os, arch, formats[0])
   primary.href = file ? file.browser_download_url : 'download.html#'+id
-  label.textContent = os === 'android' ? t('下载 ','Download ')+androidLabel() : t('下载 '+name+' 版','Download for '+name)
+  label.textContent = os === 'android' ? t('下载 Android 版','Download for Android') : t('下载 '+name+' 版','Download for '+name)
 }
 function menu(open) {
   $('#platforms').hidden = !open
@@ -62,3 +62,17 @@ onLang.push(heroDownload, releaseNotes, () => render())
 onRelease.push(heroDownload, releaseNotes)
 heroDownload()
 loadRelease()
+
+const phoneViewer = $('#phone-viewer')
+function syncPhonePreview(light) {
+  const file = 'assets/android-' + t('zh','en') + '-' + (light ? 'light' : 'dark') + '.webp'
+  const trigger = $('.android-shot')
+  trigger.setAttribute('aria-label', t('放大 Android 首页','Enlarge Android home screen'))
+  phoneViewer.querySelector('button').setAttribute('aria-label', t('关闭','Close'))
+  for (const img of [trigger.querySelector('img'), phoneViewer.querySelector('img')]) {
+    if (img.getAttribute('src') !== file) img.src = file
+    img.alt = t('Clash Lite 安卓版首页，显示实时网速和连接状态','Clash Lite for Android showing transfer speeds and connection status')
+  }
+}
+$('.android-shot').onclick = () => phoneViewer.showModal()
+phoneViewer.onclick = event => { if (event.target === phoneViewer) phoneViewer.close() }

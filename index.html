@@ -1,29 +1,30 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-title-en="Clash Lite · A lightweight desktop proxy">
+<html lang="zh-CN" data-type="software" data-title-en="Clash Lite · A lightweight proxy for desktop and Android">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <meta name="description" content="Clash Lite 轻量桌面代理客户端，支持 Windows、macOS 和 Linux。">
-  <title>Clash Lite · 轻量桌面代理客户端</title>
+  <meta name="description" content="Clash Lite 轻量跨平台代理客户端，支持 Windows、macOS、Linux 和 Android。">
+  <title>Clash Lite · 轻量跨平台代理客户端</title>
   <link rel="icon" href="assets/icon.svg?v=056">
   <link rel="stylesheet" href="css/style.css?v=4">
-  <script defer src="js/sky.js?v=2"></script>
-  <script defer src="js/site.js?v=5"></script>
-  <script defer src="js/home.js?v=5"></script>
+  <script defer src="js/sky.js?v=3"></script>
+  <script defer src="js/site.js?v=6"></script>
+  <script defer src="js/home.js?v=7"></script>
   <script defer src="js/geo.js"></script>
-  <script defer src="js/demo.js?v=2"></script>
+  <script defer src="js/demo.js?v=4"></script>
   <link rel="stylesheet" href="css/lake.css">
-  <link rel="stylesheet" href="css/mac.css">
+  <link rel="stylesheet" href="css/mac.css?v=2">
   <link rel="stylesheet" href="css/panels.css">
   <link rel="stylesheet" href="css/orbit.css">
+  <link rel="stylesheet" href="css/devices.css">
   <script defer src="js/orbit.js?v=2"></script>
 </head>
 <body id="top">
   <canvas aria-hidden="true" id="sky"></canvas>
   <header id="topbar">
-    <a class="brand" href="#top"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
+    <a class="brand" href="#top"><img width="36" height="36" src="assets/icon.svg?v=056" alt="">Clash Lite</a>
     <nav>
       <div class="jumps" id="pages">
         <a href="download.html" data-en="Download">下载</a>
@@ -31,7 +32,7 @@
         <a href="guide.html" data-en="Guide">使用手册</a>
         <a href="faq.html" data-en="FAQ">常见问题</a>
       </div>
-      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img width="17" height="17" src="assets/marks/github.svg" alt="">GitHub</a>
       <div class="quick">
         <a href="download.html" data-en="Download">下载</a>
         <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
@@ -51,12 +52,12 @@
         </a>
       </div>
       <h1>Clash Lite</h1>
-      <p class="tagline" data-en="A lightweight desktop proxy">轻量桌面代理客户端</p>
-      <p data-en="Choose a route for each app or site. Stay connected when you close the window.">为应用和网站指定线路，关掉窗口也能保持连接。</p>
+      <p class="tagline" data-en="A lightweight proxy client">轻量跨平台代理客户端</p>
+      <p data-en="Route traffic by app or website.">按应用和网站分流，随时切换节点。</p>
       <div class="actions"><div class="download">
         <a id="primary" href="download.html">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-          <span data-en="Download">下载桌面端</span>
+          <span data-en="Download">下载安装包</span>
         </a>
         <button id="more" aria-expanded="false" aria-controls="platforms" aria-label="其他下载选项 / More downloads">
           <svg width="18" height="18" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
@@ -73,14 +74,16 @@
       </div>
         <button class="try" data-tab="0"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3L16 10 5 17Z" stroke-linejoin="round"/></svg><span data-en="Try demo">在线体验</span></button>
       </div>
-      <a class="systems" href="download.html">Windows <i></i> macOS <i></i> Linux</a>
+      <a class="systems" href="download.html">Windows <i></i> macOS <i></i> Linux <i></i> Android</a>
     </section>
+    <div class="devices">
+    <div class="desktop-slot">
     <section class="window" id="preview">
       <h2 class="sr" data-en="Interactive demo · Sample data">交互演示 · 模拟数据</h2>
       <div class="bar"><i></i><i></i><i></i><button id="rail" aria-label="切换侧栏 / Toggle sidebar"></button><small data-en="Interactive demo · Sample data">交互演示 · 模拟数据</small><button id="expand" aria-label="缩放演示 / Resize demo">⤢</button></div>
       <div class="app">
         <aside>
-          <strong class="brand"><img src="assets/icon.svg?v=056" alt="">Clash Lite</strong>
+          <strong class="brand"><img width="36" height="36" src="assets/icon.svg?v=056" alt="">Clash Lite</strong>
           <button aria-pressed="true" data-en="Home">首页</button>
           <button aria-pressed="false" data-en="Nodes">节点</button>
           <button aria-pressed="false" data-en="Profiles">订阅</button>
@@ -94,6 +97,17 @@
       </div>
     </section>
     </div>
+    <button class="android-shot" aria-haspopup="dialog" aria-label="放大 Android 首页 / Enlarge Android home screen" data-enter>
+      <img width="1120" height="2300" alt="Clash Lite · Android" fetchpriority="high">
+    </button>
+    </div>
+    </div>
+    <dialog id="phone-viewer" aria-label="Clash Lite · Android">
+      <form method="dialog">
+        <button aria-label="关闭 / Close">×</button>
+        <img width="1120" height="2300" loading="lazy" alt="Clash Lite · Android">
+      </form>
+    </dialog>
     <section class="proof">
       <div><h2 data-en="Close the window. Stay connected.">关掉窗口，代理照常运行</h2>
       <p data-en="macOS · 0.6.0-rc.1 · Apple M4 · Idle physical footprint, including core">macOS · 0.6.0-rc.1 · Apple M4 · 空闲物理内存占用（含内核）</p>
@@ -136,8 +150,8 @@
         <p data-en="Route by app or domain. Select an app to follow its traffic.">按应用或域名分流。选一个应用，看看它的流量去了哪里。</p>
         <div class="diagram">
           <svg class="wires" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg>
-          <div class="relay"><img src="assets/icon.svg?v=056" alt="Clash Lite"></div>
-          <div class="origins"><button data-path="0" aria-pressed="false"><img src="assets/marks/github.svg" alt="">GitHub</button><button data-path="1" aria-pressed="false"><img src="assets/marks/telegram.svg" alt="">Telegram</button><button data-path="2" aria-pressed="false"><img src="assets/marks/apple.svg" alt="">Apple</button></div>
+          <div class="relay"><img width="96" height="96" loading="lazy" src="assets/icon.svg?v=056" alt="Clash Lite"></div>
+          <div class="origins"><button data-path="0" aria-pressed="false"><img width="24" height="24" loading="lazy" src="assets/marks/github.svg" alt="">GitHub</button><button data-path="1" aria-pressed="false"><img width="24" height="24" loading="lazy" src="assets/marks/telegram.svg" alt="">Telegram</button><button data-path="2" aria-pressed="false"><img width="24" height="24" loading="lazy" src="assets/marks/apple.svg" alt="">Apple</button></div>
           <div class="targets">
             <div><span class="flag">🇯🇵</span><span data-en="Tokyo">东京节点</span></div>
             <div><span class="flag">🇭🇰</span><span data-en="Hong Kong">香港节点</span></div>
@@ -150,8 +164,8 @@
         <h2 data-en="From daylight to dusk">从清晨到夜晚</h2>
         <p data-en="Drag the divider to compare light and dark mode on macOS.">拖动分隔线，看看 macOS 客户端的浅色与深色外观。</p>
         <div class="compare" style="--split:49%">
-          <div class="scene night"><canvas aria-hidden="true"></canvas><img src="assets/home-zh-dark.webp" loading="lazy" alt="macOS · Dark"></div>
-          <div class="scene day"><canvas aria-hidden="true"></canvas><img src="assets/home-zh-light.webp" loading="lazy" alt="macOS · Light"></div>
+          <div class="scene night"><canvas aria-hidden="true"></canvas><img width="2120" height="1600" src="assets/home-zh-dark.webp" loading="lazy" alt="macOS · Dark"></div>
+          <div class="scene day"><canvas aria-hidden="true"></canvas><img width="2120" height="1600" src="assets/home-zh-light.webp" loading="lazy" alt="macOS · Light"></div>
           <div class="divider"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 14-6 6 6 6m8-12 6 6-6 6"/></svg></div>
           <input id="split" type="range" min="0" max="100" value="49" aria-label="浅色占比 / Light mode percentage">
         </div>
@@ -168,10 +182,10 @@
         </div>
       </section>
       <section class="community">
-        <div><h2 data-en="Clash Lite community">项目与社区</h2><div class="social"><a href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub ↗</a><a href="https://t.me/+aDylVteIMMJhZGU1"><img src="assets/marks/telegram.svg" alt="">Telegram ↗</a></div></div>
+        <div><h2 data-en="Clash Lite community">项目与社区</h2><div class="social"><a href="https://github.com/ClashLite/Clash-Lite"><img width="24" height="24" loading="lazy" src="assets/marks/github.svg" alt="">GitHub ↗</a><a href="https://t.me/+aDylVteIMMJhZGU1"><img width="24" height="24" loading="lazy" src="assets/marks/telegram.svg" alt="">Telegram ↗</a></div></div>
         <div class="counts"><a href="https://github.com/ClashLite/Clash-Lite/stargazers"><strong id="stars">—</strong>GitHub Stars</a><a href="https://github.com/ClashLite/Clash-Lite/releases"><strong id="downloads">—</strong><span data-en="Downloads">累计下载</span></a><a id="full-notes" href="changelog.html"><strong id="latest-version">—</strong><span data-en="Stable release ↗">稳定版日志 ↗</span></a></div>
       </section>
-      <section class="finish"><div><h2 data-en="Download Clash Lite">下载 Clash Lite</h2><p>Windows 10 / 11　 ·　macOS 13+　 ·　Linux</p></div>
+      <section class="finish"><div><h2 data-en="Download Clash Lite">下载 Clash Lite</h2><p>Windows 10 / 11　 ·　macOS 13+　 ·　Linux　 ·　Android 9+</p></div>
         <div><a href="faq.html" data-en="Installation help">安装遇到问题？</a><a href="download.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-en="Choose a download">选择下载版本</span></a></div>
       </section>
     </div>

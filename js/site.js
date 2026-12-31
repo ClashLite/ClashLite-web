@@ -227,7 +227,6 @@ async function loadAndroid() {
     const item = document.createElement('li')
     item.append(platformLink(android))
     menu.insertBefore(item, menu.lastElementChild)
-    $('.systems')?.append(' ',document.createElement('i'),' Android')
   }
   for (const render of onRelease) render()
   if (location.hash === '#android') $('#android')?.scrollIntoView()

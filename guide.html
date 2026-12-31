@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/icon.svg?v=056">
   <link rel="stylesheet" href="css/style.css?v=2">
   <script defer src="js/sky.js"></script>
-  <script defer src="js/site.js?v=4"></script>
+  <script defer src="js/site.js?v=6"></script>
 </head>
 <body class="sub" id="top">
   <canvas aria-hidden="true" id="sky"></canvas>
@@ -39,7 +39,8 @@
     <section class="doc">
       <div class="guide-layout">
         <nav class="toc" aria-label="目录 / Contents">
-          <a href="#start" data-en="Getting started">开始使用</a>
+          <a href="#android">Android</a>
+          <a href="#start" data-en="Desktop setup">桌面端入门</a>
           <a href="#profiles" data-en="Profiles">订阅</a>
           <a href="#nodes" data-en="Nodes and groups">节点与分组</a>
           <a href="#rules" data-en="Routing rules">分流规则</a>
@@ -49,8 +50,21 @@
           <a href="#data" data-en="Data and privacy">数据与隐私</a>
         </nav>
         <div>
+        <section class="panel" id="android">
+          <h2>Android</h2>
+          <ol data-lang="zh">
+            <li>在 Android 9 及以上的 ARM64 设备上<a href="download.html#android">下载并安装 APK</a>。</li>
+            <li>在「订阅」导入链接或本地配置，回首页点电源按钮。首次连接时允许系统 VPN 请求。</li>
+            <li>连接后可在「节点」选择线路，在「规则」选择使用或绕过 VPN 的应用。为单个应用指定节点需要 Android 10 及以上。</li>
+          </ol>
+          <ol data-lang="en">
+            <li><a href="download.html#android">Download and install the APK</a> on an ARM64 device running Android 9 or later.</li>
+            <li>Import a link or local file in Profiles. Tap the power button on Home and allow the VPN request on first connection.</li>
+            <li>Choose a route in Nodes. In Rules, include or exclude apps from the VPN. Assigning a node to an individual app requires Android 10 or later.</li>
+          </ol>
+        </section>
         <section class="panel" id="start">
-          <h2 data-en="Getting started">开始使用</h2>
+          <h2 data-en="Desktop setup">桌面端入门</h2>
           <ol data-lang="zh">
             <li><a href="download.html">下载</a>并安装，或把便携包完整解压到新目录后启动。</li>
             <li>在「订阅」导入订阅链接、本地 Clash YAML，或 ss、vmess、vless、trojan、hysteria2、tuic 分享链接和 Base64 节点列表。文件须为 UTF-8，最大 8 MiB。</li>

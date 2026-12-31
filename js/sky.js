@@ -52,7 +52,7 @@ function panorama() {
     ridge(x,y,mid,level,rough*.57)
     ridge(mid,level,X,Y,rough*.57)
   }
-  const horizon=h*.6
+  const horizon=Math.round(h*.6*scale)/scale
   const layers=[
     ['#6997c7',[.51,.45,.53,.49,.56,.52,.54,.47,.51,.43,.51]],
     ['#366aa4',[.48,.51,.48,.55,.54,.57,.56,.53,.49,.52,.46]],
@@ -72,8 +72,8 @@ function panorama() {
   for(let i=0;i<240;i++) {
     const d=(i+1)/240
     const shift=(random()-.5)*d*30
-    ctx.globalAlpha=.84*(1-d)
-    ctx.drawImage(canvas,0,(horizon-d*h*.19)*scale,canvas.width,scale,shift,horizon+i*h/1200,w,h/1200+1)
+    ctx.globalAlpha=(.84+.16*Math.max(0,1-i/6))*(1-d)
+    ctx.drawImage(canvas,0,(horizon-Math.max(1,d*h*.19))*scale,canvas.width,scale,shift,horizon+i*h/1200,w,h/1200+1)
   }
   ctx.globalAlpha=1
 }

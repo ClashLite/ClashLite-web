@@ -1,0 +1,81 @@
+/* Keep the desktop demo interactive. The slot stays in place while it is enlarged. */
+.hero{grid-template-columns:36% minmax(0,1fr);min-height:calc(100svh - 84px);padding:56px 0 clamp(105px,20vh,200px)}
+.devices{display:grid;grid-template-columns:minmax(0,2.705fr) minmax(0,1fr);gap:clamp(17px,1.8vw,29px);align-items:center}
+.desktop-slot{min-width:0;aspect-ratio:980 / 744;display:grid;align-items:center}
+.desktop-slot:empty{visibility:hidden}
+.android-shot{display:block;position:relative;isolation:isolate;cursor:zoom-in;border-radius:13% / 6.25%;
+  box-shadow:0 0 0 3px #0b1324,0 0 0 5px #aac9ff66,0 24px 56px #03142b8a;
+  overflow:hidden;background:#0d121d;transition:transform .22s ease,box-shadow .22s}
+.android-shot img,#phone-viewer img{display:block;width:100%;height:auto}
+.android-shot:focus-visible{outline:3px solid white;outline-offset:9px}
+#phone-viewer{position:fixed;max-width:none;max-height:none;width:min(86vw,42svh,440px);padding:0;border:0;background:none;overflow:visible}
+#phone-viewer::backdrop,#viewer::backdrop{background:#040e24d9;backdrop-filter:blur(10px)}
+#phone-viewer img{border-radius:13% / 6.25%;box-shadow:0 0 0 2px #c0d7ff45}
+#phone-viewer form button{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;font-size:28px;
+  background:#253650;color:#fff;line-height:1;transform:translate(40%,-35%)}
+#phone-viewer form button:hover{background:#34507a}
+body:has(dialog[open]){overflow:hidden}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .android-shot:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #0b1324,0 0 0 5px #b2d6ff99,0 30px 65px #03142b99}
+  .android-shot:active{transform:scale(.99)}
+}
+#primary,.try{white-space:nowrap}
+@media(min-width:1181px){
+  .actions:lang(en){font-size:15px;gap:11px}
+  .actions:lang(en) #primary,.actions:lang(en) .try{padding-inline:16px}
+  .actions:lang(en) #more{width:42px}
+}
+@media(min-width:1181px) and (max-width:1340px){
+  .hero{grid-template-columns:37% minmax(0,1fr)}
+  .actions,.actions:lang(en){font-size:14px;gap:10px}
+  .intro .actions #primary,.intro .actions .try{padding-inline:13px}
+  #more{width:40px}
+}
+@media(min-width:1000px) and (max-width:1180px){
+  .hero{grid-template-columns:39.5% minmax(0,1fr);min-height:calc(100svh - 78px);padding-bottom:132px}
+  .actions:lang(en){font-size:13px}
+  .actions:lang(en) #primary{gap:6px}
+}
+@media(max-width:999px){
+  .hero{width:min(90%,840px);padding:35px 0 80px;min-height:0}
+  .intro{padding:0 0 50px}
+  .intro p:lang(zh-CN):not(.tagline){max-width:none}
+  .devices{width:100%;margin:auto}
+  #sky{height:1120px}
+}
+@media(max-width:730px){
+  .hero{padding:15px 0 58px;min-height:calc(100svh - 70px)}
+  .intro{padding-bottom:34px}
+  .intro .release-slot{height:43px}
+  .intro p:not(.tagline){margin:9px auto 21px;font-size:14px}
+  .intro .tagline{margin-top:9px}
+  .intro .systems{gap:10px;margin-top:13px}
+  .devices{display:block}
+  .desktop-slot{display:none}
+  .android-shot{width:clamp(170px,min(53vw,24svh),285px);margin:auto}
+  .intro p:lang(en):not(.tagline){max-width:100%}
+  #sky{height:980px}
+  #viewer .bar{position:sticky;top:0;z-index:3;background:#101113}
+  #viewer #preview.light .bar{background:#f4f5f7}
+  #viewer #expand{min-width:40px;min-height:40px;font-size:24px}
+}
+@media(max-width:390px){
+  .intro .systems{gap:8px;font-size:12px}
+  .intro .actions{font-size:13px;gap:8px}
+  .intro #primary,.intro .try{padding-inline:11px}
+  .intro .actions:lang(en){font-size:12px}
+}
+@media(max-width:730px) and (max-height:780px){
+  .intro .release-slot{height:37px}
+  .intro p:not(.tagline){margin:7px auto 16px}
+  .hero{padding-top:4px}
+  .intro{padding-bottom:21px}
+  .android-shot{width:clamp(140px,min(53vw,calc((100svh - 377px) * .4869)),186px)}
+}
+@media(max-width:350px){
+  .intro .actions{font-size:12px;gap:6px}
+  .intro #primary,.intro .try{padding-inline:7px}
+  .intro #primary svg{display:none}
+}
+.brand img,.scene img,.social img{height:auto}
+@media(max-width:999px){.intro .tagline{margin-inline:auto}}

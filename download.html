@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Clash Lite 安装包：Windows、macOS 和 Linux，附校验文件和安装说明。">
+  <meta name="description" content="Clash Lite 安装包：Windows、macOS、Linux 和 Android，附校验文件和安装说明。">
   <title>下载 · Clash Lite</title>
   <link rel="icon" href="assets/icon.svg?v=056">
   <link rel="stylesheet" href="css/style.css?v=3">
   <script defer src="js/sky.js"></script>
-  <script defer src="js/site.js?v=5"></script>
+  <script defer src="js/site.js?v=6"></script>
   <script defer src="js/download.js?v=3"></script>
 </head>
 <body class="sub" id="top">
@@ -94,12 +94,19 @@ brew install --cask clashlite/tap/clashlite</code></pre>
             <p data-lang="zh">需要 GTK 4.14+ 和 glibc 2.38+。按发行版安装 DEB 或 RPM，或直接运行 AppImage。TAR.GZ 附带 <code>install-desktop.sh</code>，可注册桌面菜单图标。</p>
             <p data-lang="en">Requires GTK 4.14+ and glibc 2.38+. Install the DEB or RPM for your distribution, or run the AppImage directly. The TAR.GZ includes <code>install-desktop.sh</code> to add a desktop menu entry.</p>
           </div>
+          <div class="card">
+            <h3>Android</h3>
+            <p data-lang="zh">支持 Android 9 及以上的 ARM64 设备。安装 APK 后导入订阅，首次连接时允许系统 VPN 请求。<a href="guide.html#android">查看步骤</a></p>
+            <p data-lang="en">Install the APK on ARM64 devices running Android 9 or later. Import a profile and allow the VPN request on first connection. <a href="guide.html#android">View steps</a></p>
+          </div>
         </div>
       </div>
       <div class="panel">
         <h2 data-en="Upgrading">升级</h2>
-        <p data-lang="zh">升级前先从托盘「退出」旧版。订阅、规则和设置保存在独立的数据目录，升级后继续使用。Windows 安装版沿用原安装目录即可覆盖升级，无需先卸载。也可以在应用内「设置 → 版本与更新」直接下载，安装前会再次校验 SHA-256。</p>
-        <p data-lang="en">Quit the old version from the tray before upgrading. Profiles, rules and settings live in a separate data folder and carry over. On Windows, installing into the same folder upgrades in place without uninstalling. You can also update from Settings → Version and updates in the app, which verifies SHA-256 again before installing.</p>
+        <p data-lang="zh"><strong>Android</strong>　使用原版内置更新或直接覆盖安装，保留订阅和设置。Android 8 请继续使用旧版。</p>
+        <p data-lang="en"><strong>Android</strong>　Use the built-in updater or install over your existing copy to keep profiles and settings. Stay on the previous version on Android 8.</p>
+        <p data-lang="zh"><strong>桌面端</strong>　升级前先从托盘「退出」旧版。订阅、规则和设置保存在独立的数据目录，升级后继续使用。Windows 安装版沿用原安装目录即可覆盖升级，无需先卸载。也可以在应用内「设置 → 版本与更新」直接下载，安装前会再次校验 SHA-256。</p>
+        <p data-lang="en"><strong>Desktop</strong>　Quit the old version from the tray before upgrading. Profiles, rules and settings live in a separate data folder and carry over. On Windows, installing into the same folder upgrades in place without uninstalling. You can also update from Settings → Version and updates in the app, which verifies SHA-256 again before installing.</p>
       </div>
     </section>
   </main>

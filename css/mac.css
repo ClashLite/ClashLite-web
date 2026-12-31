@@ -102,7 +102,7 @@
  #preview .choice b{font-size:11px}
  #preview .choice small{font-size:10px}
 }
-@font-face{font-family:ClashFlags;src:url('../assets/emoji/ClashLiteEmoji.ttf') format('truetype');font-display:swap}
+@font-face{font-family:ClashFlags;src:url('../assets/emoji/ClashLiteEmoji.woff2') format('woff2');font-display:swap}
 #preview .flag{font-family:ClashFlags;font-weight:400}
 #preview aside strong.brand{display:flex}
 @media(max-width:730px){#preview aside strong.brand{display:none}}
