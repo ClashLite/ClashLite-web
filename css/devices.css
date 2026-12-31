@@ -6,15 +6,16 @@
 .android-shot{display:block;position:relative;isolation:isolate;cursor:zoom-in;border-radius:13% / 6.25%;
   box-shadow:0 0 0 3px #0b1324,0 0 0 5px #aac9ff66,0 24px 56px #03142b8a;
   overflow:hidden;background:#0d121d;transition:transform .22s ease,box-shadow .22s}
+[data-theme=light] .android-shot{box-shadow:0 0 0 3px #152a43,0 0 0 5px #d9eafa,0 19px 48px #20528d4f}
+[data-theme=light] .window{box-shadow:0 0 0 4px #ffffff55,0 21px 62px #215e9c40}
 .android-shot img,#phone-viewer img{display:block;width:100%;height:auto}
 .android-shot:focus-visible{outline:3px solid white;outline-offset:9px}
 #phone-viewer{position:fixed;max-width:none;max-height:none;width:min(86vw,42svh,440px);padding:0;border:0;background:none;overflow:visible}
-#phone-viewer::backdrop,#viewer::backdrop{background:#040e24d9;backdrop-filter:blur(10px)}
+#phone-viewer::backdrop,#viewer::backdrop{background:#040e24d9}
 #phone-viewer img{border-radius:13% / 6.25%;box-shadow:0 0 0 2px #c0d7ff45}
 #phone-viewer form button{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;font-size:28px;
   background:#253650;color:#fff;line-height:1;transform:translate(40%,-35%)}
 #phone-viewer form button:hover{background:#34507a}
-body:has(dialog[open]){overflow:hidden}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .android-shot:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #0b1324,0 0 0 5px #b2d6ff99,0 30px 65px #03142b99}
   .android-shot:active{transform:scale(.99)}
@@ -37,11 +38,10 @@ body:has(dialog[open]){overflow:hidden}
   .actions:lang(en) #primary{gap:6px}
 }
 @media(max-width:999px){
-  .hero{width:min(90%,840px);padding:35px 0 80px;min-height:0}
+  .hero{width:min(90%,840px);padding:35px 0 80px;min-height:calc(100svh - 84px)}
   .intro{padding:0 0 50px}
   .intro p:lang(zh-CN):not(.tagline){max-width:none}
   .devices{width:100%;margin:auto}
-  #sky{height:1120px}
 }
 @media(max-width:730px){
   .hero{padding:15px 0 58px;min-height:calc(100svh - 70px)}
@@ -54,7 +54,6 @@ body:has(dialog[open]){overflow:hidden}
   .desktop-slot{display:none}
   .android-shot{width:clamp(170px,min(53vw,24svh),285px);margin:auto}
   .intro p:lang(en):not(.tagline){max-width:100%}
-  #sky{height:980px}
   #viewer .bar{position:sticky;top:0;z-index:3;background:#101113}
   #viewer #preview.light .bar{background:#f4f5f7}
   #viewer #expand{min-width:40px;min-height:40px;font-size:24px}

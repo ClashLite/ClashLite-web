@@ -109,6 +109,5 @@
 #preview .bar small{margin-left:auto}
 #expand{font-size:16px;color:#bac6da;line-height:1;padding:4px}
 #viewer{padding:0;border:0;border-radius:18px;background:transparent;width:min(96vw,1080px,123vh);max-width:none;max-height:96vh}
-#viewer::backdrop{background:#020917b8;backdrop-filter:blur(8px)}
 #viewer #preview{animation:none}
 @media(max-width:730px){#expand{display:none}#viewer{width:96vw}#viewer #expand{display:block}}

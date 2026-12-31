@@ -40,6 +40,63 @@ $('#lang').onclick = () => {
   applyLang()
 }
 
+// Shared appearance picker. Keep the demo's own settings independent.
+const appearance = $('.appearance')
+const themes = [
+  ['system','跟随系统','System','M3 4h18v13H3z M8 21h8 M12 17v4'],
+  ['light','初晴','Daybreak','M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.4 1.4 M17.6 17.6 19 19 M5 19l1.4-1.4 M17.6 6.4 19 5'],
+  ['dark','星夜','Starry night','M20.8 14.4A9.5 9.5 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2z M17 3v6 M14 6h6']
+]
+function themeIcon(path) {
+  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`
+}
+appearance.innerHTML = `
+  <button id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-options"></button>
+  <div id="theme-options" role="group" hidden>
+    ${themes.map(([mode,,,path]) => `<button type="button" data-mode="${mode}">${themeIcon(path)}<span></span></button>`).join('')}
+  </div>`
+const themeToggle = $('#theme-toggle')
+const themeOptions = $('#theme-options')
+function updatePicker() {
+  // A missing palette script should not interrupt navigation or downloads.
+  if (typeof siteTheme === 'undefined') {
+    appearance.hidden = true
+    return
+  }
+  const label = t('外观','Appearance')
+  themeOptions.setAttribute('aria-label',label)
+  themes.forEach(([mode,zh,english,path],i) => {
+    const button = themeOptions.children[i]
+    const selected = siteTheme.mode === mode
+    const name = t(zh,english)
+    button.querySelector('span').textContent = name
+    button.setAttribute('aria-pressed',selected)
+    if (selected) {
+      themeToggle.innerHTML = themeIcon(path)
+      themeToggle.title = label + ' · ' + name
+      themeToggle.setAttribute('aria-label',themeToggle.title)
+    }
+  })
+}
+function showAppearance(open) {
+  themeOptions.hidden = !open
+  themeToggle.setAttribute('aria-expanded',open)
+}
+themeToggle.onclick = () => showAppearance(themeOptions.hidden)
+themeOptions.onclick = e => {
+  const button = e.target.closest('button')
+  if (!button) return
+  siteTheme.choose(button.dataset.mode)
+  showAppearance(false)
+  themeToggle.focus({preventScroll:true})
+}
+document.addEventListener('themechange',updatePicker)
+document.addEventListener('focusin',e => {
+  if (!appearance.contains(e.target)) showAppearance(false)
+})
+onLang.push(updatePicker)
+updatePicker()
+
 // Header: pinned style on scroll, quick download menu, page menu on narrow screens.
 const topbar = $('#topbar')
 const quick = $('.quick button')
@@ -71,16 +128,21 @@ function showPages(open) {
 quick.onclick = () => showQuick(quickMenu.hidden)
 pageMenu.onclick = () => showPages(!topbar.classList.contains('open'))
 document.addEventListener('click', e => {
+  if (!appearance.contains(e.target)) showAppearance(false)
   if (!quick.contains(e.target)) showQuick(false)
   if (!pageMenu.contains(e.target)) showPages(false)
 })
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return
+  if (!themeOptions.hidden) { showAppearance(false); themeToggle.focus() }
   if (!quickMenu.hidden) { showQuick(false); quick.focus() }
   if (topbar.classList.contains('open')) { showPages(false); pageMenu.focus() }
 })
+let pinned = false
 function pinHeader() {
-  const pinned = window.scrollY > 64
+  const next = window.scrollY > 64
+  if (pinned === next) return
+  pinned = next
   topbar.classList.toggle('pinned',pinned)
   if (!pinned && !quickMenu.hidden) showQuick(false)
 }

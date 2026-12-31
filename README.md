@@ -13,7 +13,8 @@ changelog.html    更新日志：全部正式版的更新内容
 guide.html        使用手册（摘要，完整版链接到 Clash-Lite 仓库的 docs/GUIDE.md）
 faq.html          常见问题
 update.json       应用内更新清单，由发版脚本生成
-css/style.css     共用样式
+css/style.css     共用样式和主题颜色
+css/sky.css       初晴和星夜的固定壁纸及动效
 css/lake.css      首页布局
 css/orbit.css     分流、主题对照、上手与社区
 css/mac.css       macOS 交互演示
@@ -25,9 +26,9 @@ js/geo.js         客户端侧栏图标和点阵地图数据
 js/orbit.js       分流图、明暗对照、实测详情、Shields.io 社区统计
 js/download.js    下载页的安装包列表
 js/changelog.js   更新日志页的版本列表
-js/sky.js         页面顶部星空背景
+js/sky.js         首屏主题选择和系统明暗切换
 data/notes.json   GitHub 不可用时显示的历史更新日志
-assets/           应用图标和 macOS 演示截图
+assets/           应用图标、山湖壁纸、桌面与 Android 演示截图
 assets/marks/     演示用的网站图标及其许可证
 ```
 
@@ -38,6 +39,8 @@ assets/marks/     演示用的网站图标及其许可证
 ## 页面与文案
 
 各页面的顶栏保持一致，首页页脚另有手册和日志入口。短文案用 `data-en` 属性保存英文；整段文字写成两份，分别带 `data-lang="zh"` 和 `data-lang="en"`，由样式按当前语言显示。语言选择保存在浏览器本地，切换页面后保持不变。
+
+官网默认跟随系统明暗模式，也可以从顶栏选择“初晴”或“星夜”。选择保存在浏览器本地的 `clashlite-theme`。桌面演示的“系统”选项跟随官网主题。开启系统的“减少动态效果”后，壁纸保持静止。
 
 ## 更新清单
 

@@ -9,7 +9,20 @@ const visible=[true,true,true,true]
 const demo=$('#preview')
 $('#rail').innerHTML=macIcons['panel-left']
 $('#rail').onclick=()=>demo.classList.toggle('compact')
-new ResizeObserver(()=>demo.style.setProperty('--scale',demo.clientWidth/980)).observe(demo)
+// Changing the preview zoom also changes its height. Ignore height-only
+// resizes and apply width changes outside of the observer's layout cycle.
+let previewWidth = 0
+function sizePreview(){
+ const width = demo.clientWidth
+ if(width && width !== previewWidth){
+  previewWidth = width
+  demo.style.setProperty('--scale',width/980)
+ }
+}
+sizePreview()
+new ResizeObserver(()=>{
+ if(demo.clientWidth !== previewWidth) requestAnimationFrame(sizePreview)
+}).observe(demo)
 tabs.forEach((tab,i)=>{
   tab.insertAdjacentHTML('afterbegin',Object.values(macIcons)[i])
   tab.onclick=()=>{page=i;query='';editing=false;render();$('#screen').scrollTop=0}
@@ -64,9 +77,14 @@ function nodeList(){
  if(descending)ids.reverse()
  $('#nodeList').innerHTML=ids.map(i=>`<button class="choice" data-action="node-${i}" aria-pressed="${selected===i}" ${running?'':'disabled'}><b>${selected===i?'✓ ':''}${flag(i)} ${names[i]}</b><small>ss　UDP <em>${running?latency(i)+' ms':'—'}</em></small></button>`).join('')||t('没有匹配项','No matches')
 }
+function syncDemoTheme(){
+ const light = (set.theme === 'system' ? document.documentElement.dataset.theme : set.theme) === 'light'
+ demo.classList.toggle('light',light)
+ syncPhonePreview(light)
+}
+document.addEventListener('themechange',syncDemoTheme)
 function render(){
- demo.classList.toggle('light',set.theme==='light'||(set.theme==='system'&&matchMedia('(prefers-color-scheme: light)').matches))
- syncPhonePreview(demo.classList.contains('light'))
+ syncDemoTheme()
  demo.style.setProperty('--accent',set.accent||'#1888f8')
  clearInterval(refreshTimer)
  if(page===3&&running&&!paused)refreshTimer=setInterval(()=>{tick++;updateRows()},2000)
@@ -103,7 +121,7 @@ let logCore=false,logTab=0,logPaused=false,logAsc=false,logNotice='',logSeq=20
 let testTab=0,siteBusy=-1,testedSites=new Set(),speedBusy=false,speedAuto=false,speedTimer=0,mediaState=['',''],webrtcState='',diagState='',testNotice=''
 let setView=0,setNotice='',setConfirm='',openSection=new Set([0]),langSel='system'
 const profInfo=[{remote:true,auto:true,interval:60,via:0,pct:37,usedN:3.7,totalN:10,exp:'2027-01-31',nodes:12,ago:62,ua:'',inc:'',exc:'',ren:''},{remote:false,auto:false,interval:0,via:0,pct:0,usedN:0,totalN:0,exp:'',nodes:12,ago:-1,ua:'',inc:'',exc:'',ren:''}]
-const setDefaults={dock:true,shortcuts:true,login:false,silent:false,startupProxy:true,autoRestart:true,fallback:false,ipv6:true,sniffer:true,secureDns:false,kill:true,vault:true,customDns:false,fakeIp:true,theme:'dark',accent:'',startPage:'0',logLevelSet:3,port:'7890',bypass:'',dnsMain:'',dnsFallback:'',geo:'weekly',channel:'stable',probeTimeout:'5'}
+const setDefaults={dock:true,shortcuts:true,login:false,silent:false,startupProxy:true,autoRestart:true,fallback:false,ipv6:true,sniffer:true,secureDns:false,kill:true,vault:true,customDns:false,fakeIp:true,theme:'system',accent:'',startPage:'0',logLevelSet:3,port:'7890',bypass:'',dnsMain:'',dnsFallback:'',geo:'weekly',channel:'stable',probeTimeout:'5'}
 const set=Object.assign({},setDefaults)
 const ACCENTS=['#2196f3','#00bcd4','#4caf50','#ff9800','#e91e63']
 const siteNames=['GitHub','Google','Apple','Microsoft','YouTube','Telegram','X','OpenAI']
@@ -543,10 +561,12 @@ document.body.append(viewer)
 function enlarge(){
   viewer.append(demo)
   viewer.showModal()
+  sizePreview()
   $('#expand').textContent='×'
 }
 viewer.onclose=()=>{
   original.append(demo)
+  sizePreview()
   $('#expand').textContent='⤢'
 }
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}

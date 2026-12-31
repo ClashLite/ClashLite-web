@@ -111,6 +111,7 @@
 }
 #preview .modes [aria-pressed=true],#preview .pswitch[aria-checked=true]{background:var(--accent)}
 #preview aside [aria-pressed=true],#preview .choice[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,#161a21)}
+#preview{color-scheme:dark}
 #preview.light{color-scheme:light;--edge:#dce0e6;--gray:#59606a;--blue:#1168c5;--green:#00805b;background:#f4f5f7;color:#1c2026}
 #preview.light #screen{background:#f0f1f3}
 #preview.light :is(.box,.sheet,.tile,.node,.modes,.range,.p-seg){background:#fff}

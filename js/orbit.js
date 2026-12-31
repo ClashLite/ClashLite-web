@@ -1,6 +1,7 @@
 (()=>{
  const diagram=$('.diagram'), wires=$('.wires')
  const origins=[...diagram.querySelectorAll('button')],targets=[...diagram.querySelectorAll('.targets div')]
+ const narrow=matchMedia('(max-width:730px)')
  let pinned=-1
  function mark(id){
   origins.forEach((b,i)=>{
@@ -12,9 +13,9 @@
   })
  }
  function paths(){
-  const edge=innerWidth<=730?279:189
+  const edge=narrow.matches?279:189
   wires.innerHTML=origins.map((b,i)=>{
-   const color=['#7eb4ff','#66ceff','#58dfbd'][i]
+   const color=['var(--wire-a)','var(--wire-b)','var(--wire-c)'][i]
    for(const el of [b,targets[i]])el.style.setProperty('--tint',color)
    const y=50+i*100
    const d=`M${edge} ${y} C${edge+160} ${y} 352 150 500 150 S${840-edge} ${y} ${1000-edge} ${y}`
@@ -22,6 +23,11 @@
   }).join('')
   mark(pinned)
  }
+ paths()
+ narrow.addEventListener('change',paths)
+ new IntersectionObserver(([entry])=>{
+  diagram.classList.toggle('in-view',entry.isIntersecting)
+ }).observe(diagram)
  origins.forEach((b,i)=>{
   b.onpointerenter=e=>{if(e.pointerType!=='touch')mark(i)}
   b.onpointerleave=()=>mark(pinned)
@@ -36,16 +42,23 @@
  onLang.push(screenshots)
  screenshots()
  function draw(canvas,kind){
-  const w=canvas.clientWidth,h=canvas.clientHeight,g=canvas.getContext('2d')
-  canvas.width=w*2;canvas.height=h*2;g.scale(2,2)
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  const scale=Math.min(window.devicePixelRatio||1,2)
+  const g=canvas.getContext('2d',{alpha:false})
+  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
+  g.scale(canvas.width/w,canvas.height/h)
   let z=112
   const rand=()=> (z=z*16807%2147483647)/2147483647
   const day=kind==='day',trail=kind==='trail'
   const bg=g.createLinearGradient(0,0,0,h)
-  const palette=trail?['#070e1d','#163965','#070e1d']:day?['#79bcff','#ffebc5','#599bdd']:['#091638','#3374b8','#0a1733']
+  const sunny = trail && document.documentElement.dataset.theme === 'light'
+  const palette = sunny ? ['#edf7ff','#c0e2ff','#f6fbff']
+    : trail ? ['#08172f','#163965','#08172f']
+    : day ? ['#79bcff','#ffebc5','#599bdd'] : ['#091638','#3374b8','#0a1733']
   palette.forEach((v,i)=>bg.addColorStop(i===1?.65:i/2,v))
   g.fillStyle=bg;g.fillRect(0,0,w,h)
-  if(!day)for(let i=0;i<w*.3;i++){
+  if(!day&&!sunny)for(let i=0;i<w*.3;i++){
    g.fillStyle='rgba(210,235,255,'+rand()*.75+')';g.fillRect(rand()*w,rand()*h*.63,1.4,1.4)
   }
   if(!trail){
@@ -61,7 +74,7 @@
    let mid=(a+x)/2,t=(b+y)/2+(rand()-.5)*r
    ridge(a,b,mid,t,r*.61);ridge(mid,t,x,y,r*.61)
   }
-  const shades=trail?['#204879','#173760','#102748','#0b1c35','#070e1d']:day?['#96bde1','#779ed1','#527fb7','#416394','#234979']:['#285187','#193f73','#133161','#0c254e','#071938']
+  const shades=sunny?['#b6dafa','#9acffa','#7fbaf1','#73aaeb','#5596d7']:trail?['#204879','#173760','#102748','#0b1c35','#070e1d']:day?['#96bde1','#779ed1','#527fb7','#416394','#234979']:['#285187','#193f73','#133161','#0c254e','#071938']
   shades.forEach((v,i)=>{
    g.beginPath();g.moveTo(0,h);let last=(trail?55+i*18:h*(.39+i*.082));g.lineTo(0,last)
    for(let j=1;j<=14;j++){
@@ -71,17 +84,17 @@
    }
    g.lineTo(w,h);g.fillStyle=v;g.fill()
   })
-  if(trail&&w>730){
-   let x=$('.trail i').getBoundingClientRect().left+26-canvas.getBoundingClientRect().left,y=101
-   g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+130,y-85,w/2-130,y+52,w/2,y);g.bezierCurveTo(w/2+135,y-55,w-x-145,y+72,w-x,y);g.strokeStyle='#99cbff';g.setLineDash([4,6]);g.lineWidth=1.5;g.stroke()
+  if(trail){
+   const x=w/2-$('.trail').clientWidth/3,y=101
+   g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+130,y-85,w/2-130,y+52,w/2,y);g.bezierCurveTo(w/2+135,y-55,w-x-145,y+72,w-x,y);g.strokeStyle=sunny?'#266bc0':'#99cbff';g.setLineDash([4,6]);g.lineWidth=1.5;g.stroke()
   }
  }
- function paint(){
-  paths()
-  for(const kind of ['trail','night','day'])draw($('.'+kind+' canvas'),kind)
+ // Only the affected canvas needs a new bitmap when its CSS dimensions change.
+ for(const kind of ['trail','night','day']){
+  const canvas=$('.'+kind+' canvas')
+  new ResizeObserver(()=>draw(canvas,kind)).observe(canvas)
  }
- paint()
- new ResizeObserver(paint).observe($('.chapters'))
+ document.addEventListener('themechange',()=>draw($('.trail canvas'),'trail'))
  const anchor=$('.proof a'),mem=$('#memory')
  function measurementLabel(){
   anchor.setAttribute('aria-expanded',!mem.hidden)

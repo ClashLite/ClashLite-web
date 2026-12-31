@@ -8,21 +8,26 @@
   <meta name="description" content="Clash Lite 轻量跨平台代理客户端，支持 Windows、macOS、Linux 和 Android。">
   <title>Clash Lite · 轻量跨平台代理客户端</title>
   <link rel="icon" href="assets/icon.svg?v=056">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script defer src="js/sky.js?v=3"></script>
-  <script defer src="js/site.js?v=7"></script>
-  <script defer src="js/home.js?v=7"></script>
+  <script src="js/sky.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/sky.css">
+  <script defer src="js/site.js?v=8"></script>
+  <script defer src="js/home.js?v=8"></script>
   <script defer src="js/geo.js"></script>
-  <script defer src="js/demo.js?v=4"></script>
-  <link rel="stylesheet" href="css/lake.css">
-  <link rel="stylesheet" href="css/mac.css?v=2">
-  <link rel="stylesheet" href="css/panels.css">
-  <link rel="stylesheet" href="css/orbit.css">
-  <link rel="stylesheet" href="css/devices.css">
-  <script defer src="js/orbit.js?v=2"></script>
+  <script defer src="js/demo.js?v=5"></script>
+  <link rel="stylesheet" href="css/lake.css?v=2">
+  <link rel="stylesheet" href="css/mac.css?v=3">
+  <link rel="stylesheet" href="css/panels.css?v=2">
+  <link rel="stylesheet" href="css/orbit.css?v=3">
+  <link rel="stylesheet" href="css/devices.css?v=2">
+  <script defer src="js/orbit.js?v=3"></script>
 </head>
 <body id="top">
-  <canvas aria-hidden="true" id="sky"></canvas>
+  <div id="sky" aria-hidden="true">
+    <div class="landscape"><div class="shore"></div></div>
+    <div class="foothills"></div>
+    <div class="ripples"></div>
+  </div>
   <header id="topbar">
     <a class="brand" href="#top"><img width="36" height="36" src="assets/icon.svg?v=056" alt="">Clash Lite</a>
     <nav>
@@ -39,6 +44,7 @@
         <div id="quick-menu" hidden></div>
       </div>
       <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="appearance"></div>
       <button id="lang" lang="en">EN</button>
     </nav>
   </header>
@@ -108,6 +114,7 @@
         <img width="1120" height="2300" loading="lazy" alt="Clash Lite · Android">
       </form>
     </dialog>
+    <div class="story">
     <section class="proof">
       <div><h2 data-en="Close the window. Stay connected.">关掉窗口，代理照常运行</h2>
       <p data-en="macOS · 0.6.0-rc.1 · Apple M4 · Idle physical footprint, including core">macOS · 0.6.0-rc.1 · Apple M4 · 空闲物理内存占用（含内核）</p>
@@ -164,8 +171,8 @@
         <h2 data-en="From daylight to dusk">从清晨到夜晚</h2>
         <p data-en="Drag the divider to compare light and dark mode on macOS.">拖动分隔线，看看 macOS 客户端的浅色与深色外观。</p>
         <div class="compare" style="--split:49%">
-          <div class="scene night"><canvas aria-hidden="true"></canvas><img width="2120" height="1600" src="assets/home-zh-dark.webp" loading="lazy" alt="macOS · Dark"></div>
-          <div class="scene day"><canvas aria-hidden="true"></canvas><img width="2120" height="1600" src="assets/home-zh-light.webp" loading="lazy" alt="macOS · Light"></div>
+          <div class="scene night"><canvas aria-hidden="true"></canvas><img width="2120" height="1600" src="assets/home-zh-dark.webp" loading="lazy" decoding="async" alt="macOS · Dark"></div>
+          <div class="scene day"><canvas aria-hidden="true"></canvas><img width="2120" height="1600" src="assets/home-zh-light.webp" loading="lazy" decoding="async" alt="macOS · Light"></div>
           <div class="divider"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m16 14-6 6 6 6m8-12 6 6-6 6"/></svg></div>
           <input id="split" type="range" min="0" max="100" value="49" aria-label="浅色占比 / Light mode percentage">
         </div>
@@ -185,21 +192,33 @@
         <div><h2 data-en="Clash Lite community">项目与社区</h2><div class="social"><a href="https://github.com/ClashLite/Clash-Lite"><img width="24" height="24" loading="lazy" src="assets/marks/github.svg" alt="">GitHub ↗</a><a href="https://t.me/+aDylVteIMMJhZGU1"><img width="24" height="24" loading="lazy" src="assets/marks/telegram.svg" alt="">Telegram ↗</a></div></div>
         <div class="counts"><a href="https://github.com/ClashLite/Clash-Lite/stargazers"><strong id="stars">—</strong>GitHub Stars</a><a href="https://github.com/ClashLite/Clash-Lite/releases"><strong id="downloads">—</strong><span data-en="Downloads">累计下载</span></a><a id="full-notes" href="changelog.html"><strong id="latest-version">—</strong><span data-en="Stable release ↗">稳定版日志 ↗</span></a></div>
       </section>
-      <section class="finish"><div><h2 data-en="Download Clash Lite">下载 Clash Lite</h2><p>Windows 10 / 11　 ·　macOS 13+　 ·　Linux　 ·　Android 9+</p></div>
+      <section class="finish">
+        <div><h2 data-en="Download Clash Lite">下载 Clash Lite</h2>
+          <p><span>Windows 10 / 11 · macOS 13+</span> <span>Linux · Android 9+</span></p>
+        </div>
         <div><a href="faq.html" data-en="Installation help">安装遇到问题？</a><a href="download.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-en="Choose a download">选择下载版本</span></a></div>
       </section>
+    </div>
     </div>
   </main>
   <dialog id="release-dialog" aria-labelledby="release-heading" class="changes">
     <div class="release-head">
       <h2 id="release-heading"><span data-en="What's new">更新内容</span> <strong></strong></h2>
-      <button type="button" autofocus><span data-en="Close">关闭</span> ×</button>
+      <button type="button" autofocus>
+        <span class="sr" data-en="Close">关闭</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
     </div>
-    <ol tabindex="0"></ol>
-    <div class="release-foot"><a class="go" href="changelog.html"><span data-en="See more releases">查看更多</span> →</a></div>
+    <ol tabindex="0" aria-labelledby="release-heading"></ol>
+    <div class="release-foot">
+      <a href="changelog.html"><span data-en="Full changelog">查看完整日志</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </div>
   </dialog>
   <footer>
-    <a href="guide.html" data-en="Guide">使用手册</a><a href="changelog.html" data-en="Changelog">更新日志</a>
+    <a href="guide.html" data-en="Guide">使用手册</a>
+    <a href="changelog.html" data-en="Changelog">更新日志</a>
     <a href="https://github.com/ClashLite/Clash-Lite/blob/main/LICENSE" data-en="Noncommercial license">非商业许可</a>
     <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
     <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>

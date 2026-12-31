@@ -6,13 +6,18 @@
   <meta name="description" content="Clash Lite 安装包：Windows、macOS、Linux 和 Android，附校验文件和安装说明。">
   <title>下载 · Clash Lite</title>
   <link rel="icon" href="assets/icon.svg?v=056">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <script defer src="js/sky.js"></script>
-  <script defer src="js/site.js?v=7"></script>
+  <script src="js/sky.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/sky.css">
+  <script defer src="js/site.js?v=8"></script>
   <script defer src="js/download.js?v=3"></script>
 </head>
 <body class="sub" id="top">
-  <canvas aria-hidden="true" id="sky"></canvas>
+  <div id="sky" aria-hidden="true">
+    <div class="landscape"><div class="shore"></div></div>
+    <div class="foothills"></div>
+    <div class="ripples"></div>
+  </div>
   <header id="topbar">
     <a class="brand" href="./"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
     <nav>
@@ -29,6 +34,7 @@
         <div id="quick-menu" hidden></div>
       </div>
       <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="appearance"></div>
       <button id="lang" lang="en">EN</button>
     </nav>
   </header>

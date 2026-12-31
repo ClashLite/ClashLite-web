@@ -43,6 +43,11 @@ function releaseNotes() {
   $('#latest-version').textContent = current.tag
 }
 
+// Keep the page width and scroll position when a modal hides a classic scrollbar.
+// Overlay scrollbars already take up no space, so they need no reserved gutter.
+if (window.innerWidth > document.documentElement.clientWidth) {
+  document.documentElement.style.scrollbarGutter = 'stable'
+}
 const releaseDialog = $('#release-dialog')
 function openNotes(event) {
   if (!$('#release-dialog ol').childElementCount) return
