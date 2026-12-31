@@ -444,13 +444,23 @@ pre code{background:none;padding:0;font-size:inherit}
 .versions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .versions a{border-radius:10px;padding:6px 12px;background:var(--chip);color:var(--link);font-size:14px}
 .versions a:hover{background:#2757a0;color:white}
-.changes article{padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px}
-.changes article:first-child{padding-top:0}
-.changes article:last-child{border-bottom:0;padding-bottom:0}
-.changes h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px;font-size:24px;font-weight:500}
-.changes h2 a{color:var(--link)}
-.changes h2 a:hover{color:var(--link-hover)}
-.changes h2 small{font-size:14px;color:var(--muted);font-weight:400}
+#notes:not(:empty){margin-block:-14px}
+#notes details{scroll-margin-top:8px}
+#notes details+details{border-top:1px solid var(--line)}
+#notes summary{list-style:none;cursor:pointer;padding-block:16px;color:var(--ink)}
+#notes summary::-webkit-details-marker{display:none}
+#notes summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:8px}
+#notes summary:hover,#notes details[open] summary{color:var(--link)}
+#notes h2{display:flex;align-items:center;gap:14px;margin:0;font-size:20px;font-weight:600}
+#notes time{margin-left:auto;color:var(--muted);font-size:14px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+#notes h2::after{
+  content:"";flex:none;width:8px;height:8px;margin:0 5px 0 auto;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);
+}
+#notes h2:has(time)::after{margin-left:0}
+#notes details[open] h2::after{transform:rotate(45deg) translate(-2px,-2px)}
+#notes details:not(:last-child) ol{padding-bottom:22px}
+#notes details:last-child ol{padding-bottom:14px}
 .changes ol{padding-left:1.6em;line-height:1.85;margin:0}
 .changes li+li{margin-top:9px}
 .changes strong{font-weight:500}
@@ -496,7 +506,8 @@ html[lang=en] [data-lang=zh],html:not([lang=en]) [data-lang=en]{display:none}
   .doc p{font-size:15px}
   .doc table:has(thead){min-width:600px}
   .doc td:first-child{white-space:nowrap}
-  .changes h2{font-size:20px;flex-wrap:wrap}
+  #notes h2{font-size:17px;gap:10px}
+  #notes time{font-size:12px}
   .faq summary{padding:16px 18px;font-size:16px}
   .faq .answer{padding:0 18px 16px}
   #menu{width:32px;height:32px}
@@ -533,7 +544,7 @@ html[lang=en] [data-lang=zh],html:not([lang=en]) [data-lang=en]{display:none}
   display:flex;align-items:center;flex:none;gap:12px;padding:16px var(--gutter);
 }
 .release-head{justify-content:space-between;border-bottom:1px solid var(--line)}
-.release-head h2{margin:0;align-items:center;gap:10px;flex-wrap:wrap;font-size:20px;font-weight:600}
+.release-head h2{display:flex;justify-content:space-between;margin:0;align-items:center;gap:10px;flex-wrap:wrap;font-size:20px;font-weight:600}
 .release-head strong{
   padding:3px 10px;color:var(--link);background:var(--chip);
   font:600 13px/1.5 "Segoe UI",sans-serif;border-radius:20px;letter-spacing:0;
