@@ -15,6 +15,7 @@ from health import OUTPUT, collect, read_report, record
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = "data/health.json"
 PUBLIC = {"update.json", "LICENSE", "NOTICE", "data/notes.json", REPORT}
+PUBLIC.update({"data/benchmarks.json", "data/experiments.json", "data/rules.json"})
 PUBLIC.update(p.name for p in ROOT.glob("*.html"))
 TYPES = {".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp",
          ".woff2": "font/woff2", ".ttf": "font/ttf",

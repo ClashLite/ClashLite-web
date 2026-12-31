@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Rules · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="搜索应用和域名，预览中国大陆与海外回国分流策略，导出自定义 YAML 片段。">
+  <title>规则中心 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg?v=056">
+  <script src="js/sky.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/explore.css">
+  <script defer src="js/site.js?v=10"></script>
+  <script defer src="js/hub.js?v=2"></script>
+  <script defer src="js/explore.js"></script>
+  <link rel="stylesheet" href="css/rules.css">
+  <script defer src="js/routing.js"></script>
+  <script defer src="js/rules.js"></script>
+</head>
+<body class="sub" id="top" data-page="rules">
+  <div id="sky" aria-hidden="true">
+    <div class="landscape"><div class="shore"></div></div>
+    <div class="foothills"></div>
+    <div class="ripples"></div>
+  </div>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="appearance"></div>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main class="hub discover">
+    <div class="hub-intro">
+      <div>
+        <h1 data-en="Rules">规则中心</h1>
+        <p data-en="Choose a preset to preview routes. Your subscription supplies the nodes.">选择分流预设，预览流量去向。节点由你的订阅提供。</p>
+      </div>
+      <div class="hub-actions">
+        <a href="https://github.com/ClashLite/ClashLite-Rules" class="hub-button" data-icon="code" id="rule-source"><span data-en="View source">查看源文件</span></a>
+      </div>
+    </div>
+    <div id="rules" aria-busy="true"></div>
+    <dialog class="explore-dialog" aria-labelledby="rule-help-title" id="rule-help"></dialog>
+    <noscript><a href="https://github.com/ClashLite/ClashLite-Rules">查看规则仓库 / View the rules repository</a></noscript>
+  </main>
+  <footer>
+    <a href="./" data-en="Home">首页</a>
+    <a href="guide.html" data-en="Guide">使用手册</a>
+    <a href="benchmark.html" data-en="Benchmarks">性能实验室</a>
+    <a href="labs.html" data-en="Labs">实验中心</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+  </footer>
+</body>
+</html>

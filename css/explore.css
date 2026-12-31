@@ -1,0 +1,76 @@
+/* Explore tools reuse hub typography, light and night surfaces, and the fixed shore. */
+.discover {
+  --gap:clamp(14px,1.5vw,22px);
+  --pad:clamp(20px,2.15vw,30px);
+  --blue:#55acff;--teal:#36d7bd;--purple:#d4b2ff;
+  --warn:#ffcb86;--error:#ffa4a4;
+}
+[data-theme=light] .discover{--blue:#116ef1;--teal:#13ad93;--purple:#7446c4;--warn:#995500;--error:#b6202a}
+.discover .hub-panel{min-width:0;padding:var(--pad)}
+.discover .hub-heading{flex-wrap:wrap}
+.discover h2{font-size:clamp(18px,1.6vw,22px)}
+.discover .hub-button{width:fit-content}
+.discover :is(.hub-button,.segments,.icon-action) {transition:color .16s,background .16s,border-color .16s}
+.discover :is(.hub-button,.icon-action):disabled{opacity:.56;cursor:not-allowed}
+.discover .minor,.discover .hint{font-size:14px;line-height:1.65;color:var(--muted)}
+.discover .hint{display:flex;align-items:flex-start;gap:9px;text-wrap:pretty}
+.discover .hint svg{margin-top:3px;width:16px;height:16px}
+.discover .simple-link,.discover .text-action{display:inline-flex;align-items:center;justify-content:center;
+  color:var(--link);font-size:14px;line-height:1.5;gap:5px;font-weight:550}
+.discover :is(.simple-link,.text-action):hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:4px}
+.discover :is(.simple-link,.text-action) svg{width:16px;height:16px}
+.discover .picker{display:inline-flex;align-items:center;position:relative;max-width:100%;min-width:0}
+.discover .picker svg{position:absolute;right:12px;width:16px;pointer-events:none;color:var(--body)}
+.discover :is(select,input:not([type=checkbox]),textarea){
+  font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:var(--sheet);
+  min-height:42px;border:1px solid var(--edge-soft);padding:9px 13px;border-radius:12px;min-width:0;
+}
+.discover :is(select,input,textarea)::placeholder{color:var(--muted);opacity:1}
+.discover .picker select{cursor:pointer;appearance:none;padding-right:36px;text-overflow:ellipsis;width:100%}
+.discover :is(select,input,textarea):hover{border-color:var(--link)}
+.discover :is(input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.discover :is(input,textarea,pre){max-width:100%}
+.discover .segments{width:fit-content;max-width:100%}
+.discover .segments button{white-space:nowrap;min-height:32px}
+.discover .glyph{display:grid;place-items:center;flex:none;background:var(--soft);color:var(--link);border-radius:14px;width:44px;height:44px}
+.discover .glyph svg{width:23px;height:23px}
+.discover .tag{display:inline-flex;align-items:center;gap:6px;max-width:100%;width:fit-content;font-size:12.5px;
+  font-weight:600;line-height:1.45;border-radius:28px;padding:4px 11px;color:var(--link);background:var(--soft);overflow-wrap:anywhere}
+.discover .green{color:var(--positive);background:color-mix(in srgb,var(--positive) 10%,transparent)}
+.discover .violet{color:var(--purple);background:color-mix(in srgb,var(--purple) 10%,transparent)}
+.discover .outline-note{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.discover summary{cursor:pointer;list-style:none}
+.discover summary::-webkit-details-marker{display:none}
+.discover summary>.line-icon:last-child{transition:transform .2s}
+.discover details[open]>summary>.line-icon:last-child{transform:rotate(180deg)}
+.explore-dialog{
+  color:var(--ink);background:var(--surface);width:min(94vw,610px);max-width:none;
+  max-height:88svh;padding:0;border-radius:22px;border:1px solid var(--line);box-shadow:0 26px 80px #00143d5c;
+}
+.explore-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.explore-dialog::backdrop{background:#000e2d88}
+html:has(.explore-dialog[open]){overflow:hidden}
+.dialog-title{display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);gap:18px;border-bottom:1px solid var(--line)}
+.dialog-content{padding:var(--pad);overflow:auto;overscroll-behavior:contain}
+.dialog-content p,.dialog-content li{font-size:15px;color:var(--body);line-height:1.75;overflow-wrap:anywhere}
+.dialog-content h3{margin:20px 0 8px}
+.dialog-content ol,.dialog-content ul{padding-left:1.35em;margin:6px 0 0}
+.dialog-content li+li{margin-top:8px}
+.dialog-content .hub-actions{margin-top:22px}
+.dialog-content .hint{margin-top:16px}
+@media(max-width:730px){
+  .discover{--pad:18px}
+  .discover .segments{font-size:13px}
+  .discover .minor,.discover .hint{font-size:13px}
+  .discover .hub-button{font-size:13px}
+  .discover .glyph{width:38px;height:38px;border-radius:12px}
+  .discover .glyph svg{width:21px;height:21px}
+  .discover :is(select,input:not([type=checkbox]),textarea){font-size:16px}
+  .dialog-title{padding-block:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .discover .hub-intro{animation:appear-tool .26s ease-out}
+  .explore-dialog[open]{animation:show-dialog .16s ease-out}
+  @keyframes show-dialog{from{transform:translateY(6px)}}
+  @keyframes appear-tool{from{opacity:.3;transform:translateY(5px)}}
+}

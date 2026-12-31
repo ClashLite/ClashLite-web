@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Clash Lite Labs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="试用 Clash Lite 实验版本，了解开发进度、测试方法和已知问题，向开发者提交反馈。">
+  <title>实验中心 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg?v=056">
+  <script src="js/sky.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/explore.css">
+  <script defer src="js/site.js?v=10"></script>
+  <script defer src="js/hub.js?v=2"></script>
+  <script defer src="js/explore.js"></script>
+  <link rel="stylesheet" href="css/labs.css">
+  <script defer src="js/labs.js"></script>
+</head>
+<body class="sub" id="top" data-page="labs">
+  <div id="sky" aria-hidden="true">
+    <div class="landscape"><div class="shore"></div></div>
+    <div class="foothills"></div>
+    <div class="ripples"></div>
+  </div>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="appearance"></div>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main class="hub discover">
+    <div class="hub-intro">
+      <div>
+        <h1 data-en="Clash Lite Labs">Clash Lite 实验中心</h1>
+        <p data-en="Try early builds, explore results and help shape new features.">体验新功能，查看实测结果，参与下一版的讨论。</p>
+      </div>
+      <div class="hub-actions">
+        <a class="hub-button" data-icon="chat" href="https://github.com/ClashLite/Clash-Lite/issues/new?template=feature.yml"><span data-en="Suggest an idea">提交想法</span></a>
+      </div>
+    </div>
+    <section class="spotlight hub-panel">
+      <div>
+        <span class="eyebrow">BENCHMARKS</span>
+        <h2 data-en="What changes when you close the window?">窗口收起后，内存去了哪里？</h2>
+        <p data-en="Compare the app and core in the same idle session, sample by sample.">用同一次空闲会话的采样，看看客户端和内核各占多少。</p>
+        <a class="hub-button primary" href="benchmark.html"><span data-en="Explore benchmarks">查看性能报告</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+      </div>
+      <svg class="trajectories" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <ellipse cx="428" cy="110" rx="288" ry="119" transform="rotate(-12 428 110)"/>
+        <ellipse cx="504" cy="152" rx="252" ry="71" transform="rotate(-26 504 152)"/>
+        <path d="M-32 221Q159 270 372 126T703 109" stroke-dasharray="5 8"/>
+        <circle cx="255" cy="192" r="3"/><circle cx="566" cy="88" r="3"/>
+      </svg>
+      <img src="assets/brand/laptop.png" alt="" fetchpriority="high">
+    </section>
+    <section aria-labelledby="lab-heading" class="lab-list">
+      <div class="hub-heading">
+        <h2 id="lab-heading" data-en="Experiments">实验项目</h2>
+        <div class="segments" id="filters" role="group" aria-labelledby="lab-heading">
+          <button data-stage="all" aria-pressed="true" data-en="All">全部</button>
+          <button data-stage="try" aria-pressed="false" data-en="Try now">可体验</button>
+          <button data-stage="feedback" aria-pressed="false" data-en="Feedback">征集反馈</button>
+          <button data-stage="results" aria-pressed="false" data-en="Results">实测记录</button>
+        </div>
+      </div>
+      <div id="experiments" aria-busy="true"></div>
+    </section>
+    <dialog class="explore-dialog" aria-labelledby="project-title" id="project"></dialog>
+    <noscript><a href="https://github.com/ClashLite/Clash-Lite/releases">查看发布版本 / View releases</a></noscript>
+  </main>
+  <footer>
+    <a href="./" data-en="Home">首页</a>
+    <a href="benchmark.html" data-en="Benchmarks">性能实验室</a>
+    <a href="rules.html" data-en="Rules">规则中心</a>
+    <a href="release.html" data-en="Release checks">发布检查</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+  </footer>
+</body>
+</html>

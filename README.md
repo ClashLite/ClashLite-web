@@ -15,6 +15,9 @@ faq.html          常见问题
 brand.html        品牌资源、图标、壁纸与分享图
 status.html       服务可用性与最近事件
 release.html      稳定版和预览版发布检查
+benchmark.html    性能实验室，展示各平台采样、启动耗时和包体积
+rules.html        规则中心，查询分流规则并导出 YAML 片段
+labs.html         实验中心，提供体验包、反馈入口和实测记录
 404.html          支持根路径和 /ClashLite-web/ 子路径的错误页
 update.json       应用内更新清单，由发版脚本生成
 css/style.css     共用样式和主题颜色
@@ -33,6 +36,9 @@ js/changelog.js   更新日志页的版本列表
 js/sky.js         首屏主题选择和系统明暗切换
 data/notes.json   GitHub 不可用时显示的历史更新日志
 data/health.json  静态检测报告，可离线回退
+data/benchmarks.json  桌面和 Android 内存样本、Windows 启动记录
+data/rules.json       两个经过校验的规则版本
+data/experiments.json 正式版附件体积和 CPUI 体验包信息
 scripts/          本地预览、公共服务检测与离线测试
 assets/           应用图标、山湖壁纸、桌面与 Android 演示截图
 assets/marks/     演示用的网站图标及其许可证
@@ -40,7 +46,7 @@ assets/marks/     演示用的网站图标及其许可证
 
 ## 下载列表
 
-`js/site.js` 读取 Clash-Lite 最新正式版的发布文件，桌面端预发布版本不会出现在官网上。安装包按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 版本，首页和下载页的主按钮下载访客所在平台的安装包。新增系统、架构或格式时，同步修改 `js/site.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
+`js/site.js` 读取 Clash-Lite 最新正式版的发布文件。首页和下载页的主按钮只提供桌面正式版，CPUI 体验包从实验中心单独获取。安装包按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 版本。新增系统、架构或格式时，同步修改 `js/site.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
 
 ## 页面与文案
 
@@ -67,6 +73,26 @@ python3 scripts/update_manifest.py --tag v0.5.0 --dir artifacts \
 从顶栏「探索」进入品牌资源。图标、角色和山湖原图保存在 `assets/brand/`，晴空蓝矢量图沿用 `assets/icon.svg`。整包下载在浏览器中按需生成 ZIP，包含原始素材、项目 LICENSE 和 NOTICE。品牌说明不改变各素材原有许可。
 
 初晴、星夜和暮色壁纸原图均为 1983 × 793。浏览器按所选尺寸预览并导出 PNG，桌面和宽屏按比例放大裁切，手机在上方补足天空。2K 和 4K 是导出尺寸。暮色只在素材中提供。发布海报保留原有的 v0.6.3 标注。
+
+## 性能实验室、规则中心和实验中心
+
+从「探索」打开三个页面。所有采样、规则、体积和体验包信息都从站内 JSON 加载。浏览页面无需运行生成脚本。
+
+- 性能实验室按每次采样的进程合计计算中位数。Windows 专用工作集、macOS 物理内存和 Android PSS 的口径不同。Android 记录来自 Dev 实测。切换平台和测试场景后可复制当前地址分享。
+- 规则中心只在浏览器中查询和比较规则。默认导出补充片段，省略 `MATCH`。选择完整预设会带上兜底规则。片段不含节点，需合入自己的配置。已有规则检查仅解析常见的逐行规则，无法推断动态规则集、网段覆盖和实际连接结果。
+- 实验中心按项目提供独立链接。CPUI 预览只列出发布记录中有大小和 SHA-256 的官方附件。页面上的版本与包体积均为生成时的快照。
+
+需要刷新快照时，使用 Python 3.10 或更新版本。脚本读取同级目录 `ClashLite` 和 `ClashLite-Rules` 中指定的 Git 提交，版本固定在 `scripts/explore.py`。重建性能数据需要含 Android 报告的 Dev 提交。升级规则版本时检查对应分类和样例，更新测试记录时同步核对页面的设备、采样方法与实验结论。
+
+```sh
+python3 -B scripts/explore.py benchmarks
+python3 -B scripts/explore.py rules
+python3 -B scripts/explore.py experiments
+```
+
+可用 `all` 一次生成三份数据。生成实验数据默认读取 GitHub Releases，也可用 `--releases 文件名` 读取已保存的 API 返回列表。
+
+快照检查随 Python 离线测试运行。使用 Node.js 18 或更新版本可单独运行 `node --test scripts/test_routing.js`，验证规则顺序、组名、查询与冲突提示。
 
 ## 服务与发布检查
 

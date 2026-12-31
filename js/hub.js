@@ -27,6 +27,9 @@ const hub = (() => {
   let timer
   function notify(message) {
     clearTimeout(timer)
+    // Modal dialogs sit above every element in the body, including fixed notices.
+    const layer = document.querySelector('dialog[open]') || document.body
+    if (toast.parentElement !== layer) layer.append(toast)
     toast.textContent = message
     timer = setTimeout(() => { toast.textContent = '' },3200)
   }
