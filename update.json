@@ -519,10 +519,10 @@
   },
   {
     "platform": "android",
-    "version": "0.6.2",
-    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.2/ClashLite-0.6.2-android-arm64-v8a.apk",
-    "sha256": "8aaa2aecc910fcb1eb7511ca467fe5b580044a738c25bf738582b2a15e681d09",
-    "size": 28018284,
+    "version": "0.6.3",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.3/ClashLite-0.6.3-android-arm64-v8a.apk",
+    "sha256": "e38c0914cbbc87f9d32191efd9b5c5f8c2a8097b6ac91314a66d527106595fe0",
+    "size": 33674916,
     "abis": [
       "arm64-v8a"
     ],
@@ -533,7 +533,7 @@
       "stable",
       "beta"
     ],
-    "notes": "Android 9 及以上 · ARM64。0.1.x 正式版请直接覆盖安装，勿卸载。升级后将从主仓库获取更新。Android 8 请保留原版本。\n- Android 版与桌面版共用订阅解析、规则分流和 Concord 内核调度。\n- 开启自动检查后，回到前台会检查更新。允许通知后，后台发现新版也会提醒。"
+    "notes": "Android 9 及以上 · ARM64。可直接覆盖安装，请保留现有应用。\n- **Android · VPN 连接**　修复关闭 IPv6 时部分应用无法加载数据的问题，兼容新版 Concord 的启动状态。\n- **Android · 订阅与 Geo**　刷新期间可用已有配置连接。Geo 在连接后后台更新，下次连接时生效。下载和迁移进度显示在顶部。\n- **Android · 节点**　未连接时也能浏览和搜索节点。连接后自动测量出口延迟，切换节点时补测。\n- **Android · 操作提示**　删除订阅、草稿节点或分组后，可在底部撤销。切换页面或 60 秒后自动收起。"
   },
   {
     "platform": "android",
