@@ -73,8 +73,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Android 下载
 
-网站直接读取 [ClashLite-Android Releases](https://github.com/ClashLite/ClashLite-Android/releases) 最近 30 项公开发布，没有可用结果时读取 update.json 中 platform 为 android 的稳定版记录。两处均不可用时隐藏 Android 入口。Android 发版时按独立版本更新该记录，保留桌面记录。桌面发布工具可能移除 Android 记录，发布后需复查。可用后首页菜单、全站快捷菜单和 download.html#android 自动显示。稳定版优先，只有预览时标明预览版。
+首页、快捷菜单和下载页从 `update.json` 和[主仓库最近 30 个发布](https://github.com/ClashLite/Clash-Lite/releases)中选择最新的 ARM64 安装包。仅桌面端发布不影响 Android 可用版本。优先稳定版，只有预览版时标明预览。没有通过校验的 APK 时隐藏下载选项。Android 需要 9.0 及以上。
 
-标签形如 v0.1.0-beta.1，带预发布后缀时需勾选 GitHub Pre-release。附件名为 ClashLite-0.1.0-beta.1-android-arm64-v8a.apk，大小上限 128 MiB，须上传完成并具备 GitHub 返回的 SHA-256 digest。正式版去掉预发布后缀。签名与真机验收由 Android 项目负责。
+过渡版 `v0.6.2` 在[旧仓库](https://github.com/ClashLite/ClashLite-Android/releases/tag/v0.6.2)和主仓库提供同一份安装包，官网只展示主仓库的 APK 地址。0.1.x 仅能从旧地址升级，今后同步清单时保留这条记录。之后的新版本只从主仓库获取。旧版 Android 8 可能收到升级提示，无法安装，请保留旧版。
+
+正式版附件名形如 ClashLite-0.6.2-android-arm64-v8a.apk，大小上限 128 MiB，须上传完成并具备 GitHub 返回的 SHA-256。预发布标签和文件名须使用相同后缀，并在 GitHub 标为预发布。签名和升级检查见[主仓库 Android 手册](https://github.com/ClashLite/Clash-Lite/blob/main/docs/ANDROID.md)。
 
 首页的 Android 截图来自主仓库 docs/preview，对应 assets/android-{zh,en}-{light,dark}.webp。语言与主题跟随桌面演示，截图不含状态栏、节点名或 IP。

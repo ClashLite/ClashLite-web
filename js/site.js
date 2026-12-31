@@ -179,8 +179,7 @@ async function loadRelease() {
   for (const render of onRelease) render()
 }
 
-// Android is released independently. No APK means no Android download entry.
-const androidRepo = 'https://github.com/ClashLite/ClashLite-Android'
+// Desktop-only releases must not hide the latest compatible APK.
 let androidFile = null
 function androidPackage(releases) {
   if (!Array.isArray(releases)) return null
@@ -192,13 +191,18 @@ function androidPackage(releases) {
     if (version.length > 80 || !/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?$/.test(version)) continue
     if (version.includes('-') !== release.prerelease || /(?:^|\.)0\d+(?:\.|$)/.test(version.slice(version.indexOf('-')+1))) continue
     const name = 'ClashLite-'+version+'-android-arm64-v8a.apk'
-    const url = androidRepo+'/releases/download/'+tag+'/'+name
-    const file = release.assets.find(a => a?.state === 'uploaded' && a.browser_download_url === url &&
-      a.size > 0 && a.size <= 128*1024*1024 && /^sha256:[a-f0-9]{64}$/i.test(a.digest))
-    if (file) candidates.push({ ...file, tag, version, preview: release.prerelease })
+    const url = repo+'/releases/download/'+tag+'/'+name
+    for (const file of release.assets) {
+      if (file?.browser_download_url !== url) continue
+      if (file.state !== 'uploaded' || !Number.isSafeInteger(file.size) || file.size <= 0 ||
+          file.size > 128*1024*1024 || !/^sha256:[a-f0-9]{64}$/i.test(file.digest)) continue
+      candidates.push({ ...file, tag, version, preview: release.prerelease })
+    }
   }
-  // Prefer stable downloads once one exists. The app can still opt into previews.
-  return candidates.sort((a,b) => Number(a.preview)-Number(b.preview) ||
+  return preferredAndroid(candidates)
+}
+function preferredAndroid(files) {
+  return files.filter(Boolean).sort((a,b) => Number(a.preview)-Number(b.preview) ||
     b.version.localeCompare(a.version,'en',{numeric:true}))[0] || null
 }
 function androidLabel() {
@@ -208,17 +212,28 @@ const updateManifest = request('update.json')
 function manifestAndroid(rows) {
   if (!Array.isArray(rows)) return null
   return androidPackage(rows.filter(row => row?.platform === 'android' &&
-    row.abis?.includes('arm64-v8a') && row.version_channel?.includes('stable') &&
+    Array.isArray(row.abis) && row.abis.includes('arm64-v8a') &&
+    Array.isArray(row.version_channel) && row.version_channel.includes('stable') &&
     typeof row.version === 'string' && !row.version.includes('-')).map(row => ({
     tag_name: 'v'+row.version, draft: false, prerelease: false,
     assets: [{state:'uploaded', browser_download_url:row.url, size:row.size, digest:'sha256:'+row.sha256}]
   })))
 }
 async function loadAndroid() {
-  androidFile = androidPackage(await request('https://api.github.com/repos/ClashLite/ClashLite-Android/releases?per_page=30'))
-  if (!androidFile) androidFile = manifestAndroid(await updateManifest)
-  if (!androidFile) return
-  const android = ['android','arm64','android','Android','ARM64 · Android 8.0+',['APK'],'ARM64 · APK']
+  const releases = request(api+'?per_page=30')
+  const saved = manifestAndroid(await updateManifest)
+  if (saved) showAndroid(saved)
+  const current = preferredAndroid([androidPackage(await releases), saved])
+  if (current && current !== saved) showAndroid(current)
+}
+function showAndroid(file) {
+  const first = !androidFile
+  androidFile = file
+  if (!first) {
+    for (const render of onRelease) render()
+    return
+  }
+  const android = ['android','arm64','android','Android','ARM64 · Android 9.0+',['APK'],'ARM64 · APK']
   platforms.push(android)
   if (host === 'android') preferred = platforms.length-1
   quickItems()
