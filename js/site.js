@@ -19,6 +19,24 @@ let preferred = platforms.findIndex(([os, arch]) => os === host && arch === (arm
 let en = false
 try { en = localStorage.getItem('clashlite-lang') === 'en' } catch {}
 const t = (zh, english) => en ? english : zh
+// Keep all three links directly visible in the narrow page menu.
+const explore = document.createElement('div')
+explore.className = 'explore'
+const chevronDown = 'm6 9 6 6 6-6'
+const destinations = [
+  ['brand','品牌资源','Brand assets','M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z M3 16l5-5 4 4 3-3 6 6 M15 7h.1'],
+  ['status','服务状态','Service status','M2 12h5l3-9 4 18 3-9h5'],
+  ['release','发布检查','Release checks','M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 11.5l2.5 2.5 5-5']
+]
+explore.innerHTML = `
+  <button id="explore-toggle" type="button" aria-expanded="false" aria-controls="explore-links">
+    <span data-en="Explore">探索</span>${themeIcon(chevronDown)}
+  </button>
+  <div id="explore-links">${destinations.map(([slug,name,english,path]) =>
+    `<a href="${slug}.html"${document.body.dataset.page === slug ? ' aria-current="page"' : ''}>
+      ${themeIcon(path)}<span data-en="${english}">${name}</span></a>`).join('')}
+  </div>`
+$('#pages').append(explore)
 const text = [...document.querySelectorAll('[data-en]')].map(el => [el,el.textContent])
 const title = [document.title, document.documentElement.dataset.titleEn || document.title]
 // Page scripts register re-render callbacks here.
@@ -43,9 +61,9 @@ $('#lang').onclick = () => {
 // Shared appearance picker. Keep the demo's own settings independent.
 const appearance = $('.appearance')
 const themes = [
-  ['system','跟随系统','System','M3 4h18v13H3z M8 21h8 M12 17v4'],
+  ['system','跟随系统','System','M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8 21h8 M12 17v4'],
   ['light','初晴','Daybreak','M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.4 1.4 M17.6 17.6 19 19 M5 19l1.4-1.4 M17.6 6.4 19 5'],
-  ['dark','星夜','Starry night','M20.8 14.4A9.5 9.5 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2z M17 3v6 M14 6h6']
+  ['dark','星夜','Starry night','M20.8 14.4A9.5 9.5 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2z M17 2.5Q17.4 6.1 21 6.5Q17.4 6.9 17 10.5Q16.6 6.9 13 6.5Q16.6 6.1 17 2.5z']
 ]
 function themeIcon(path) {
   return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`
@@ -71,8 +89,11 @@ function updatePicker() {
     const name = t(zh,english)
     button.querySelector('span').textContent = name
     button.setAttribute('aria-pressed',selected)
+    // The trigger reflects the visible sky. The menu retains the user's preference.
+    if (mode === document.documentElement.dataset.theme) {
+      themeToggle.innerHTML = themeIcon(path) + themeIcon(chevronDown)
+    }
     if (selected) {
-      themeToggle.innerHTML = themeIcon(path)
       themeToggle.title = label + ' · ' + name
       themeToggle.setAttribute('aria-label',themeToggle.title)
     }
@@ -102,6 +123,18 @@ const topbar = $('#topbar')
 const quick = $('.quick button')
 const quickMenu = $('#quick-menu')
 const pageMenu = $('#menu')
+const exploreButton = $('#explore-toggle')
+function showExplore(open) {
+  exploreButton.setAttribute('aria-expanded',open)
+}
+exploreButton.onclick = () => showExplore(exploreButton.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('focusin', e => {
+  if (!explore.contains(e.target)) showExplore(false)
+})
+matchMedia('(max-width:980px)').addEventListener('change', () => {
+  showExplore(false)
+  showPages(false)
+})
 function platformLink([,, id, name, , , label]) {
   const link = document.createElement('a')
   link.href = 'download.html#'+id
@@ -128,12 +161,14 @@ function showPages(open) {
 quick.onclick = () => showQuick(quickMenu.hidden)
 pageMenu.onclick = () => showPages(!topbar.classList.contains('open'))
 document.addEventListener('click', e => {
+  if (!exploreButton.contains(e.target)) showExplore(false)
   if (!appearance.contains(e.target)) showAppearance(false)
   if (!quick.contains(e.target)) showQuick(false)
   if (!pageMenu.contains(e.target)) showPages(false)
 })
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return
+  if (exploreButton.getAttribute('aria-expanded') === 'true') { showExplore(false); exploreButton.focus() }
   if (!themeOptions.hidden) { showAppearance(false); themeToggle.focus() }
   if (!quickMenu.hidden) { showQuick(false); quick.focus() }
   if (topbar.classList.contains('open')) { showPages(false); pageMenu.focus() }
@@ -150,7 +185,9 @@ window.addEventListener('scroll',pinHeader,{passive:true})
 pinHeader()
 // Links like faq.html#tun should land on an expanded answer in every browser.
 function openTarget() {
-  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  let id
+  try { id = decodeURIComponent(location.hash.slice(1)) } catch { return }
+  const target = id && document.getElementById(id)
   if (target?.tagName === 'DETAILS') target.open = true
 }
 window.addEventListener('hashchange',openTarget)
@@ -270,7 +307,8 @@ function preferredAndroid(files) {
 function androidLabel() {
   return 'Android '+androidFile.tag+(androidFile.preview ? t(' 预览版',' preview') : '')
 }
-const updateManifest = request('update.json')
+const ancillary = document.body.hasAttribute('data-page')
+const updateManifest = ancillary ? null : request('update.json')
 function manifestAndroid(rows) {
   if (!Array.isArray(rows)) return null
   return androidPackage(rows.filter(row => row?.platform === 'android' &&
@@ -282,8 +320,9 @@ function manifestAndroid(rows) {
   })))
 }
 async function loadAndroid() {
-  const releases = request(api+'?per_page=30')
-  const saved = manifestAndroid(await updateManifest)
+  // The ancillary pages only need the local manifest for the quick menu.
+  const releases = ancillary ? [] : request(api+'?per_page=30')
+  const saved = manifestAndroid(await (updateManifest || request('update.json')))
   if (saved) showAndroid(saved)
   const current = preferredAndroid([androidPackage(await releases), saved])
   if (current && current !== saved) showAndroid(current)
@@ -308,4 +347,5 @@ function showAndroid(file) {
   for (const render of onRelease) render()
   if (location.hash === '#android') $('#android')?.scrollIntoView()
 }
-loadAndroid()
+if (ancillary) quick.addEventListener('click',loadAndroid,{once:true})
+else loadAndroid()

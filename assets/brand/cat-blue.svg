@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="742.4" viewBox="0 54 400 464" fill="none" class="kitty">
+   <defs><linearGradient id="coat1" x1=".15" y1=".1" x2=".72" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#dbeaff"/></linearGradient><linearGradient id="cloth2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#43beff"/><stop offset=".54" stop-color="#0866ef"/><stop offset="1" stop-color="#1844c7"/></linearGradient></defs>
+   <path d="M 160 447 C 92 506 18 444 53 397 C 72 371 107 401 87 423 C 79 432 67 426 76 414" stroke="#dbeaff" stroke-width="33" stroke-linecap="round"/>
+   <path d="M 143 451 C 91 489 22 443 52 398 C 72 371 107 401 87 423 C 79 432 67 425 75 416" stroke="white" stroke-width="25" stroke-linecap="round"/>
+   <path d="M 247 333 C 300 331 315 285 380 297 Q 364 306 359 322 L 376 338 C 326 330 312 377 245 359 Z" fill="url(#cloth2)"/>
+   <path d="M 249 338 C 287 369 326 330 366 380 Q 344 375 336 384 L 340 403 C 297 370 267 401 243 356 Z" fill="#0866ef"/>
+   <path d="M 146 309 Q 128 337 126 375 C 89 410 94 466 138 474 Q 199 489 263 474 C 312 465 311 412 278 375 Q 272 331 248 309 Z" fill="url(#coat1)"/>
+   <path d="M 145 428 Q 106 408 115 459 Q 127 477 177 474 L 221 474 Q 282 480 289 450 Q 296 416 261 424" fill="#dbeaff"/>
+   <path d="M 128 345 Q 117 375 146 434 Q 128 476 166 480 Q 202 484 196 458 L 202 401 Q 204 478 219 480 Q 266 490 255 440 Q 281 365 266 329 Z" fill="url(#coat1)"/>
+   <path d="M 142 386 L 155 445 Q 132 478 169 481 Q 202 482 197 458 L 198 414 M 256 389 L 244 444 Q 268 480 229 481 Q 196 483 203 459 L 202 411" stroke="#dbeaff" stroke-width="6" stroke-linecap="round" fill="white"/>
+   <path d="M 121 295 Q 198 319 278 288 Q 298 320 260 343 L 211 371 Q 199 379 187 371 L 130 339 Q 114 332 121 295" fill="url(#cloth2)"/>
+   <path d="M 124 305 Q 207 354 279 302 L 273 327 Q 197 363 122 324 Z" fill="#1844c7"/>
+   <ellipse cx="200" cy="228" rx="116" ry="76" fill="#0866ef"/>
+   <path fill="#fff" fill-rule="evenodd" d="     M 82 184     C 78 147 82 112 95 86 Q 100 74 111 82     Q 136 99 166 124 Q 200 114 234 124     Q 264 99 289 82 Q 300 74 305 86     C 318 112 322 147 318 184     C 332 204 340 219 340 238     C 340 287 275 334 200 334     C 125 334 60 287 60 238     C 60 219 68 204 82 184 Z     M 124 232 a 18 24 0 1 0 36 0 a 18 24 0 1 0 -36 0 Z     M 230 239 C 237 208 284 208 291 239     C 293 248 281 251 279 242     C 274 224 247 224 242 242     C 240 251 228 248 230 239 Z     M 183 268 Q 179 261 188 260     Q 200 258 212 260 Q 221 261 217 268     L 205 280 Q 200 285 195 280 Z"/>
+  </svg>

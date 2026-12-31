@@ -48,7 +48,7 @@ header{justify-content:space-between;width:min(88%,1240px)}
 .brand img{width:36px;border-radius:10px}
 nav{gap:30px;font-size:14px}
 nav a:hover,footer a:hover{color:var(--link)}
-#lang{border:1px solid var(--edge-soft);border-radius:30px;padding:4px 13px;font-size:13px}
+#lang{min-height:32px;border:1px solid var(--edge-soft);border-radius:30px;padding:4px 13px;font-size:13px}
 #lang:hover{background:var(--wash)}
 .intro{text-align:center;padding:clamp(44px,7.5vh,86px) 20px 0;position:relative;z-index:1}
 .release-slot{height:42px;margin-top:-30px}
@@ -61,7 +61,27 @@ h1{font:600 clamp(66px,6.3vw,100px)/1.09 "Segoe UI",Arial,sans-serif;letter-spac
 h2{font-size:clamp(26px,2.65vw,42px);font-weight:500;letter-spacing:.02em;margin-top:12px}
 .tagline{color:var(--ink);font-size:clamp(26px,2.65vw,42px);font-weight:500;letter-spacing:.02em;margin:12px 0 0}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.jumps{display:flex;gap:22px}
+.jumps{display:flex;align-items:center;gap:22px}
+.explore{position:relative}
+#explore-toggle{display:flex;align-items:center;gap:3px}
+#explore-toggle svg{width:15px}
+#explore-toggle:hover,#explore-toggle[aria-expanded=true],.explore:has([aria-current]) #explore-toggle{color:var(--link)}
+#explore-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#explore-links{display:none}
+#explore-links a{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:10px}
+#explore-links a:hover,#explore-links [aria-current]{background:var(--wash)}
+#explore-links svg{color:var(--link)}
+@media(min-width:981px){
+  #explore-toggle[aria-expanded=true]+#explore-links{
+    display:block;position:absolute;right:-14px;top:calc(100% + 16px);width:186px;
+    padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade);
+  }
+}
+@media(min-width:981px) and (max-width:1150px){
+  .jumps{gap:14px}
+  nav{gap:21px}
+  .pinned nav{gap:9px}
+}
 .window{position:relative}
 p{color:var(--hero-muted);font-size:17px;margin:18px auto 32px;text-wrap:balance}
 .download{position:relative;margin:auto;width:max-content;background:var(--button);color:var(--button-ink);border-radius:40px;box-shadow:0 6px 26px #10286138;transition:transform .22s}
@@ -266,9 +286,16 @@ header.pinned::before{opacity:1}
 .pinned .quick{display:flex}
 .pinned .source{padding:7px 13px;border-radius:20px;background:var(--wash);border:1px solid var(--line)}
 /* Language and appearance sit together at every header size. */
-.appearance{position:relative;width:32px;height:32px;margin-right:-16px;flex:none}
-#theme-toggle{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;border:1px solid var(--edge-soft)}
-#theme-toggle:hover,#theme-toggle[aria-expanded=true],#theme-options button:hover{background:var(--wash)}
+.appearance{position:relative;width:54px;height:32px;margin-right:-16px;flex:none}
+#theme-toggle{
+  display:flex;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;
+  background:var(--pinned);border:1px solid var(--edge-soft);border-radius:24px;color:var(--link);
+}
+#theme-toggle svg+svg{width:15px;height:15px;color:var(--body)}
+#theme-toggle[aria-expanded=true] svg+svg{transform:rotate(180deg)}
+#theme-toggle:hover,#theme-toggle[aria-expanded=true]{background:var(--chip);border-color:var(--link)}
+#theme-options button:hover{background:var(--wash)}
+@media(min-width:981px) and (max-width:1150px){.appearance{margin-right:-10px}}
 #theme-options{
   position:absolute;top:calc(100% + 12px);right:0;min-width:170px;padding:6px;
   background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade);
@@ -290,7 +317,8 @@ header.pinned::before{opacity:1}
 :root[data-theme=light] .download{box-shadow:0 7px 20px #225cbd25}
 :root[data-theme=light] #primary small{color:#e4f3ff}
 @media(max-width:730px){
-  .appearance{margin-right:0}
+  .appearance{width:32px;margin-right:0}
+  #theme-toggle svg+svg{display:none}
   .pinned .source{font-size:0;gap:0;padding:7px}
   .pinned .quick{position:static}
   #quick-menu{top:calc(100% + 12px);width:min(300px,86vw)}
@@ -449,6 +477,11 @@ html[lang=en] [data-lang=zh],html:not([lang=en]) [data-lang=en]{display:none}
   #menu{display:grid}
   .jumps{display:none;position:absolute;top:calc(100% + 12px);right:0;flex-direction:column;gap:2px;padding:6px;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0006}
   header.open .jumps{display:flex}
+  .jumps{align-items:stretch;max-height:calc(100svh - 92px);overflow:auto}
+  #explore-toggle{display:none}
+  #explore-links{display:block;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+  #explore-links a{padding-inline:14px}
+  #explore-links svg{display:none}
   .jumps a{padding:10px 14px;border-radius:10px;font-size:15px}
   .jumps a:hover{background:var(--wash)}
   .pinned .jumps a[href="download.html"]{display:block}

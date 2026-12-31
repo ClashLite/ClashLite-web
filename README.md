@@ -12,6 +12,10 @@ download.html     下载页：全部安装包、版本通道和安装说明
 changelog.html    更新日志：全部正式版的更新内容
 guide.html        使用手册（摘要，完整版链接到 Clash-Lite 仓库的 docs/GUIDE.md）
 faq.html          常见问题
+brand.html        品牌资源、图标、壁纸与分享图
+status.html       服务可用性与最近事件
+release.html      稳定版和预览版发布检查
+404.html          支持根路径和 /ClashLite-web/ 子路径的错误页
 update.json       应用内更新清单，由发版脚本生成
 css/style.css     共用样式和主题颜色
 css/sky.css       初晴和星夜的固定壁纸及动效
@@ -28,6 +32,8 @@ js/download.js    下载页的安装包列表
 js/changelog.js   更新日志页的版本列表
 js/sky.js         首屏主题选择和系统明暗切换
 data/notes.json   GitHub 不可用时显示的历史更新日志
+data/health.json  静态检测报告，可离线回退
+scripts/          本地预览、公共服务检测与离线测试
 assets/           应用图标、山湖壁纸、桌面与 Android 演示截图
 assets/marks/     演示用的网站图标及其许可证
 ```
@@ -56,13 +62,36 @@ python3 scripts/update_manifest.py --tag v0.5.0 --dir artifacts \
 
 预览版标签（如 `v0.6.0-beta.1`）只进入预览通道，并保留当前稳定版。正式版会替换旧条目。清单为空数组 `[]` 时，应用直接使用 GitHub。
 
+## 品牌资源
+
+从顶栏「探索」进入品牌资源。图标、角色和山湖原图保存在 `assets/brand/`，晴空蓝矢量图沿用 `assets/icon.svg`。整包下载在浏览器中按需生成 ZIP，包含原始素材、项目 LICENSE 和 NOTICE。品牌说明不改变各素材原有许可。
+
+初晴、星夜和暮色壁纸原图均为 1983 × 793。浏览器按所选尺寸预览并导出 PNG，桌面和宽屏按比例放大裁切，手机在上方补足天空。2K 和 4K 是导出尺寸。暮色只在素材中提供。发布海报保留原有的 v0.6.3 标注。
+
+## 服务与发布检查
+
+两个页面共用一份报告。使用 Python 3.10 或更新版本，无需安装依赖。
+
+```sh
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+python3 -B scripts/health.py --strict
+```
+
+- `scripts/health.py` 只读访问公开端点。默认将最新报告和最近 90 天的每日统计写到 `data/health.json`。可用 `--output` 指向其他文件。加 `--strict` 后，异常和需复核项都会在写完报告后返回非零退出码。
+- 常规检测对照 GitHub 发布摘要、SHA256SUMS、线上更新清单和两种包管理器配置。对各包发起首字节请求，检查响应及文件大小。可选 `--verify-files` 会完整下载并逐个计算 SHA-256，单次流量可能超过 1 GB。两种方式都不会安装或执行下载的程序。
+- 桌面与 Android 分开选取版本，旧版 Android 迁移包单独验证。Scoop 和 Homebrew 只跟随稳定版。与同通道上一版相比，文件增长超过 25% 且增加超过 1 MiB 时提示复核。
+- 通过率按成功采样次数除以有效采样次数计算。未采样和无法判断的日期不计入。每日数据按 UTC 归档，事件起止时间是首次检测到异常和恢复的时间。超过 12 小时的报告会标为过期。
+- `.github/workflows/health.yml` 在官网仓库的 `main` 分支启用后每 6 小时执行一次，也会在 `update.json` 更新时或手动触发时运行。工作流只向独立的 `health-data` 分支写入 `health.json`，需允许 GitHub Actions 写入此分支。网站优先采用较新的报告，访问不到数据分支时显示随站报告。本机和 Actions 的历史分开统计。
+
 ## 本地预览
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -B scripts/preview.py --port 4174
 ```
 
-然后打开 <http://127.0.0.1:8000/>。下载列表和更新日志需要联网读取 GitHub；GitHub 接口限流时，下载按钮会退回到发布页链接，更新日志改用 `data/notes.json`。
+打开 <http://127.0.0.1:4174/> 或 <http://127.0.0.1:4174/ClashLite-web/>。无效路径会返回自定义 404。预览时点击服务状态页的「刷新」会在本机重新检测，同一分钟内重复请求复用结果。刷新只更新内存，不修改文件。静态官网上的「刷新」只重新读取最新报告。
+
+下载列表和更新日志需要联网读取 GitHub。GitHub 接口限流时，下载按钮会退回到发布页链接，更新日志改用 `data/notes.json`。
 
 ## 部署
 

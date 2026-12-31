@@ -1,0 +1,75 @@
+name: Website health
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    branches: [main]
+    paths: [update.json]
+  workflow_dispatch:
+    inputs:
+      verify_files:
+        type: boolean
+        description: Stream and hash every installer (over 1 GB)
+        default: false
+
+concurrency:
+  group: website-health
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ClashLite/ClashLite-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test checks
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - name: Restore sample history
+        run: |
+          remote=$(git ls-remote --heads origin refs/heads/health-data)
+          if [[ -n "$remote" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/health-data
+            git show FETCH_HEAD:health.json > "$RUNNER_TEMP/history.json"
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/health-parent"
+          fi
+      - name: Allow the live update manifest to catch up
+        if: github.event_name == 'push'
+        run: |
+          for attempt in {1..10}; do
+            if curl --silent --show-error --fail --max-time 12 \
+              "https://clashlite.github.io/ClashLite-web/update.json?check=$GITHUB_SHA-$attempt" \
+              -o "$RUNNER_TEMP/update.json" && cmp -s update.json "$RUNNER_TEMP/update.json"; then
+              break
+            fi
+            sleep 30
+          done
+      - name: Check public services and release assets
+        id: sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_FILES: ${{ inputs.verify_files }}
+        run: |
+          flags=()
+          if [[ "$VERIFY_FILES" == true ]]; then flags+=(--verify-files); fi
+          python3 -B scripts/health.py --history "$RUNNER_TEMP/history.json" --output "$RUNNER_TEMP/health.json" --strict "${flags[@]}"
+      # Publish failures as well as successes. The sampling step still reports
+      # a failed check, but the website can show what went wrong.
+      - name: Publish the report to the data-only branch
+        if: "!cancelled() && (steps.sample.outcome == 'success' || steps.sample.outcome == 'failure')"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          parent=()
+          if [[ -s "$RUNNER_TEMP/health-parent" ]]; then
+            parent=(-p "$(cat "$RUNNER_TEMP/health-parent")")
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/health.json")
+          tree=$(printf '100644 blob %s\thealth.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Record website checks")
+          git push origin "$commit:refs/heads/health-data"

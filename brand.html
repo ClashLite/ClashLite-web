@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Brand assets · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="下载 Clash Lite 图标、角色插画、主题壁纸、宣传横幅和品牌资源包。">
+  <title>品牌资源 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg?v=056">
+  <script src="js/sky.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <script defer src="js/site.js?v=9"></script>
+  <script defer src="js/hub.js"></script>
+  <script defer src="js/brand.js"></script>
+</head>
+<body class="sub" id="top" data-page="brand">
+  <div id="sky" aria-hidden="true">
+    <div class="landscape"><div class="shore"></div></div>
+    <div class="foothills"></div>
+    <div class="ripples"></div>
+  </div>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="appearance"></div>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main class="hub">
+    <div class="hub-intro">
+      <div>
+        <h1 data-en="Brand assets">品牌资源</h1>
+        <p data-en="Clash Lite icons, illustrations and wallpapers.">下载 Clash Lite 图标、角色插画和山湖壁纸。</p>
+      </div>
+      <button class="hub-button primary" id="get-kit" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        <span data-en="Download kit">打包下载</span>
+      </button>
+    </div>
+    <section class="asset-grid" id="identity" aria-label="图标与插画 / Icons and illustrations"></section>
+    <section id="landscapes">
+      <div class="hub-heading">
+        <h2 data-en="Mountain lake">山湖系列</h2>
+        <div class="segments" role="group" aria-label="素材类型 / Artwork">
+          <button aria-pressed="true" data-kind="wallpaper" data-en="Wallpapers">壁纸</button>
+          <button aria-pressed="false" data-kind="banner" data-en="Banners">横幅</button>
+        </div>
+      </div>
+      <div class="asset-grid" id="scenery"></div>
+    </section>
+    <section id="brand-guide">
+      <h2 data-en="Press kit &amp; guidelines">宣传素材与使用说明</h2>
+      <div class="brand-notes hub-panel">
+        <button class="poster" id="open-poster" aria-haspopup="dialog">
+          <img src="assets/brand/release-0.6.3.png" width="2400" height="1260" loading="lazy" alt="Clash Lite v0.6.3">
+          <span data-en="Release poster · Social preview">发布海报 · 社交分享图</span>
+        </button>
+        <div class="guide-notes">
+          <h3 data-en="Brand colors">品牌标准色</h3>
+          <div id="swatches"></div>
+          <h3 data-en="Using these assets">使用素材</h3>
+          <p data-en="Keep the logo’s original proportions and colors. Credit Clash Lite and avoid implying official endorsement.">保留图标的原始比例与配色，标明来源为 Clash Lite，请勿暗示官方背书。</p>
+          <p data-en="Review the project license and notices before redistributing assets. Contact the maintainers about commercial use.">转载前请查看项目许可与版权声明。商业使用请先联系维护者。</p>
+          <div class="guide-refs">
+            <a href="https://github.com/ClashLite/ClashLite-web/blob/main/LICENSE" data-en="License">项目许可</a>
+            <a href="https://github.com/ClashLite/ClashLite-web/blob/main/NOTICE" data-en="Copyright notice">版权声明</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <noscript><a href="assets/icon.svg" download>Clash Lite SVG</a> · <a href="assets/brand/lake-day.png" download>初晴</a> · <a href="assets/brand/lake-night.png" download>星夜</a></noscript>
+  </main>
+  <dialog id="asset-view" aria-labelledby="asset-title">
+    <div class="hub-heading">
+      <h2 id="asset-title"></h2>
+      <button class="icon-action" id="dismiss" aria-label="关闭 / Close" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <div id="asset-body"></div>
+    <div role="status" class="asset-message"></div>
+  </dialog>
+  <footer>
+    <a href="./" data-en="Home">首页</a>
+    <a href="download.html" data-en="Download">下载</a>
+    <a href="status.html" data-en="Service status">服务状态</a>
+    <a href="release.html" data-en="Release checks">发布检查</a>
+    <a href="https://github.com/ClashLite/Clash-Lite/issues" data-en="Report an issue">问题反馈</a>
+  </footer>
+</body>
+</html>

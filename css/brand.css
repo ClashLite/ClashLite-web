@@ -1,0 +1,97 @@
+.asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+.asset-card{width:100%;padding:0;overflow:hidden;text-align:left;isolation:isolate}
+.asset-card:hover{border-color:var(--edge-soft)}
+.asset-card:hover .icon-action{background:var(--chip);color:var(--link)}
+.asset-art,.asset-stage{display:grid;place-items:center}
+.asset-art{aspect-ratio:1.87;overflow:hidden;position:relative}
+.asset-art img{position:absolute;display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.asset-art.logo-art img{width:40%;height:76%;object-fit:contain;filter:drop-shadow(0 8px 8px #13365f1a)}
+.asset-art.cat-art img{width:60%;height:99%;object-fit:contain}
+.sky-blue{background:radial-gradient(ellipse farthest-corner at 45% 35%,#edfaff,#b9deff)}
+.sky-coral{background:linear-gradient(108deg,#fff1e4,#ffc5b9)}
+.sky-cat{background:linear-gradient(135deg,#def5ff,#c2d9ff)}
+[data-theme=dark] .sky-blue{background:radial-gradient(ellipse at 50% 52%,#255ca6,#092757)}
+[data-theme=dark] .sky-coral{background:radial-gradient(ellipse at 50% 52%,#963b52,#372143)}
+[data-theme=dark] .sky-cat{background:radial-gradient(ellipse at 55% 42%,#395fa8,#152b58)}
+.asset-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px 17px}
+.asset-caption strong,.asset-caption small{display:block}
+.asset-caption strong{font-size:17px;font-weight:650}
+.asset-caption small{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+#landscapes,#brand-guide{margin-top:clamp(32px,4.8vh,52px)}
+#scenery .asset-art{aspect-ratio:2.5}
+#scenery .asset-art img{object-fit:contain}
+#scenery[data-kind=banner] .asset-art{aspect-ratio:1704/502}
+#scenery .asset-caption{padding-block:13px}
+#scenery .asset-caption small{font-size:12px}
+#scenery .asset-caption strong{font-size:16px}
+.brand-notes{margin-top:18px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(22px,3vw,44px);padding:clamp(18px,2.2vw,32px);align-items:center}
+.poster img{display:block;width:100%;height:auto;border-radius:12px}
+.poster{font-size:14px;color:var(--link);text-align:left}
+.poster span{display:block;margin-top:9px}
+.poster:hover span,.guide-refs a:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-notes{color:var(--body);font-size:14px;line-height:1.7}
+.guide-notes h3{color:var(--ink);margin-bottom:7px}
+.guide-notes p+p{margin-top:4px}
+.guide-refs{display:flex;gap:18px;margin-top:12px;font-weight:550;color:var(--link)}
+#swatches{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 22px}
+#swatches button{display:flex;align-items:center;padding:4px 7px;border-radius:8px;font-size:12px;gap:6px;border:1px solid var(--line)}
+#swatches button:hover{background:var(--soft)}
+#swatches i{width:16px;height:16px;background:var(--color);border-radius:50%}
+#asset-view{
+  color:var(--ink);background:var(--surface);width:min(770px,94%);max-width:94%;overflow:auto;
+  max-height:90svh;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shade);padding:clamp(16px,3vw,28px);
+  scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent;
+}
+#asset-view::backdrop{background:#020d2bad}
+[data-theme=light] #asset-view::backdrop{background:#0b2a556b}
+#asset-view .icon-action{border:0;background:var(--wash)}
+#asset-view .icon-action:hover{background:var(--chip)}
+#asset-body .hub-actions{margin-top:20px;justify-content:flex-end}
+.asset-stage{background:var(--sheet);border-radius:15px;overflow:hidden}
+.asset-stage :is(img,canvas){display:block;object-fit:contain;max-height:48svh;width:100%;height:auto}
+.asset-stage.is-logo img{width:min(46%,230px);padding:30px 0}
+.asset-poses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.asset-poses a{display:block;text-align:center;padding:8px 10px 12px;background:var(--soft);border-radius:14px;font-size:14px}
+.asset-poses a:hover{color:var(--link);background:var(--chip)}
+.asset-poses img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block}
+.asset-poses svg{vertical-align:middle;margin-left:6px;width:16px;height:16px}
+.formats{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 10px}
+.formats button{background:var(--sheet);color:var(--body);padding:9px 12px;line-height:1.4;border-radius:12px;border:1px solid var(--line);font-size:14px;flex:1 0 auto}
+.formats small{font-size:12px;display:block;color:var(--muted);margin-top:2px}
+.formats button:is(:hover,[aria-pressed=true]){background:var(--chip);color:var(--link);border-color:var(--link)}
+#asset-body p,.asset-message:not(:empty){font-size:14px;color:var(--muted);margin-top:12px}
+.asset-message:not(:empty){color:var(--link)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .asset-card:hover .logo-art img{transform:scale(1.045)}
+  .asset-card:hover .cat-art img{transform:translateY(-3%) rotate(-3deg)}
+}
+@media(max-width:940px){
+  .asset-caption{padding:12px 14px}
+  .asset-caption small{font-size:12px}
+  .asset-caption .icon-action{width:32px;min-height:32px}
+}
+@media(max-width:730px){
+  .asset-grid{grid-template-columns:1fr 1fr}
+  #identity .asset-card:last-child{grid-column:span 2;display:flex;align-items:stretch}
+  #identity .asset-card:last-child .asset-art{width:34%;min-height:94px}
+  #identity .asset-card:last-child .asset-caption{flex:1}
+  .asset-caption{padding:12px}
+  .asset-caption strong{font-size:15px}
+  .asset-caption small{margin-top:2px}
+  #identity .asset-card:not(:last-child) .icon-action{display:none}
+  #identity .logo-art{aspect-ratio:1.55}
+  #identity .logo-art img{width:48%}
+  .asset-art.cat-art img{width:90%}
+  #scenery{grid-template-columns:1fr}
+  #scenery .asset-caption{padding:12px 16px}
+  .brand-notes{grid-template-columns:1fr}
+  .asset-poses{grid-template-columns:1fr 1fr}
+  #asset-body .hub-button{font-size:13px}
+}
+@media(max-width:375px){
+  #landscapes .hub-heading{flex-wrap:wrap}
+  .asset-grid{gap:10px}
+  .asset-caption{padding:10px}
+  #asset-body .hub-actions{justify-content:stretch}
+  #asset-body .hub-button{flex:auto}
+}
