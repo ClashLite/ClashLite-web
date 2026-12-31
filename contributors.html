@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Contributors · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="认识参与 Clash Lite 客户端、官网、分流规则、社区和软件源维护的贡献者。">
+  <title>贡献者 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg?v=056">
+  <script src="js/sky.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/community.css">
+  <script defer src="js/site.js?v=11"></script>
+  <script defer src="js/hub.js?v=2"></script>
+  <script defer src="js/community.js"></script>
+</head>
+<body class="sub" id="top" data-page="contributors">
+  <div id="sky" aria-hidden="true">
+    <div class="landscape"><div class="shore"></div></div>
+    <div class="foothills"></div>
+    <div class="ripples"></div>
+  </div>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="appearance"></div>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main class="hub community-page">
+    <div class="hub-intro">
+      <div>
+        <h1 data-en="Contributors">贡献者</h1>
+        <p data-en="Thank you to everyone who writes code, improves the docs, tests builds and answers questions.">感谢每一位写代码、补文档、参与测试和耐心答疑的伙伴。</p>
+      </div>
+      <a class="hub-button" href="https://github.com/ClashLite/.github/blob/main/CONTRIBUTING.md" data-glyph="external"><span data-en="Contribution guide">共创指南</span></a>
+    </div>
+    <section aria-labelledby="people-title">
+      <div class="hub-heading people-heading">
+        <h2 id="people-title"><span data-en="Code contributors">代码贡献者</span> <span class="result-count" id="person-count"></span></h2>
+        <label>
+          <span class="sr" data-en="Filter by repository">筛选仓库</span>
+          <select id="repo-filter"></select>
+        </label>
+      </div>
+      <div id="people" aria-live="polite" aria-busy="true"></div>
+      <div class="people-info">
+        <p data-en="Public commits across six Clash Lite repositories, grouped by GitHub account. Bot accounts and upstream forks are excluded.">汇总六个 Clash Lite 仓库的公开提交，按 GitHub 账号去重，排除机器人和上游分叉仓库。</p>
+        <span id="updated"></span>
+      </div>
+    </section>
+    <section class="hub-panel other-ways" aria-labelledby="help-title">
+      <div>
+        <h2 id="help-title" data-en="More ways to help">一起参与</h2>
+        <p data-en="An answer, a reproducible bug or a quick test can make the next version better.">解答一个问题，复现一次故障，或试用新版本，都能帮到大家。</p>
+        <div class="hub-actions">
+          <a class="hub-button primary" href="https://github.com/ClashLite/Clash-Lite/discussions/categories/q-a" data-glyph="external"><span data-en="Help with Q&amp;A">参与问答</span></a>
+          <a class="hub-button" href="https://github.com/ClashLite/Clash-Lite/issues/new/choose" data-glyph="external"><span data-en="Report an issue">反馈问题</span></a>
+          <a class="hub-button" href="labs.html" data-glyph="arrow"><span data-en="Try a build">体验预览版</span></a>
+        </div>
+      </div>
+      <img src="assets/brand/laptop.png" width="170" height="170" alt="" decoding="async">
+    </section>
+    <noscript><a href="https://github.com/ClashLite">前往 GitHub 社区 / Visit the GitHub community</a></noscript>
+  </main>
+  <footer>
+    <a href="./" data-en="Home">首页</a>
+    <a href="roadmap.html" data-en="Roadmap">开发路线图</a>
+    <a href="https://github.com/orgs/ClashLite/discussions" data-en="Discussions">讨论区</a>
+    <a href="https://github.com/ClashLite/.github/blob/main/CODE_OF_CONDUCT.md" data-en="Code of conduct">行为准则</a>
+    <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
+  </footer>
+</body>
+</html>

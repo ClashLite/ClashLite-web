@@ -18,6 +18,8 @@ release.html      稳定版和预览版发布检查
 benchmark.html    性能实验室，展示各平台采样、启动耗时和包体积
 rules.html        规则中心，查询分流规则并导出 YAML 片段
 labs.html         实验中心，提供体验包、反馈入口和实测记录
+roadmap.html      开发路线图，按阶段、模块和已标注的平台筛选
+contributors.html 按仓库查看公开贡献者
 404.html          支持根路径和 /ClashLite-web/ 子路径的错误页
 update.json       应用内更新清单，由发版脚本生成
 css/style.css     共用样式和主题颜色
@@ -39,6 +41,7 @@ data/health.json  静态检测报告，可离线回退
 data/benchmarks.json  桌面和 Android 内存样本、Windows 启动记录
 data/rules.json       两个经过校验的规则版本
 data/experiments.json 正式版附件体积和 CPUI 体验包信息
+data/community.json   公开项目条目和贡献者快照
 scripts/          本地预览、公共服务检测与离线测试
 assets/           应用图标、山湖壁纸、桌面与 Android 演示截图
 assets/marks/     演示用的网站图标及其许可证
@@ -53,6 +56,14 @@ assets/marks/     演示用的网站图标及其许可证
 各页面的顶栏保持一致，首页页脚另有手册和日志入口。短文案用 `data-en` 属性保存英文；整段文字写成两份，分别带 `data-lang="zh"` 和 `data-lang="en"`，由样式按当前语言显示。语言选择保存在浏览器本地，切换页面后保持不变。
 
 官网默认跟随系统明暗模式，也可以从顶栏选择“初晴”或“星夜”。选择保存在浏览器本地的 `clashlite-theme`。桌面演示的“系统”选项跟随官网主题。开启系统的“减少动态效果”后，壁纸保持静止。
+
+## 社区数据
+
+在网站根目录运行 `python -B scripts/community.py` 可重新生成社区快照。脚本只请求 GitHub 公开接口，数据完整取回后才替换本地文件。无需登录或提供令牌。
+
+路线图先显示快照，点击「刷新」后再读取[公开开发看板](https://github.com/orgs/ClashLite/projects/1)。同步失败时保留上次可用的数据。网页只展示组织下可公开访问的 Issue 和 PR，不展示草稿和归档项。未填写平台的条目保留在全部事项中。项目反馈标题沿用提交者的原文。
+
+贡献者来自客户端、官网、规则、Scoop、Homebrew 和组织社区仓库的 GitHub 公开贡献者列表。按账号 ID 去重，排除机器人、旧 Android 迁移仓库和上游分叉仓库。提交次数反映 GitHub 返回的公开统计，不涵盖所有测试、建议和答疑。
 
 ## 更新清单
 

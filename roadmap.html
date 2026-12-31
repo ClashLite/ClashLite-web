@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="Development roadmap · Clash Lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="查看 Clash Lite 社区建议、开发阶段、测试进展和已发布事项。">
+  <title>开发路线图 · Clash Lite</title>
+  <link rel="icon" href="assets/icon.svg?v=056">
+  <script src="js/sky.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/community.css">
+  <script defer src="js/site.js?v=11"></script>
+  <script defer src="js/hub.js?v=2"></script>
+  <script defer src="js/community.js"></script>
+</head>
+<body class="sub" id="top" data-page="roadmap">
+  <div id="sky" aria-hidden="true">
+    <div class="landscape"><div class="shore"></div></div>
+    <div class="foothills"></div>
+    <div class="ripples"></div>
+  </div>
+  <header id="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg?v=056" alt="">Clash Lite</a>
+    <nav>
+      <div class="jumps" id="pages">
+        <a href="download.html" data-en="Download">下载</a>
+        <a href="changelog.html" data-en="Changelog">更新日志</a>
+        <a href="guide.html" data-en="Guide">使用手册</a>
+        <a href="faq.html" data-en="FAQ">常见问题</a>
+      </div>
+      <a class="source" href="https://github.com/ClashLite/Clash-Lite"><img src="assets/marks/github.svg" alt="">GitHub</a>
+      <div class="quick">
+        <a href="download.html" data-en="Download">下载</a>
+        <button aria-label="选择平台 / Select platform" aria-expanded="false" aria-controls="quick-menu"><svg width="17" height="17" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div id="quick-menu" hidden></div>
+      </div>
+      <button id="menu" aria-label="页面 / Pages" aria-expanded="false" aria-controls="pages"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="appearance"></div>
+      <button id="lang" lang="en">EN</button>
+    </nav>
+  </header>
+  <main class="hub community-page">
+    <div class="hub-intro">
+      <div>
+        <h1 data-en="Development roadmap">开发路线图</h1>
+        <p data-en="Follow community requests from the first suggestion to a public release.">从社区建议到正式发布，查看每项改进的进度。</p>
+      </div>
+      <a class="hub-button" href="https://github.com/orgs/ClashLite/projects/1" data-glyph="external"><span data-en="GitHub project">GitHub 看板</span></a>
+    </div>
+    <div class="road-layout">
+      <div class="road-main">
+        <section class="hub-panel progress-panel" aria-labelledby="progress-title">
+          <div class="hub-heading">
+            <h2 id="progress-title" data-en="Project stages">开发阶段</h2>
+            <button class="reset-stages" id="reset-stages" hidden data-en="Show all">查看全部</button>
+          </div>
+          <div id="stages" role="group" aria-labelledby="progress-title"></div>
+        </section>
+        <section class="hub-panel issues-panel" aria-labelledby="issues-title">
+          <div class="hub-heading">
+            <h2 id="issues-title"><span id="stage-name" data-en="All items">全部事项</span> <span class="result-count" id="item-count"></span></h2>
+            <div class="select-group">
+              <label>
+                <span class="sr" data-en="Filter by area">筛选模块</span>
+                <select id="module-filter"></select>
+              </label>
+              <label id="platform-label" hidden>
+                <span class="sr" data-en="Filter by platform">筛选平台</span>
+                <select id="platform-filter"></select>
+              </label>
+            </div>
+          </div>
+          <div id="issue-list" aria-live="polite" aria-busy="true"></div>
+          <div class="data-source">
+            <span id="updated"></span>
+            <button class="refresh-board" type="button" id="refresh" data-glyph="update" disabled><span data-en="Refresh">刷新</span></button>
+          </div>
+        </section>
+      </div>
+      <section class="hub-panel join-discussion" aria-labelledby="invite-title">
+        <div class="invite">
+          <img src="assets/brand/hello.png" width="100" height="100" alt="" decoding="async">
+          <h2 id="invite-title" data-en="Have an idea?">有新想法？</h2>
+          <p data-en="Tell us what you want to do and where you get stuck.">说说你的使用场景和遇到的困难。</p>
+          <a class="hub-button primary" href="https://github.com/orgs/ClashLite/discussions/new?category=ideas" data-glyph="external"><span data-en="Share an idea">提出建议</span></a>
+        </div>
+        <div class="join-links">
+          <a href="https://github.com/orgs/ClashLite/discussions" data-glyph="chat"><span data-en="Community discussions">社区讨论</span></a>
+          <a href="https://github.com/ClashLite/Clash-Lite/issues/new?template=bug.yml" data-glyph="bug"><span data-en="Report a bug">反馈问题</span></a>
+          <a href="labs.html" data-glyph="lab"><span data-en="Try early builds">体验实验版本</span></a>
+          <a href="changelog.html" data-glyph="releases"><span data-en="Release notes">查看更新日志</span></a>
+        </div>
+      </section>
+    </div>
+    <p class="community-note" data-en="Stages are maintained on GitHub. Items on this board do not have guaranteed release dates.">阶段由维护者在 GitHub 上更新。进入看板的事项暂不承诺发布日期。</p>
+    <noscript><a href="https://github.com/ClashLite">前往 GitHub 社区 / Visit the GitHub community</a></noscript>
+  </main>
+  <footer>
+    <a href="./" data-en="Home">首页</a>
+    <a href="contributors.html" data-en="Contributors">贡献者</a>
+    <a href="https://github.com/orgs/ClashLite/discussions" data-en="Discussions">讨论区</a>
+    <a href="https://github.com/ClashLite/.github/blob/main/CODE_OF_CONDUCT.md" data-en="Code of conduct">行为准则</a>
+    <a href="https://t.me/+aDylVteIMMJhZGU1">Telegram ↗</a>
+  </footer>
+</body>
+</html>

@@ -20,8 +20,6 @@ let en = false
 try { en = localStorage.getItem('clashlite-lang') === 'en' } catch {}
 const t = (zh, english) => en ? english : zh
 // Keep all destinations directly visible in the narrow page menu.
-const explore = document.createElement('div')
-explore.className = 'explore'
 const chevronDown = 'm6 9 6 6 6-6'
 const destinations = [
   ['benchmark','性能实验室','Benchmarks','M3 3v17h18 M7 15l4-6 4 3 6-8'],
@@ -31,15 +29,42 @@ const destinations = [
   ['status','服务状态','Service status','M2 12h5l3-9 4 18 3-9h5'],
   ['release','发布检查','Release checks','M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 11.5l2.5 2.5 5-5']
 ]
-explore.innerHTML = `
-  <button id="explore-toggle" type="button" aria-expanded="false" aria-controls="explore-links">
-    <span data-en="Explore">探索</span>${themeIcon(chevronDown)}
-  </button>
-  <div id="explore-links">${destinations.map(([slug,name,english,path]) =>
-    `<a href="${slug}.html"${document.body.dataset.page === slug ? ' aria-current="page"' : ''}>
-      ${themeIcon(path)}<span data-en="${english}">${name}</span></a>`).join('')}
-  </div>`
-$('#pages').append(explore)
+const communityLinks = [
+  ['roadmap','开发路线图','Roadmap','M4 3v18M4 4h10l1 3h6l-3 5 3 5h-8l-1-3H4'],
+  ['contributors','贡献者','Contributors','M15 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a3.5 3.5 0 0 1 0 7 M18 14q4 1 4 6'],
+  ['https://github.com/orgs/ClashLite/discussions','讨论区','Discussions','M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2M7 9h10M7 13h5'],
+  [repo+'/issues/new/choose','反馈问题','Report an issue','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6M12 17v.1'],
+  ['https://t.me/+aDylVteIMMJhZGU1','Telegram','Telegram','m3 10 18-7-4 18-6-6-3 3v-5l8-6-9 6z']
+]
+function addNavGroup(id,zh,english,links) {
+  const group = document.createElement('div')
+  group.className = 'nav-group'
+  group.innerHTML = `
+    <button id="${id}-toggle" type="button" aria-expanded="false" aria-controls="${id}-links">
+      <span data-en="${english}">${zh}</span>${themeIcon(chevronDown)}
+    </button>
+    <div class="nav-links" id="${id}-links">${links.map(([slug,name,label,path]) => {
+      const external = slug.startsWith('https://')
+      const current = document.body.dataset.page === slug
+      return `<a href="${external ? slug : slug+'.html'}"${current ? ' aria-current="page"' : ''}>
+        ${themeIcon(path)}<span data-en="${label}">${name}</span>${external ? themeIcon('M6 18 18 6M7 6h11v11') : ''}</a>`
+    }).join('')}</div>`
+  $('#pages').append(group)
+  const button = group.querySelector('button')
+  button.onclick = () => {
+    const opening = button.getAttribute('aria-expanded') !== 'true'
+    closeNavGroups()
+    button.setAttribute('aria-expanded',opening)
+  }
+  return button
+}
+const navGroups = [
+  addNavGroup('explore','探索','Explore',destinations),
+  addNavGroup('community','社区','Community',communityLinks)
+]
+function closeNavGroups() {
+  for (const button of navGroups) button.setAttribute('aria-expanded','false')
+}
 const text = [...document.querySelectorAll('[data-en]')].map(el => [el,el.textContent])
 const title = [document.title, document.documentElement.dataset.titleEn || document.title]
 // Page scripts register re-render callbacks here.
@@ -126,16 +151,14 @@ const topbar = $('#topbar')
 const quick = $('.quick button')
 const quickMenu = $('#quick-menu')
 const pageMenu = $('#menu')
-const exploreButton = $('#explore-toggle')
-function showExplore(open) {
-  exploreButton.setAttribute('aria-expanded',open)
-}
-exploreButton.onclick = () => showExplore(exploreButton.getAttribute('aria-expanded') !== 'true')
-document.addEventListener('focusin', e => {
-  if (!explore.contains(e.target)) showExplore(false)
+document.addEventListener('focusin',e => {
+  for (const button of navGroups) {
+    if (!button.parentElement.contains(e.target)) button.setAttribute('aria-expanded','false')
+  }
+  if (!topbar.contains(e.target)) showPages(false)
 })
 matchMedia('(max-width:980px)').addEventListener('change', () => {
-  showExplore(false)
+  closeNavGroups()
   showPages(false)
 })
 function platformLink([,, id, name, , , label]) {
@@ -162,16 +185,22 @@ function showPages(open) {
   pageMenu.setAttribute('aria-expanded',open)
 }
 quick.onclick = () => showQuick(quickMenu.hidden)
-pageMenu.onclick = () => showPages(!topbar.classList.contains('open'))
+pageMenu.onclick = event => {
+  const open = !topbar.classList.contains('open')
+  showPages(open)
+  // The links precede the mobile trigger in document order.
+  if (open && event.detail === 0) $('#pages a').focus({preventScroll:true})
+}
 document.addEventListener('click', e => {
-  if (!exploreButton.contains(e.target)) showExplore(false)
+  if (!e.target.closest('.nav-group > button')) closeNavGroups()
   if (!appearance.contains(e.target)) showAppearance(false)
   if (!quick.contains(e.target)) showQuick(false)
   if (!pageMenu.contains(e.target)) showPages(false)
 })
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return
-  if (exploreButton.getAttribute('aria-expanded') === 'true') { showExplore(false); exploreButton.focus() }
+  const group = navGroups.find(button => button.getAttribute('aria-expanded') === 'true')
+  if (group) { closeNavGroups(); group.focus() }
   if (!themeOptions.hidden) { showAppearance(false); themeToggle.focus() }
   if (!quickMenu.hidden) { showQuick(false); quick.focus() }
   if (topbar.classList.contains('open')) { showPages(false); pageMenu.focus() }
