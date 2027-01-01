@@ -519,6 +519,23 @@
   },
   {
     "platform": "android",
+    "version": "0.7.0-alpha.2",
+    "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.7.0-alpha.2/ClashLite-0.7.0-alpha.2-android-arm64-v8a.apk",
+    "sha256": "36296e5410f99f337467b79d6ebfee6426a4d259bfab00a24690970aae70274d",
+    "size": 29127673,
+    "abis": [
+      "arm64-v8a"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ],
+    "notes": "1. **液态玻璃**：可在「设置 → 常规 → 外观」切换组件风格。低系统版本或内存紧张时，开启前会提示可能的限制。\n2. **连接状态**：返回首页时复用现有 VPN 状态，减少闪烁和重复接管。\n3. **节点与测速**：未连接时也能预选节点并手动测速。连接后自动补测当前出口的延迟。\n4. **订阅与更新**：下载时转圈与百分比同行显示，完成后原位收窄。提示可左右滑动关闭。\n5. **性能与布局**：降低大订阅列表的内存占用，改进后台资源释放、平板布局和悬浮导航。"
+  },
+  {
+    "platform": "android",
     "version": "0.6.3",
     "url": "https://github.com/ClashLite/Clash-Lite/releases/download/v0.6.3/ClashLite-0.6.3-android-arm64-v8a.apk",
     "sha256": "e38c0914cbbc87f9d32191efd9b5c5f8c2a8097b6ac91314a66d527106595fe0",
