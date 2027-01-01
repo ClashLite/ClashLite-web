@@ -126,7 +126,7 @@ jobs:
           python scripts/publish_content.py prepare --folder "$RUNNER_TEMP/candidate"
           python -m unittest discover -s scripts -p 'test_*.py'
           node --test scripts/test_*.js
-      - name: Push verified files, request Pages and compare live bytes
+      - name: Push verified files, confirm Pages and compare live bytes
         env:
           GH_TOKEN: ${{ github.token }}
           CHANGED: ${{ needs.collect.outputs.changed }}

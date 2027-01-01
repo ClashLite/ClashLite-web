@@ -269,15 +269,27 @@ class SyncTests(unittest.TestCase):
         stale = dict(commit="b"*40, status="built")
         ok = dict(commit=rev, status="built")
         paths = {"data/community.json": b"sample"}
-        api = Mock(side_effect=[{}, stale, dict(ok, status="building"), ok, ok])
+        api = Mock(side_effect=[stale, dict(ok, status="building"), ok, ok])
         check = Mock(side_effect=[False, True])
         with redirect_stdout(io.StringIO()):
             publish.deploy(rev, paths, api, check, lambda _: None, attempts=4)
-        self.assertEqual(api.call_args_list[0].args, ("POST", ""))
+        self.assertTrue(all(call.args == ("GET", "/latest") for call in api.call_args_list))
         self.assertEqual(check.call_count, 2)
         for state in (stale, ok, dict(ok, status="errored")):
             with self.assertRaises(RuntimeError):
                 publish.deploy(rev, paths, Mock(return_value=state), Mock(return_value=False), Mock(), attempts=2)
+
+    def test_missing_pages_build_requests_one_then_verifies(self):
+        rev = "a"*40
+        good = dict(commit=rev, status="built")
+        paths = {"data/benchmarks.json": b"updated"}
+        for state, retry in ((dict(commit="b"*40, status="built"), False), (good, True)):
+            api = Mock(side_effect=[state] * 4 + [{}, good])
+            verify = Mock(return_value=True)
+            with redirect_stdout(io.StringIO()):
+                publish.deploy(rev, paths, api, verify, Mock(), attempts=2, retry=retry)
+            self.assertEqual(sum(call.args == ("POST", "") for call in api.call_args_list), 1)
+            verify.assert_called_once_with("data/benchmarks.json", b"updated", rev)
 
     def test_dropped_http_content_and_overlapping_names(self):
         with patch.object(publish, "urlopen") as get:

@@ -93,24 +93,35 @@ def live(name, data, commit):
         return f.status == 200 and f.read(len(data) + 1) == data
 
 
-def deploy(commit, data, api=api, verify=live, pause=time.sleep, attempts=32):
-    # A GITHUB_TOKEN push to a branch source does not by itself start Pages.
-    try:
-        api("POST", "")
-    except subprocess.CalledProcessError:
-        # A deployment may already be pending. Never accept a stale latest build.
-        print("Checking for an existing Pages build", flush=True)
+def deploy(commit, data, api=api, verify=live, pause=time.sleep, attempts=32, *, retry=False):
+    # Branch Pages can be queued immediately on push. Give it a short window
+    # before asking for a build, otherwise two deployments cancel one another.
+    def latest():
+        try:
+            build = api("GET", "/latest")
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            return {}
+        return build if build.get("commit") == commit else {}
+
+    for attempt in range(4):
+        if attempt:
+            pause(4)
+        current = latest().get("status")
+        if current in ("queued", "pending", "waiting", "building") or (current == "built" and not retry):
+            print("Reusing Pages build", commit, flush=True)
+            break
+    else:
+        try:
+            api("POST", "")
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            # A build can be queued between the last status check and the POST.
+            print("Checking for an existing Pages build", flush=True)
     pending = dict(data)
     for attempt in range(attempts):
         if attempt:
             pause(10)
-        try:
-            build = api("GET", "/latest")
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
-            continue
-        if build.get("commit") != commit:
-            continue
-        if build.get("status") == "errored":
+        build = latest()
+        if build.get("status") == "errored" and attempt > 1:
             raise RuntimeError("Pages build failed")
         if build.get("status") != "built":
             continue
@@ -141,7 +152,7 @@ def recover(expected):
             live(name, raw, expected) for name, raw in data.items()):
         print("Live files already match. No rebuild needed.")
         return
-    deploy(expected, data)
+    deploy(expected, data, retry=True)
 
 
 def main():

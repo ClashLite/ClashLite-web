@@ -83,7 +83,7 @@ assets/marks/     演示用的网站图标及其许可证
 
 采集任务只读。单项异常保留原快照，其他有效数据可以继续发布。生成文件通过检查后再交给发布任务，白名单只有 `data/{community,benchmarks,rules,experiments,previews}.json` 和 `assets/{home,android}-{zh,en}-{light,dark}.webp`。检查源提交、重新拉取、逐项验证、运行回归测试，再进行普通快进推送。上游有新提交就停止并重新运行，不覆盖他人的修改。重复运行不会因为时间戳或工作流状态变化而新增提交。
 
-发布任务只在官网 main 使用内置 `GITHUB_TOKEN` 的 `contents: write` 和 `pages: write` 权限，无需另设 PAT。沿用 main 根目录分支部署。自动提交后通过 [Pages 构建接口](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build) 发起部署，确认构建成功、提交号一致，并逐字节核对线上改动文件。若部署后检查失败，可在当前 main 重跑，内容未变化时会复核上次自动提交，无需制造空提交。部分来源不可用时查看末尾报告，修复来源后单独重试。任务不会修改客户端版本、仓库设置或发起客户端发布。
+发布任务只在官网 main 使用内置 `GITHUB_TOKEN` 的 `contents: write` 和 `pages: write` 权限，无需另设 PAT。沿用 main 根目录分支部署。自动提交后先复用同一提交的 Pages 构建。等待 12 秒仍未发现构建时，通过 [Pages 构建接口](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build) 补发一次部署请求。确认构建成功、提交号一致，并逐字节核对线上改动文件。若部署后检查失败，可在当前 main 重跑，内容未变化时会复核上次自动提交，无需制造空提交。部分来源不可用时查看末尾报告，修复来源后单独重试。任务不会修改客户端版本、仓库设置或发起客户端发布。
 
 ### 本地试运行与验证
 
