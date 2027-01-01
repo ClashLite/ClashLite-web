@@ -50,7 +50,7 @@ assets/marks/     演示用的网站图标及其许可证
 
 ## 下载列表
 
-`js/site.js` 读取 Clash-Lite 最新正式版的发布文件。桌面下载默认选择正式版，Android 按可用的正式 APK 独立判断。CPUI 体验包从实验中心单独获取。安装包按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 版本。新增系统、架构或格式时，同步修改 `js/site.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
+`js/site.js` 读取 Clash-Lite 最新正式版的发布文件。桌面下载默认选择正式版，Android 按可用的正式 APK 独立判断。正式发布面向 Android 9 及以上的 ARM64 设备。发布检查只要求 ARM64，历史版本如有其他 ABI 则逐个复核。CPUI 体验包从实验中心单独获取。安装包按文件名 `ClashLite-{版本}-{系统}-{架构}` 匹配 Windows、macOS、Linux 的 x64 与 ARM64 版本。新增系统、架构或格式时，同步修改 `js/site.js` 里的 `platforms` 和 `index.html` 里的下载菜单。
 
 ## 页面与文案
 
@@ -123,7 +123,7 @@ python3 scripts/update_manifest.py --tag v0.5.0 --dir artifacts \
   --merge ../ClashLite-web/update.json --output ../ClashLite-web/update.json
 ```
 
-预览版标签（如 `v0.6.0-beta.1`）只进入预览通道，并保留当前稳定版。正式版会替换旧条目。清单为空数组 `[]` 时，应用直接使用 GitHub。
+预览版标签（如 `v0.6.0-beta.1`）只进入预览通道，并保留当前稳定版。正式修复版（如 `v0.6.3-fix`）与普通正式版都进入稳定通道，替换旧稳定版并保留更高版本的预览包。清单为空数组 `[]` 时，应用直接使用 GitHub。
 
 ## 资源
 

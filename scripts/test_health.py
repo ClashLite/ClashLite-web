@@ -42,7 +42,7 @@ def fixture(platform="windows", tag="v1.2.3"):
 
 class Releases(unittest.TestCase):
     def test_platforms_and_channel_order(self):
-        for name, amount in [("windows", 4), ("macos", 2), ("linux", 10), ("android", 3)]:
+        for name, amount in [("windows", 4), ("macos", 2), ("linux", 10), ("android", 1)]:
             release, rows, probes = fixture(name)
             checked = check_platform(name, [release], rows, probes)
             self.assertEqual((len(checked["files"]), checked["issues"]), (amount, []))
@@ -57,6 +57,17 @@ class Releases(unittest.TestCase):
         mobile, _, _ = fixture("android", "v1.2.2")
         self.assertEqual(select([mobile, desktop], False)[1], [mobile])
         self.assertEqual(len(list(expected("v1.2.3", "android", {"SHA256SUMS-android.txt"}))), 1)
+
+    def test_arm64_only_with_shared_or_separate_checksums_and_legacy_splits(self):
+        tag = "v1.2.3-fix"
+        for names in (set(), {"SHA256SUMS.txt"}, {"SHA256SUMS-android.txt"}):
+            self.assertEqual([a for a, _, _ in expected(tag, "android", names)], ["arm64-v8a"])
+        names = {"ClashLite-1.2.3-fix-android-x86_64.apk"}
+        self.assertEqual([a for a, _, _ in expected(tag, "android", names)], ["arm64-v8a", "x86_64"])
+        release, rows, probes = fixture("android", tag)
+        self.assertEqual(check_platform("android", [release], rows, probes)["status"], "ok")
+        release["assets"].pop(0)
+        self.assertIn("asset", check_platform("android", [release], rows, probes)["issues"])
 
     def test_missing_wrong_size_and_bad_hash(self):
         release, rows, probes = fixture()

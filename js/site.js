@@ -327,14 +327,20 @@ function packageFile(os, arch, format) {
       a.browser_download_url.startsWith(repo+'/releases/download/')
   })
 }
+// A -fix build is a stable update. Keep GitHub and cached manifest selection in sync.
+function releaseTrack(version) {
+  if (typeof version !== 'string' || version.length > 80) return null
+  const match = /^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}(?:-fix|-(alpha|beta|rc)\.[1-9]\d*)?$/.exec(version)
+  return match ? (match[1] ? 'preview' : 'stable') : null
+}
 // data/notes.json contains complete releases. Each manifest row is intentionally
 // narrower, so use those rows only to fill missing stable versions.
 function archivedNotes(saved, manifest) {
   const result = {...saved}, missing = new Map()
   const systems = ['windows','macos','linux','android']
   for (const item of Array.isArray(manifest) ? manifest : []) {
-    if (!systems.includes(item?.platform) || typeof item.version !== 'string' ||
-        !/^\d+\.\d+\.\d+$/.test(item.version) || !item.version_channel?.includes('stable') ||
+    if (!systems.includes(item?.platform) || releaseTrack(item.version) !== 'stable' ||
+        !item.version_channel?.includes('stable') ||
         typeof item.notes !== 'string' || !item.notes.trim() ||
         item.url?.startsWith('https://github.com/ClashLite/ClashLite-Android/')) continue
     const tag = 'v'+item.version
@@ -373,9 +379,10 @@ function androidPackage(releases) {
   for (const release of releases) {
     const tag = release?.tag_name
     if (release?.draft !== false || !Array.isArray(release.assets) || typeof tag !== 'string') continue
-    const version = tag.replace(/^v/,'')
-    if (version.length > 80 || !/^(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?$/.test(version)) continue
-    if (version.includes('-') !== release.prerelease || /(?:^|\.)0\d+(?:\.|$)/.test(version.slice(version.indexOf('-')+1))) continue
+    if (!tag.startsWith('v')) continue
+    const version = tag.slice(1)
+    const track = releaseTrack(version)
+    if (!track || (track === 'preview') !== release.prerelease) continue
     const name = 'ClashLite-'+version+'-android-arm64-v8a.apk'
     const url = repo+'/releases/download/'+tag+'/'+name
     for (const file of release.assets) {
@@ -401,7 +408,7 @@ function manifestAndroid(rows) {
   return androidPackage(rows.filter(row => row?.platform === 'android' &&
     Array.isArray(row.abis) && row.abis.includes('arm64-v8a') &&
     Array.isArray(row.version_channel) && row.version_channel.includes('stable') &&
-    typeof row.version === 'string' && !row.version.includes('-')).map(row => ({
+    releaseTrack(row.version) === 'stable').map(row => ({
     tag_name: 'v'+row.version, draft: false, prerelease: false,
     assets: [{state:'uploaded', browser_download_url:row.url, size:row.size, digest:'sha256:'+row.sha256}]
   })))

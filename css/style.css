@@ -439,7 +439,8 @@ pre code{background:none;padding:0;font-size:inherit}
 .checksums{display:flex;flex-wrap:wrap;gap:6px 22px}
 #packages .family:first-child{padding-top:4px}
 .os.mine{background:linear-gradient(90deg,var(--chip),transparent);border-radius:12px;padding-left:14px;padding-right:14px}
-.os.mine strong small{color:var(--positive);margin-left:6px;font-size:13px}
+.os.mine strong{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.os.mine strong small{color:var(--positive);font-size:13px;white-space:nowrap}
 /* Home teasers */
 .teasers{width:min(78%,1020px);margin:112px auto 0;padding-bottom:100px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .teaser{padding:36px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px}

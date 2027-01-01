@@ -45,11 +45,12 @@ def base_url(tag):
     return f"{REPO}/releases/download/{tag}/"
 
 
-def expected(tag, platform, files=()):
-    # Older supplemental APKs have a separate checksum list and only target ARM64.
-    abis = ("arm64-v8a", "armeabi-v7a", "x86_64")
-    if "SHA256SUMS-android.txt" in files:
-        abis = tuple(a for a in abis if a == "arm64-v8a" or f"ClashLite-{tag[1:]}-android-{a}.apk" in files)
+def expected(tag, platform, files=(), *, all_abis=False):
+    # ARM64 is required for both shared and separate checksum lists. Check historical splits if present.
+    abis = ["arm64-v8a"]
+    for abi in ("armeabi-v7a", "x86_64"):
+        if all_abis or f"ClashLite-{tag[1:]}-android-{abi}.apk" in files:
+            abis.append(abi)
     for arch in (abis if platform == "android" else ARCH):
         for ext in FORMATS[platform]:
             name = f"ClashLite-{tag[1:]}-{platform}-{arch}"

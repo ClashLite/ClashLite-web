@@ -45,7 +45,10 @@
     const checksums = absent ? '—' : mismatch ? t('不符','Mismatch') : t('匹配','Match')
     const label = skipped ? t('不适用','N/A') : ready ? t('通过','Passed') :
       row.status === 'warn' ? t('待复核','Review') : t('未通过','Failed')
-    const info = row.id==='android' && row.files?.length>1 ? 'ARM64 / ARM / x86_64' : subtitle
+    const arches = [['arm64-v8a','ARM64'],['armeabi-v7a','ARMv7'],['x86_64','x86_64']]
+    const info = row.id==='android' && row.files?.length
+      ? arches.filter(([abi]) => row.files.some(file => typeof file.name === 'string' && file.name.endsWith('-'+abi+'.apk'))).map(([,label]) => label).join(' / ') || subtitle
+      : subtitle
     const heading = `<span class="target">${icon(path)}<span><strong>${title}</strong><small>${info}</small></span></span>
       <span class="target-version">${esc(row.tag || '—')}</span>
       <span class="target-formats">${formats}</span>

@@ -7,9 +7,9 @@
   <title>常见问题 · Clash Lite</title>
   <link rel="icon" href="assets/icon.svg?v=056">
   <script src="js/sky.js?v=4"></script>
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="stylesheet" href="css/sky.css">
-  <script defer src="js/site.js?v=14"></script>
+  <script defer src="js/site.js?v=15"></script>
 </head>
 <body class="sub" id="top">
   <div id="sky" aria-hidden="true">
@@ -68,23 +68,23 @@
         <details id="upgrade">
           <summary data-en="Will upgrading lose my profiles and settings?">升级会丢失订阅和设置吗？</summary>
           <div class="answer">
-            <p data-lang="zh">不会。订阅、规则和设置保存在独立的数据目录。升级前先从托盘「退出」旧版，再安装新版即可；Windows 安装版覆盖安装到原目录，无需先卸载。</p>
-            <p data-lang="en">No. Profiles, rules and settings live in a separate data folder. Quit the old version from the tray, then install the new one. On Windows, install into the same folder; no need to uninstall first.</p>
+            <p data-lang="zh">Android 上请用应用内更新，或在原应用上直接安装官方 APK。先卸载会删除本地数据。桌面端的订阅、规则和设置保存在独立目录，升级前从托盘「退出」旧版，再安装新版。</p>
+            <p data-lang="en">On Android, update in the app or install the official APK over your existing copy. Uninstalling first deletes local data. On desktop, profiles, rules and settings live in a separate folder. Quit from the tray before installing the new version.</p>
           </div>
         </details>
         <details id="verify">
           <summary data-en="How do I check a download has not been tampered with?">怎么确认下载的文件没有被篡改？</summary>
           <div class="answer">
-            <p data-lang="zh">每个版本的发布页都附有 <code>SHA256SUMS.txt</code>，用系统自带工具计算安装包的 SHA-256 并与其中对应的一行比对。应用内更新会自动校验 SHA-256。</p>
-            <p data-lang="en">Every release ships <code>SHA256SUMS.txt</code>. Compute the SHA-256 of your package with a built-in tool and compare it with the matching line. In-app updates check SHA-256 automatically.</p>
+            <p data-lang="zh">计算安装包的 SHA-256，与发布页 <code>SHA256SUMS.txt</code> 中同名文件的摘要比对。如果该版本单独提供 <code>SHA256SUMS-android.txt</code>，请用它核对 APK。应用内更新会自动校验 SHA-256。</p>
+            <p data-lang="en">Compare the SHA-256 of your download with the matching filename in <code>SHA256SUMS.txt</code> on the release page. If it lists a separate <code>SHA256SUMS-android.txt</code>, use that for the APK. In-app updates verify SHA-256 automatically.</p>
           </div>
         </details>
         <h2 data-en="Using Clash Lite">使用</h2>
         <details id="close">
           <summary data-en="Does the proxy keep running after I close the window?">关掉窗口后代理还在运行吗？</summary>
           <div class="answer">
-            <p data-lang="zh">是的。关闭窗口只隐藏界面，托盘和代理继续工作。要停止代理，请在首页或托盘停止服务；要完全退出，在托盘选择「退出」。</p>
-            <p data-lang="en">Yes. Closing the window only hides it; the tray and proxy keep working. Stop the service from Home or the tray, or choose Quit in the tray to exit completely.</p>
+            <p data-lang="zh">Android 上关闭界面后，VPN 服务可继续运行。再次打开应用会显示当前连接状态，点击首页电源按钮可断开。桌面端关窗后托盘和代理继续工作，要完全退出请在托盘选择「退出」。</p>
+            <p data-lang="en">On Android, the VPN service can keep running after you close the screen. Reopen the app to see the current connection or tap the power button on Home to disconnect. On desktop, the tray and proxy keep running until you choose Quit in the tray.</p>
           </div>
         </details>
         <details id="import">
@@ -142,6 +142,20 @@
           <div class="answer">
             <p data-lang="zh">有。Android 9 及以上的 ARM64 设备可从<a href="download.html#android">下载页</a>获取 APK。首次连接需要系统 VPN 授权。暂未提供 iOS 版。</p>
             <p data-lang="en">Yes. <a href="download.html#android">Download the APK</a> for ARM64 devices running Android 9 or later. Allow the VPN request on first connection. An iOS version is not available.</p>
+          </div>
+        </details>
+        <details id="android-geo">
+          <summary data-en="Do I need to download Geo data before connecting on Android?">Android 首次连接前需要先下载 Geo 数据吗？</summary>
+          <div class="answer">
+            <p data-lang="zh">安装包已内置 Geo 数据。自动更新会等 VPN 连上后再下载，校验通过后在下次连接时生效。订阅或分流规则自动刷新期间，也可以用已保存的配置连接。</p>
+            <p data-lang="en">The APK includes Geo data. Automatic downloads start after the VPN connects. Verified data takes effect on the next connection. You can also connect with a saved profile while subscriptions or routing rules refresh.</p>
+          </div>
+        </details>
+        <details id="android-nodes">
+          <summary data-en="Can I test and pick a node before connecting on Android?">Android 没开 VPN 也能测速和选节点吗？</summary>
+          <div class="answer">
+            <p data-lang="zh">可以。导入订阅后，打开「节点」测试单个节点或整组的延迟。在手动选择的分组里点选节点，下次连接时生效。自动选择和负载均衡组由内核管理。</p>
+            <p data-lang="en">Yes. After importing a profile, open Nodes to test latency for one node or a whole group. Pick a node in a manual group for your next connection. The core manages automatic selection and load balancing.</p>
           </div>
         </details>
         <details id="license">

@@ -16,7 +16,7 @@ CLIENT = ROOT.parent / "ClashLite"
 RELEASES = release.REPO + "/releases/download/"
 # Use the health checker’s package matrix, including archives and split APKs.
 PACKAGES = tuple(filename.removeprefix("ClashLite--") for system in release.FORMATS
-                 for _, _, filename in release.expected("v", system))
+                 for _, _, filename in release.expected("v", system, all_abis=True))
 STABLE = re.compile(r"v\d+\.\d+\.\d+(?:-fix)?")
 CPUI = re.compile(r"v\d+\.\d+\.\d+-alpha\.\d+")
 MODES = {"mainland", "overseas"}
