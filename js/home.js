@@ -68,14 +68,35 @@ onRelease.push(heroDownload, releaseNotes)
 heroDownload()
 loadRelease()
 
+// One small revision index covers both themes and languages. A delayed or missing
+// index must never keep the original, static home images from being displayed.
+const previewNames = new Map()
+let previewVersions
+function showPreview(img, name) {
+  previewNames.set(img, name)
+  if (previewVersions === undefined) return
+  const hash = previewVersions?.[name]
+  const url = 'assets/' + name + (/^[a-f0-9]{64}$/.test(hash) ? '?v=' + hash.slice(0,16) : '')
+  if (img.getAttribute('src') !== url) img.src = url
+}
+function refreshPreviewFiles(index) {
+  previewVersions = index || null
+  for (const [img,name] of previewNames) showPreview(img,name)
+}
+const previewFallback = setTimeout(()=>refreshPreviewFiles(null),500)
+request('data/previews.json').then(index=>{
+  clearTimeout(previewFallback)
+  refreshPreviewFiles(index)
+})
+
 const phoneViewer = $('#phone-viewer')
 function syncPhonePreview(light) {
-  const file = 'assets/android-' + t('zh','en') + '-' + (light ? 'light' : 'dark') + '.webp'
+  const file = 'android-' + t('zh','en') + '-' + (light ? 'light' : 'dark') + '.webp'
   const trigger = $('.android-shot')
   trigger.setAttribute('aria-label', t('放大 Android 首页','Enlarge Android home screen'))
   phoneViewer.querySelector('button').setAttribute('aria-label', t('关闭','Close'))
   for (const img of [trigger.querySelector('img'), phoneViewer.querySelector('img')]) {
-    if (img.getAttribute('src') !== file) img.src = file
+    showPreview(img,file)
     img.alt = t('Clash Lite 安卓版首页，显示实时网速和连接状态','Clash Lite for Android showing transfer speeds and connection status')
   }
 }

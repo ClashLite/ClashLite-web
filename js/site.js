@@ -263,27 +263,52 @@ function note(release) {
 function archived() {
   return Object.keys(archive).map(tag=>({tag,body:archive[tag]})).sort(compare)
 }
-// Splits a release body into [title, text] items. Titles come from **bold** prefixes.
+// Scope headings are data. Legacy releases keep their original list.
 function noteItems(body) {
   const items = []
+  const names = {android:'Android',macos:'macOS',linux:'Linux',windows:'Windows',
+    '桌面端':t('桌面端','Desktop'),'全平台':t('全平台','All platforms')}
   for (const raw of body.split(/\r?\n/)) {
-    const line = raw.trim().replace(/^(?:\d+[.、]|[-*])\s+/,'')
-    if (!line || line.startsWith('|') || line.startsWith('<!--') || line.startsWith('#')) continue
-    const head = line.match(/^\*\*(.+?)\*\*[：:\s　]*/)
-    items.push([head ? head[1].replace(/[：:]$/,'') : '', line.slice(head?.[0].length || 0).replace(/\*\*|\x60/g,'')])
+    let value = raw.trim()
+    const bracket = value.match(/^(?:###\s+)?\[([^\]]+)\]\s*[:：]\s*(.*)$/)
+    if (bracket) {
+      const group = bracket[1].split(/[、，,+]/).map(key => names[key.trim().toLowerCase()])
+      if (group.every(label => typeof label === 'string')) {
+        items.push([group.join(t('、',', ')), '', true])
+        value = bracket[2]
+      }
+    }
+    if (!value || /^(?:\||<!--|#)/.test(value)) continue
+    const numbered = /^\d{1,3}\.(?!\d)/.test(value)
+    for (const part of numbered ? value.split(/\s+(?=\d{1,3}\.(?!\d)\s*\S)/) : [value]) {
+      const line = part.replace(/^(?:\d+[.、](?!\d)\s*|[-*]\s+)/,'')
+      const head = line.match(/^\*\*(.+?)\*\*[：:\s　]*/)
+      items.push([head ? head[1].replace(/[：:]$/,'') : '', line.slice(head?.[0].length || 0).replace(/\*\*|\x60/g,'')])
+    }
   }
   return items
 }
 function fillNotes(items, body) {
   items.replaceChildren()
-  for (const [head, text] of noteItems(body)) {
+  let first = false
+  for (const [head, text, group] of noteItems(body)) {
     const item = document.createElement('li')
-    if (head) {
-      const strong = document.createElement('strong')
-      strong.textContent = head+t('：',': ')
-      item.append(strong)
+    if (group) {
+      item.className = 'note-platform'
+      const label = document.createElement('h3')
+      label.textContent = head
+      item.append(label)
+      first = true
+    } else {
+      if (first) item.value = 1
+      first = false
+      if (head) {
+        const strong = document.createElement('strong')
+        strong.textContent = head+t('：',': ')
+        item.append(strong)
+      }
+      item.append(text)
     }
-    item.append(text)
     items.append(item)
   }
 }
@@ -302,15 +327,36 @@ function packageFile(os, arch, format) {
       a.browser_download_url.startsWith(repo+'/releases/download/')
   })
 }
+// data/notes.json contains complete releases. Each manifest row is intentionally
+// narrower, so use those rows only to fill missing stable versions.
+function archivedNotes(saved, manifest) {
+  const result = {...saved}, missing = new Map()
+  const systems = ['windows','macos','linux','android']
+  for (const item of Array.isArray(manifest) ? manifest : []) {
+    if (!systems.includes(item?.platform) || typeof item.version !== 'string' ||
+        !/^\d+\.\d+\.\d+$/.test(item.version) || !item.version_channel?.includes('stable') ||
+        typeof item.notes !== 'string' || !item.notes.trim() ||
+        item.url?.startsWith('https://github.com/ClashLite/ClashLite-Android/')) continue
+    const tag = 'v'+item.version
+    if (result[tag]) continue
+    if (!missing.has(tag)) missing.set(tag, new Map())
+    const groups = missing.get(tag), text = item.notes.trim()
+    if (!groups.has(text)) groups.set(text,new Set())
+    groups.get(text).add(item.platform)
+  }
+  for (const [tag,groups] of missing) {
+    result[tag] = [...groups].map(([text,platforms])=>{
+      const targets = systems.filter(key=>platforms.has(key))
+      const title = targets.length===4 ? '全平台' : targets.length===3 && !platforms.has('android') ?
+        '桌面端' : targets.join('、')
+      return '['+title+']:\n'+text
+    }).join('\n\n')
+  }
+  return result
+}
 async function loadRelease() {
   const [saved, manifest] = await Promise.all([request('data/notes.json'), updateManifest])
-  archive = saved || {}
-  for (const item of Array.isArray(manifest) ? manifest : []) {
-    if (item.platform === 'android') continue
-    if (/^\d+\.\d+\.\d+$/.test(item.version) && item.version_channel?.includes('stable') && item.notes) {
-      archive['v'+item.version] = item.notes
-    }
-  }
+  archive = archivedNotes(saved,manifest)
   for (const render of onRelease) render()
   const release = await request(api+'/latest')
   if (!stable(release)) return

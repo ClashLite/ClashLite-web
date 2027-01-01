@@ -83,15 +83,8 @@
     </article>`).join('')
   }
 
-  const labels={
-    'windows-x64-setup.exe':'Windows x64 · EXE','windows-arm64-setup.exe':'Windows ARM64 · EXE',
-    'windows-x64.zip':'Windows x64 · ZIP','windows-arm64.zip':'Windows ARM64 · ZIP',
-    'macos-arm64.dmg':'macOS Apple Silicon · DMG','macos-x64.dmg':'macOS Intel · DMG',
-    'linux-x64.deb':'Linux x64 · DEB','linux-arm64.deb':'Linux ARM64 · DEB',
-    'linux-x64.AppImage':'Linux x64 · AppImage','linux-arm64.AppImage':'Linux ARM64 · AppImage'
-  }
   function picker() {
-    const versions=Object.entries(labels).filter(([key])=>Object.hasOwn(preview.files,key))
+    const versions=Object.entries(toolsUI.packageLabels(Object.keys(preview.files)))
     file ||= versions.find(([key])=>key.startsWith(host+'-'+(arm?'arm64':'x64')))?.[0] || versions[0][0]
     return `<div class="preview-package">
       <div class="hub-heading"><h3>${t('下载体验版','Download preview')}</h3>

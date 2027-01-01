@@ -48,10 +48,13 @@ class ExploreTests(unittest.TestCase):
         self.assertEqual(dates, sorted(dates))
         formats = set()
         for tag, _, packages in data["sizes"]:
-            self.assertRegex(tag, r"^v\d+\.\d+\.\d+$")
+            self.assertRegex(tag, r"^v\d+\.\d+\.\d+(?:-fix)?$")
             formats.update(packages)
             self.assertTrue(all(size > 0 for size in packages.values()))
-        self.assertEqual(formats, set(explore.PACKAGES))
+        historical = {"windows-x64-setup.exe", "windows-arm64-setup.exe", "macos-arm64.dmg",
+                      "macos-x64.dmg", "linux-x64.deb", "linux-arm64.deb", "android-arm64-v8a.apk"}
+        self.assertTrue(historical <= formats <= set(explore.PACKAGES))
+        self.assertEqual(len(data["sizes"]), len({row[0] for row in data["sizes"]}))
         self.assertRegex(data["cpui"]["tag"], r"^v\d+\.\d+\.\d+-alpha\.\d+$")
         for size, digest in data["cpui"]["files"].values():
             self.assertGreater(size, 0)
@@ -70,11 +73,14 @@ class ExploreTests(unittest.TestCase):
 
     def test_rule_catalog(self):
         snapshots = snapshot("rules")
-        self.assertEqual(tuple(s["rev"] for s in snapshots), explore.RULE_REVS)
+        self.assertEqual(len(snapshots), 2)
+        self.assertNotEqual(snapshots[0]["rev"], snapshots[1]["rev"])
+        for record in snapshots:
+            self.assertRegex(record["rev"], "^[a-f0-9]{40}$")
         for config in snapshots:
             rows = [v for area in ("private", "china", "international") for _, items in config[area]
                     for v in items]
             self.assertEqual(len(rows), len(set(rows)))
             self.assertEqual(len(rows) + 3, config["count"])
             self.assertEqual(set(config["dns"]), {"mainland", "overseas"})
-        self.assertEqual(set(snapshots[0]["apps"]), {"windows", "macos", "linux"})
+        self.assertTrue({"windows", "macos", "linux"} <= set(snapshots[0]["apps"]) <= explore.PLATFORMS)

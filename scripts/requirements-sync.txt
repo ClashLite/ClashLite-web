@@ -1,0 +1,3 @@
+# CI-only readers for the approved DNS and WebP formats.
+Pillow>=12.1.1,<14
+PyYAML==6.0.3

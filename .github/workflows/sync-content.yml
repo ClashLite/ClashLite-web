@@ -1,0 +1,159 @@
+name: Sync website content
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+    - cron: '17 6,12,18 * * *'
+  push:
+    branches: [main]
+    paths: [update.json]
+  workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        description: 要检查的公开数据
+        options: [all, roadmap, contributors, rules, experiments, benchmarks, previews, release]
+        default: all
+      dry_run:
+        description: 仅检查，不提交或部署
+        type: boolean
+        default: true
+
+permissions: {}
+concurrency:
+  group: website-content
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  GIT_TERMINAL_PROMPT: '0'
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ClashLite/ClashLite-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      failed: ${{ steps.sync.outputs.failed }}
+      recovery: ${{ steps.sync.outputs.recovery }}
+    env:
+      SCOPE: ${{ inputs.scope || (github.event_name == 'push' && 'release') || (github.event.schedule == '17 0 * * *' && 'all') || 'frequent' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate the site before collecting data
+        run: |
+          python -m pip install --only-binary=:all: -r scripts/requirements-sync.txt
+          python -m unittest discover -s scripts -p 'test_*.py'
+          for file in js/*.js scripts/*.js; do node --check "$file"; done
+          node --test scripts/test_*.js
+      - name: Fetch public data as bare Git objects
+        run: |
+          case "$SCOPE" in
+            frequent|all|rules)
+              git clone --bare --single-branch --branch main --no-tags \
+                https://github.com/ClashLite/ClashLite-Rules.git "$RUNNER_TEMP/rules.git" ||
+                echo "::warning::Rule history unavailable, retaining the current snapshot"
+              ;;
+          esac
+          case "$SCOPE" in
+            all|benchmarks|previews|release)
+              git clone --bare --single-branch --branch main --no-tags --filter=blob:none \
+                https://github.com/ClashLite/Clash-Lite.git "$RUNNER_TEMP/client.git" ||
+                echo "::warning::Client history unavailable, retaining earlier data"
+              if [[ "$SCOPE" != benchmarks && -d "$RUNNER_TEMP/client.git" ]]; then
+                git -C "$RUNNER_TEMP/client.git" fetch --no-tags --filter=blob:none origin 'refs/tags/v*:refs/tags/v*' ||
+                  echo "::warning::Stable tags unavailable, keeping current images"
+              fi
+              ;;
+          esac
+      - name: Generate and validate independent candidates
+        id: sync
+        run: |
+          python scripts/sync_content.py --scope "$SCOPE" --output "$RUNNER_TEMP/candidate" \
+            --client "$RUNNER_TEMP/client.git" --rules "$RUNNER_TEMP/rules.git"
+          if [[ "$(git log -1 --format=%s)" == 'chore(web): 同步公开数据与已审核的产品截图' ]]; then
+            echo 'recovery=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.sync.outputs.changed == 'true' && !inputs.dry_run
+        with:
+          name: reviewed-content-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate/
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: collect
+    if: >-
+      !inputs.dry_run &&
+      (needs.collect.outputs.changed == 'true' || needs.collect.outputs.recovery == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: needs.collect.outputs.changed == 'true'
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: needs.collect.outputs.changed == 'true'
+        with:
+          name: reviewed-content-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate/
+      - name: Recheck the exact candidate with no write token
+        if: needs.collect.outputs.changed == 'true'
+        run: |
+          python -m pip install --only-binary=:all: -r scripts/requirements-sync.txt
+          python scripts/publish_content.py prepare --folder "$RUNNER_TEMP/candidate"
+          python -m unittest discover -s scripts -p 'test_*.py'
+          node --test scripts/test_*.js
+      - name: Push verified files, request Pages and compare live bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ needs.collect.outputs.changed }}
+        run: |
+          if [[ "$CHANGED" == true ]]; then
+            python3 scripts/publish_content.py publish --folder "$RUNNER_TEMP/candidate"
+          else
+            python3 scripts/publish_content.py recover
+          fi
+
+  report:
+    needs: [collect, publish]
+    if: always() && needs.collect.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Report partial source failures after healthy categories finish
+        env:
+          FAILED: ${{ needs.collect.outputs.failed }}
+          CHANGED: ${{ needs.collect.outputs.changed }}
+          COLLECT: ${{ needs.collect.result }}
+          PUBLISH: ${{ needs.publish.result }}
+        run: |
+          echo "Changed files: $CHANGED · Publish: $PUBLISH" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$FAILED" ]]; then
+            echo "::error::Sources retained their previous snapshots: $FAILED"
+            exit 1
+          fi
+          [[ "$COLLECT" == success && ( "$PUBLISH" == success || "$PUBLISH" == skipped ) ]]

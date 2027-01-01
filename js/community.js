@@ -22,7 +22,9 @@ const communityFeed = (() => {
       priorities.indexOf(a.status) - priorities.indexOf(b.status) || Number(b.number) - Number(a.number))
   }
   function projectItems(rows) {
-    return normalize(rows.filter(row => !row?.archived_at && path.test(row?.content?.html_url)).map(row => {
+    return normalize(rows.filter(row => !row?.archived_at && !row?.is_archived &&
+      !row?.content?.draft && !row?.content?.private && !row?.content?.repository?.private &&
+      /^(issue|pull_?request)$/i.test(row?.content_type ?? 'issue') && path.test(row?.content?.html_url)).map(row => {
       const names = key => {
         const field = row.fields?.find(f => f.name === key)
         if (!field) throw new Error('Project fields changed')
@@ -194,7 +196,7 @@ if (typeof document !== 'undefined') {
       return
     }
     if (!data) return
-    updateStamp(data.updated)
+    updateStamp((isBoard ? data.roadmapUpdated : data.contributorsUpdated) || data.updated)
     if (isBoard) renderBoard()
     else renderPeople()
   }
@@ -215,8 +217,9 @@ if (typeof document !== 'undefined') {
         if (page===10) throw new Error('Incomplete project')
       }
       const next = communityFeed.projectItems(rows)
+      if (!next.length) throw new Error('Empty roadmap')
       data.items = next
-      data.updated = new Date().toISOString()
+      data.roadmapUpdated = new Date().toISOString()
       renderCommunity()
       hub.notify(t('已同步 GitHub 看板','Synced with GitHub'))
     } catch {

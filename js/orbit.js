@@ -37,7 +37,7 @@
  range.oninput=()=>$('.compare').style.setProperty('--split',range.value+'%')
  document.querySelectorAll('[data-split]').forEach(b=>b.onclick=()=>{range.value=b.dataset.split;range.oninput()})
  function screenshots(){
-  for(const style of ['dark','light'])$(style==='dark'?'.night img':'.day img').src=`assets/home-${en?'en':'zh'}-${style}.webp`
+  for(const style of ['dark','light'])showPreview($(style==='dark'?'.night img':'.day img'),`home-${en?'en':'zh'}-${style}.webp`)
  }
  onLang.push(screenshots)
  screenshots()

@@ -1,94 +1,140 @@
-"""Rebuild public, static Explore snapshots. Never reads user profiles or runs client code."""
-import argparse
-import csv
-import hashlib
-import io
+"""Checked snapshots for Explore. Read public releases and rule data only."""
+from __future__ import annotations
+
+from datetime import date, datetime
+from ipaddress import ip_network
 import json
 from pathlib import Path
 import re
-import subprocess
-from urllib.request import Request, urlopen
+
+import release_checks as release
+from public_source import PublicRepo, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT.parent / "ClashLite-Rules"
 CLIENT = ROOT.parent / "ClashLite"
-STABLE = "0ecac2af985bf99868096e2def6d5a41ea5e22f9"
-ANDROID = "a5e74e3670d1fa7e7d1b37ac7142d8adc92949b7"
-RULE_REVS = ("2d512a6bbe562b72b50918e6065c0db604b0e359", "7fa87c0ebf7332f4b06bd003a3148a56a56247ec")
-RELEASES = "https://github.com/ClashLite/Clash-Lite/releases/download/"
-PACKAGES = ("windows-x64-setup.exe", "windows-arm64-setup.exe", "macos-arm64.dmg", "macos-x64.dmg",
-            "linux-x64.deb", "linux-arm64.deb", "android-arm64-v8a.apk")
+RELEASES = release.REPO + "/releases/download/"
+# Use the health checker’s package matrix, including archives and split APKs.
+PACKAGES = tuple(filename.removeprefix("ClashLite--") for system in release.FORMATS
+                 for _, _, filename in release.expected("v", system))
+STABLE = re.compile(r"v\d+\.\d+\.\d+(?:-fix)?")
+CPUI = re.compile(r"v\d+\.\d+\.\d+-alpha\.\d+")
+MODES = {"mainland", "overseas"}
+PLATFORMS = {"windows", "macos", "linux", "android"}
 
 
-def git(folder, *args):
-    return subprocess.check_output(["git", "-C", str(folder), *args]).decode("utf-8")
-
-
-def asset(release, target):
-    tag = release["tag_name"]
+def asset(row, target):
+    tag = row["tag_name"]
+    if target not in PACKAGES or not release.TAG.fullmatch(tag):
+        return None
     name = f"ClashLite-{tag[1:]}-{target}"
-    for a in release["assets"]:
-        if (a["name"] == name and a["state"] == "uploaded" and 0 < a["size"] < 2**31
-                and a["browser_download_url"] == f"{RELEASES}{tag}/{name}"
-                and re.fullmatch("sha256:[a-f0-9]{64}", a.get("digest") or "")):
-            return [a["size"], a["digest"][7:]]
+    matches = [f for f in row.get("assets", []) if isinstance(f, dict) and f.get("name") == name]
+    if len(matches) != 1:
+        return None
+    f, = matches
+    if (f.get("state") == "uploaded" and type(f.get("size")) is int and 0 < f["size"] < 2**31
+            and f.get("browser_download_url") == release.base_url(tag) + name
+            and re.fullmatch("sha256:[a-f0-9]{64}", str(f.get("digest")))):
+        return [f["size"], f["digest"][7:]]
+    return None
 
 
-def experiments(releases):
-    # Do not offer a build from a different experiment just because it is newer.
-    stable, cpui = [], None
-    for r in sorted(releases, key=lambda x: x.get("published_at") or "", reverse=True):
-        if r.get("draft") is not False or not r.get("published_at"):
+def offers(releases):
+    """Separate identified desktop experiments from stable packages and other previews."""
+    for row in releases:
+        if not isinstance(row, dict) or not release.key(row) or not row.get("published_at"):
             continue
-        tag = r["tag_name"]
-        day = r["published_at"][:10]
-        if r["prerelease"] is False and re.fullmatch(r"v\d+\.\d+\.\d+", tag):
-            sizes = {key: a[0] for key in PACKAGES if (a := asset(r, key))}
-            if sizes:
-                stable.append([tag, day, sizes])
-        elif (not cpui and r["prerelease"] and re.fullmatch(r"v\d+\.\d+\.(?:\d+)-alpha\.\d+", tag)
-              and "cpui" in (r.get("body") or "").lower()):
-            targets = [*PACKAGES[:-1], "linux-x64.AppImage", "linux-arm64.AppImage",
-                       "windows-x64.zip", "windows-arm64.zip"]
-            files = {key: a for key in targets if (a := asset(r, key))}
-            if files:
-                cpui = {"tag": tag, "date": day, "files": files}
-    if not stable or not cpui:
+        tag = row["tag_name"]
+        day = datetime.fromisoformat(row["published_at"].replace("Z", "+00:00")).date().isoformat()
+        if row.get("prerelease") is False and STABLE.fullmatch(tag):
+            kind = "stable"
+        elif (row.get("prerelease") is True and CPUI.fullmatch(tag)
+              and re.search(r"(?i)(?<![a-z0-9])cpui(?![a-z0-9])",
+                            (row.get("name") or "") + "\n" + (row.get("body") or "").split("## 本版更新")[0][:1200])):
+            kind = "cpui"
+        else:
+            continue
+        available = {k: pair for k in PACKAGES if (kind == "stable" or not k.startswith("android-"))
+                     and (pair := asset(row, k))}
+        if available:
+            yield kind, tag, day, available
+
+
+def experiments(releases, previous=None):
+    previous = previous or {}
+    history = {tag: [tag, day, dict(items)] for tag, day, items in previous.get("sizes", [])}
+    cpui = previous.get("cpui")
+    seen = set()
+    for kind, tag, day, files in offers(releases):
+        if tag in seen:
+            raise ValueError("Duplicate release tag")
+        seen.add(tag)
+        if kind == "stable":
+            entry = history.setdefault(tag, [tag, day, {}])
+            entry[2].update({k: pair[0] for k, pair in files.items()})
+        elif not cpui or (day, release.key(dict(tag_name=tag, draft=False))) >= (
+                cpui["date"], release.key(dict(tag_name=cpui["tag"], draft=False))):
+            if cpui and cpui["tag"] == tag:
+                files = {**cpui["files"], **files}
+            cpui = {"tag": tag, "date": day, "files": files}
+    if not seen or not history or not cpui:
         raise ValueError("Missing release information")
-    return {"sizes": stable[::-1], "cpui": cpui}
+    return {"sizes": sorted(history.values(), key=lambda x: (x[1], x[0])), "cpui": cpui}
 
 
-def benchmarks():
-    def read(rev, suffix):
-        return git(CLIENT, "show", f"{rev}:docs/benchmarks/{suffix}")
+def verified_dns(text):
+    import yaml
+    # Only accept this repository's flat, enabled DNS policy, with live upstream lists.
+    if len(text) > 64_000 or re.search(r"(?m)(?:^|\s)[!&*]", text):
+        raise ValueError("Invalid DNS structure")
+    try:
+        config = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        raise ValueError("Invalid DNS document") from exc
+    if not isinstance(config, dict) or set(config) != {"dns"}:
+        raise ValueError("Invalid DNS root")
+    dns = config["dns"]
+    if not isinstance(dns, dict) or dns.get("enable") is not True or dns.get("respect-rules") is not True:
+        raise ValueError("Disabled DNS policy")
+    policies = dns.get("nameserver-policy")
+    if not isinstance(policies, dict) or not policies:
+        raise ValueError("Missing DNS domains")
+    for rows in [dns.get(k) for k in ("default-nameserver", "nameserver", "proxy-server-nameserver")] + list(policies.values()):
+        if not isinstance(rows, list) or not rows or any(not isinstance(x, str) or not x.strip() for x in rows):
+            raise ValueError("Empty DNS servers")
+    return text
 
-    windows = read(STABLE, "2026-12-26/samples.csv")
-    mac = read(STABLE, "2026-12-23/samples.csv")
-    android = read(ANDROID, "2026-12-31/samples.csv")
-    report = read(STABLE, "2026-12-22-startup.md")
-    startup = re.findall(r"^\| (\d+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \|$", report, re.M)
-    for data, count in [(windows, 25), (mac, 24), (android, 55)]:
-        if len(list(csv.DictReader(io.StringIO(data)))) != count:
-            raise ValueError("Unexpected sample count")
-    if len(startup) != 5:
-        raise ValueError("Unexpected startup sample count")
-    return {"windows": windows, "macos": mac, "android": android,
-            "startup": "sample,main_ms,present_ms,show_ms\n" + "".join(",".join(row) + "\n" for row in startup)}
+
+def rule_row(text):
+    if not re.fullmatch(r"(?:DOMAIN(?:-SUFFIX|-KEYWORD)?|IP-CIDR6?),[^,\s]+(?:,no-resolve)?", text):
+        raise ValueError("Invalid flat rule")
+    kind, value, *_ = text.split(",")
+    if kind.startswith("IP-") and ip_network(value, strict=False).version != (6 if kind.endswith("6") else 4):
+        raise ValueError("Invalid address family")
+    return text
 
 
-def catalog(rev):
+def catalog(rev, rules=None):
+    source = rules or PublicRepo(RULES)
+
     def read(path):
-        return git(RULES, "show", f"{rev}:{path}")
+        return source.read(rev, path).decode("utf-8")
 
-    def checked(item):
-        content = read(item["path"])
-        if hashlib.sha256(content.encode()).hexdigest() != item["sha256"]:
-            raise ValueError(item["path"])
-        return content
+    def checked(item, path):
+        if item.get("path") != path:
+            raise ValueError("Unapproved rule path")
+        data = source.read(rev, path)
+        if sha(data) != item.get("sha256"):
+            raise ValueError("Rule digest mismatch")
+        return data.decode("utf-8")
 
     manifest = json.loads(read("manifest.json"))
-    data = {"rev": rev, "date": git(RULES, "log", "-1", "--format=%cs", rev).strip(),
-            "apps": {}, "dns": {}}
+    if type(manifest.get("schema")) is not int or manifest.get("schema") != 1 or set(manifest["presets"]) != MODES:
+        raise ValueError("Invalid rule manifest")
+    if "applications" in manifest and (not manifest["applications"] or not set(manifest["applications"]) <= PLATFORMS):
+        raise ValueError("Unknown application rules")
+    day = source.git("log", "-1", "--format=%cs", rev).decode().strip()
+    data = {"rev": rev, "date": date.fromisoformat(day).isoformat(), "apps": {}, "dns": {}}
     # Parse only the pinned, flat lists in this repository. Validate the result
     # against both compiled presets before saving a single shared domain index.
     for area in ("private", "china", "international"):
@@ -100,10 +146,15 @@ def catalog(rev):
             elif line.startswith("- "):
                 if not items:
                     items.append(["LAN", []])
-                items[-1][1].append(line[2:])
+                items[-1][1].append(rule_row(line[2:]))
             elif line != "payload:" and line:
                 raise ValueError(line)
+        if not items or any(not title or not rows for title, rows in items):
+            raise ValueError("Empty rule group")
         data[area] = items
+    rows = [r for a in ("private", "china", "international") for _, group in data[a] for r in group]
+    if len(set(rows)) != len(rows):
+        raise ValueError("Duplicate domain rules")
     for mode, item in manifest["presets"].items():
         cn, global_ = ("DIRECT", "PROXY") if mode == "mainland" else ("PROXY", "DIRECT")
         expected = []
@@ -113,51 +164,60 @@ def catalog(rev):
                     kind, value, *flags = row.split(",")
                     expected.append(",".join([kind, value, dest, *flags]))
         expected.extend([f"GEOSITE,cn,{cn}", f"GEOIP,CN,{cn}", "MATCH," + global_])
-        if len(expected) != item["count"] or checked(item).splitlines() != ["rules:", *["- " + r for r in expected]]:
+        if (type(item["count"]) is not int or len(expected) != item["count"]
+                or checked(item, f"presets/{mode}.yaml").splitlines() != ["rules:", *["- " + r for r in expected]]):
             raise ValueError(mode)
-        data["dns"][mode] = checked(item["dns"])
+        data["dns"][mode] = verified_dns(checked(item["dns"], f"dns/{mode}.yaml"))
         data["count"] = len(expected)
     for platform, item in manifest.get("applications", {}).items():
         programs = data["apps"][platform] = {"china": [], "international": []}
         area = None
-        for line in checked(item).splitlines():
+        sections = set()
+        for line in checked(item, f"applications/{platform}.yaml").splitlines():
             line = line.strip()
             if line.endswith(":") and line[:-1] in programs:
                 area = line[:-1]
+                if area in sections:
+                    raise ValueError("Duplicate application section")
+                sections.add(area)
             elif line.startswith("- "):
                 programs[area].append(line[2:])
             elif line and not line.startswith("#"):
                 raise ValueError(line)
-        if sum(map(len, programs.values())) != item["count"]:
+        names = programs["china"] + programs["international"]
+        if (set(programs) != sections or not names or len(set(names)) != len(names)
+                or type(item["count"]) is not int or len(names) != item["count"]):
             raise ValueError(platform)
     return data
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", choices=["benchmarks", "experiments", "rules", "all"])
-    parser.add_argument("--releases", type=Path, help="Use a saved GitHub Releases response")
-    args = parser.parse_args()
-    output = {}
-
-    if args.dataset in ("benchmarks", "all"):
-        output["benchmarks"] = benchmarks()
-    if args.dataset in ("rules", "all"):
-        output["rules"] = [catalog(rev) for rev in RULE_REVS]
-    if args.dataset in ("experiments", "all"):
-        if args.releases:
-            releases = json.loads(args.releases.read_bytes())
-        else:
-            url = "https://api.github.com/repos/ClashLite/Clash-Lite/releases?per_page=100"
-            with urlopen(Request(url, headers={"User-Agent": "ClashLite-web"}), timeout=30) as response:
-                releases = json.load(response)
-        output["experiments"] = experiments(releases)
-    for name, snapshot in output.items():
-        path = ROOT / "data" / (name + ".json")
-        path.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n",
-                        encoding="utf-8", newline="\n")
-        print(path.name, path.stat().st_size)
+def latest_rules(source, previous=()):
+    # Releases are commits, not tags. Skip documentation-only revisions and broken manifests.
+    history = source.git("rev-list", "--first-parent", "--max-count=120", source.head, "--",
+                         "manifest.json", "rules", "presets", "applications", "dns").decode().splitlines()
+    valid = []
+    for revision in history:
+        try:
+            current = catalog(revision, source)
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+        if valid and any(k not in valid[0]["apps"] for k in current["apps"]):
+            # A truncated newer manifest must never remove a previously supported application set.
+            valid.clear()
+        valid.append(current)
+        if len(valid) == 2:
+            break
+    if len(valid) < 2:
+        raise ValueError("Two checked rule versions required")
+    if previous:
+        old = previous[0]
+        ancestry = source.git("merge-base", "--is-ancestor", old["rev"], valid[0]["rev"], optional=True)
+        if ancestry is None or not set(old["apps"]) <= set(valid[0]["apps"]):
+            raise ValueError("Refuse to roll back published rules")
+    return valid
 
 
 if __name__ == "__main__":
-    main()
+    from sync_content import main
+    import sys
+    raise SystemExit(main(sys.argv[1:], legacy=True))

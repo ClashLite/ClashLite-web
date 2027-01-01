@@ -64,5 +64,20 @@ const toolsUI = (() => {
     run()
   }
   const download = (value,name,mime) => hub.save(new Blob([value],{type:mime+';charset=utf-8'}),name)
-  return {esc,icon,select,dialog,load,download}
+  function packageLabels(available) {
+    const systems = {windows:'Windows',macos:'macOS',linux:'Linux',android:'Android'}
+    const arches = {x64:'x64',arm64:'ARM64','arm64-v8a':'ARM64','armeabi-v7a':'ARMv7',x86_64:'x86_64'}
+    const formats = {'-setup.exe':'EXE','.zip':'ZIP','.dmg':'DMG','.deb':'DEB','.rpm':'RPM',
+      '.AppImage':'AppImage','.tar.gz':'TAR.GZ','.apk':'APK'}
+    const labels = {}
+    for (const target of available) {
+      const match = /^(windows|macos|linux|android)-(arm64-v8a|armeabi-v7a|x86_64|arm64|x64)(-setup\.exe|\..+)$/.exec(target)
+      if (!match || !formats[match[3]]) continue
+      const [,os,arch,ext] = match
+      const cpu = os==='macos' ? (arch==='arm64'?'Apple Silicon':'Intel') : arches[arch]
+      labels[target] = systems[os]+' · '+cpu+' '+formats[ext]
+    }
+    return labels
+  }
+  return {esc,icon,select,dialog,load,download,packageLabels}
 })()
