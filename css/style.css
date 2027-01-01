@@ -72,8 +72,10 @@ h2{font-size:clamp(26px,2.65vw,42px);font-weight:500;letter-spacing:.02em;margin
 .nav-links a:hover,.nav-links [aria-current]{background:var(--wash)}
 .nav-links svg{color:var(--link);flex:none}
 .nav-links svg:last-child{margin-left:auto;width:14px;color:var(--muted)}
+.nav-links small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
 .nav-group > button:focus-visible{border-radius:5px}
 @media(min-width:981px){
+  #resources-links{width:282px}
   .nav-group > button[aria-expanded=true]+.nav-links{
     display:block;position:absolute;right:-14px;top:calc(100% + 16px);width:206px;
     padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade);
@@ -83,7 +85,6 @@ h2{font-size:clamp(26px,2.65vw,42px);font-weight:500;letter-spacing:.02em;margin
 @media(min-width:981px) and (max-width:1150px){
   .jumps{gap:13px}
   nav{gap:21px}
-  .pinned nav{gap:9px}
   .nav-group > button{gap:1px}
 }
 .window{position:relative}
@@ -315,6 +316,12 @@ header.pinned::before{opacity:1}
 }
 .pinned .appearance{margin-right:0}
 :root[data-theme=light] .source img{filter:none}
+@media(min-width:981px) and (max-width:1150px){
+  .pinned nav{gap:9px}
+  header:lang(en) .source{font-size:0;gap:0;padding:7px}
+  .pinned:lang(en) .quick>a{padding-inline:9px}
+  .pinned:lang(en) .jumps{gap:10px}
+}
 :root[data-theme=light] #release-badge{color:#09519f;background:#d5ecffbb;border-color:#adceed}
 :root[data-theme=light] #release-badge strong{color:#074d9a;border-color:#99bfec}
 :root[data-theme=light] #release-badge:hover{background:#eaf6ff}
@@ -495,6 +502,7 @@ html[lang=en] [data-lang=zh],html:not([lang=en]) [data-lang=en]{display:none}
   .jumps{align-items:stretch;max-height:calc(100svh - 92px);overscroll-behavior:contain;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
   .nav-group{grid-column:1/-1}
   .nav-group > button{display:none}
+  #resources-links{grid-template-columns:1fr}
   .nav-links{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
   .nav-links svg:first-child{display:none}
   .jumps a{padding:10px clamp(8px,2.6vw,13px);border-radius:10px;font-size:14px;min-height:44px;gap:4px}

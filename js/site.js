@@ -25,9 +25,15 @@ const destinations = [
   ['benchmark','性能实验室','Benchmarks','M3 3v17h18 M7 15l4-6 4 3 6-8'],
   ['rules','规则中心','Rules','M4 6h6m4 0h6M4 18h6m4 0h6M10 4v4h4V4zM10 16v4h4v-4zM4 12h16'],
   ['labs','实验中心','Labs','M9 3h6M10 3v6L4 18q-1 3 2 3h12q3 0 2-3l-6-9V3M7 14h10'],
-  ['brand','品牌资源','Brand assets','M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z M3 16l5-5 4 4 3-3 6 6 M15 7h.1'],
   ['status','服务状态','Service status','M2 12h5l3-9 4 18 3-9h5'],
   ['release','发布检查','Release checks','M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 11.5l2.5 2.5 5-5']
+]
+const resourceLinks = [
+  ['brand','品牌资源','Brand assets','M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z M3 16l5-5 4 4 3-3 6 6 M15 7h.1',
+    ['图标、插画与壁纸','Icons, artwork and wallpapers']],
+  ['https://github.com/ershisiqiaomingyue/liquid-glass-compose','Liquid Glass Compose','Liquid Glass Compose',
+    'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+    ['Android 与桌面端液态玻璃组件库','Glass UI for Android and desktop']]
 ]
 const communityLinks = [
   ['roadmap','开发路线图','Roadmap','M4 3v18M4 4h10l1 3h6l-3 5 3 5h-8l-1-3H4'],
@@ -43,11 +49,13 @@ function addNavGroup(id,zh,english,links) {
     <button id="${id}-toggle" type="button" aria-expanded="false" aria-controls="${id}-links">
       <span data-en="${english}">${zh}</span>${themeIcon(chevronDown)}
     </button>
-    <div class="nav-links" id="${id}-links">${links.map(([slug,name,label,path]) => {
+    <div class="nav-links" id="${id}-links">${links.map(([slug,name,label,path,description]) => {
       const external = slug.startsWith('https://')
       const current = document.body.dataset.page === slug
+      const title = `<span data-en="${label}">${name}</span>`
+      const caption = description ? `<span>${title}<small data-en="${description[1]}">${description[0]}</small></span>` : title
       return `<a href="${external ? slug : slug+'.html'}"${current ? ' aria-current="page"' : ''}>
-        ${themeIcon(path)}<span data-en="${label}">${name}</span>${external ? themeIcon('M6 18 18 6M7 6h11v11') : ''}</a>`
+        ${themeIcon(path)}${caption}${external ? themeIcon('M6 18 18 6M7 6h11v11') : ''}</a>`
     }).join('')}</div>`
   $('#pages').append(group)
   const button = group.querySelector('button')
@@ -60,6 +68,7 @@ function addNavGroup(id,zh,english,links) {
 }
 const navGroups = [
   addNavGroup('explore','探索','Explore',destinations),
+  addNavGroup('resources','资源','Resources',resourceLinks),
   addNavGroup('community','社区','Community',communityLinks)
 ]
 function closeNavGroups() {

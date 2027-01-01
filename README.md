@@ -79,9 +79,11 @@ python3 scripts/update_manifest.py --tag v0.5.0 --dir artifacts \
 
 预览版标签（如 `v0.6.0-beta.1`）只进入预览通道，并保留当前稳定版。正式版会替换旧条目。清单为空数组 `[]` 时，应用直接使用 GitHub。
 
-## 品牌资源
+## 资源
 
-从顶栏「探索」进入品牌资源。图标、角色和山湖原图保存在 `assets/brand/`，晴空蓝矢量图沿用 `assets/icon.svg`。整包下载在浏览器中按需生成 ZIP，包含原始素材、项目 LICENSE 和 NOTICE。品牌说明不改变各素材原有许可。
+顶栏「资源」提供品牌素材下载和 [Liquid Glass Compose](https://github.com/ershisiqiaomingyue/liquid-glass-compose) 的 GitHub 入口。该组件库用于 Android 和桌面端，官网仅链接到项目仓库。
+
+品牌图标、角色和山湖原图保存在 `assets/brand/`，晴空蓝矢量图沿用 `assets/icon.svg`。整包下载在浏览器中按需生成 ZIP，包含原始素材、项目 LICENSE 和 NOTICE。品牌说明不改变各素材原有许可。
 
 初晴、星夜和暮色壁纸原图均为 1983 × 793。浏览器按所选尺寸预览并导出 PNG，桌面和宽屏按比例放大裁切，手机在上方补足天空。2K 和 4K 是导出尺寸。暮色只在素材中提供。发布海报保留原有的 v0.6.3 标注。
 

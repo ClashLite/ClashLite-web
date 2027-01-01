@@ -4,9 +4,15 @@
 .desktop-slot{min-width:0;aspect-ratio:980 / 744;display:grid;align-items:center}
 .desktop-slot:empty{visibility:hidden}
 .android-shot{display:block;position:relative;isolation:isolate;cursor:zoom-in;border-radius:13% / 6.25%;
-  box-shadow:0 0 0 3px #0b1324,0 0 0 5px #aac9ff66,0 24px 56px #03142b8a;
+  --phone-shadow:0 0 0 3px #0b1324,0 0 0 5px #aac9ff66,0 24px 56px #03142b8a;
+  --phone-lift:0 0 0 3px #0b1324,0 0 0 5px #b2d6ff99,0 30px 65px #03142b99;
+  box-shadow:var(--phone-shadow);
   overflow:hidden;background:#0d121d;transition:transform .22s ease,box-shadow .22s}
-[data-theme=light] .android-shot{box-shadow:0 0 0 3px #152a43,0 0 0 5px #d9eafa,0 19px 48px #20528d4f}
+[data-theme=light] .android-shot{
+  background:#f4f7fb;
+  --phone-shadow:0 0 0 4px #ffffff55,0 19px 48px #215e9c40;
+  --phone-lift:0 0 0 4px #ffffff88,0 24px 56px #215e9c4d;
+}
 [data-theme=light] .window{box-shadow:0 0 0 4px #ffffff55,0 21px 62px #215e9c40}
 .android-shot img,#phone-viewer img{display:block;width:100%;height:auto}
 .android-shot:focus-visible{outline:3px solid white;outline-offset:9px}
@@ -17,7 +23,7 @@
   background:#253650;color:#fff;line-height:1;transform:translate(40%,-35%)}
 #phone-viewer form button:hover{background:#34507a}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .android-shot:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #0b1324,0 0 0 5px #b2d6ff99,0 30px 65px #03142b99}
+  .android-shot:hover{transform:translateY(-3px);box-shadow:var(--phone-lift)}
   .android-shot:active{transform:scale(.99)}
 }
 #primary,.try{white-space:nowrap}
